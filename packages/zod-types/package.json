@@ -27,7 +27,6 @@
     "vitest": "^3.1.0"
   },
   "keywords": [
-    "brandlyframes",
     "zod",
     "types",
     "validation"

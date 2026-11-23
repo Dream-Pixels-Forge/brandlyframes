@@ -22,7 +22,6 @@
     "react": ">=18"
   },
   "dependencies": {
-    "brandlyframes": "workspace:*"
   },
   "devDependencies": {
     "@brandlyframes/design": "workspace:*",
