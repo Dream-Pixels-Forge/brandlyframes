@@ -1,8 +1,7 @@
 /**
- * Runtime primitives for BrandlyFrames: the entry-point bootstrap
- * (`registerRoot`, BF-002), frame-blocking async readiness (`holdFrame`/
- * `releaseFrame`, BF-006), composition markers (`useMarker`, BF-401) and the
- * frame-driven media primitives (`<Img>`, `<Audio>`, `<Video>`, BF-007).
+ * Runtime primitives — re-exported from {@link @brandlyframes/core-runtime}.
+ * Kept as a re-export shim so existing `brandlyframes` callers keep working
+ * during the expand–contract migration.
  */
 export {
   assertNoLeakedHolds,
@@ -15,7 +14,7 @@ export {
   type ActiveFrameHold,
   type FrameHold,
   type HoldFrameOptions,
-} from './holds';
+} from '@brandlyframes/core-runtime';
 export {
   CSS_ADAPTER_NAME,
   type AnimationAdapter,
@@ -27,7 +26,7 @@ export {
   resumeAllAnimations,
   seekAllAnimations,
   unregisterAnimationAdapter,
-} from './animation-adapter';
+} from '@brandlyframes/core-runtime';
 export {
   installVirtualClock,
   uninstallVirtualClock,
@@ -35,7 +34,7 @@ export {
   getVirtualClockFrame,
   isVirtualClockActive,
   isWallClockUnsafe,
-} from './virtual-clock';
+} from '@brandlyframes/core-runtime';
 export {
   Audio,
   type AudioProps,
@@ -45,18 +44,20 @@ export {
   type AudioRenderingProps,
   Img,
   type ImgProps,
+  DEFAULT_IMG_TIMEOUT_IN_MILLISECONDS,
   Video,
   type VideoProps,
+  DEFAULT_VIDEO_TIMEOUT_IN_MILLISECONDS,
   VideoForPreview,
   type VideoPreviewProps,
   VideoForRendering,
   type VideoRenderingProps,
-} from './media';
+} from '@brandlyframes/core-runtime';
 export {
   CompositionMarkersProvider,
   MarkerContext,
   useMarker,
   type CompositionMarkers,
   type CompositionMarkersProviderProps,
-} from './markers';
-export { getRootComponent, registerRoot } from './register-root';
+} from '@brandlyframes/core-runtime';
+export { getRootComponent, registerRoot } from '@brandlyframes/core-runtime';

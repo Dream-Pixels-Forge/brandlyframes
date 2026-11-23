@@ -27,7 +27,8 @@
       "@brandlyframes/core-animation": ["./packages/core-animation/src/animation/index.ts"],
       "@brandlyframes/core-registry": ["./packages/core-registry/src/registry/index.ts"],
       "@brandlyframes/core-utils": ["./packages/core-utils/src/utils/index.ts"],
-      "@brandlyframes/core-context": ["./packages/core-context/src/context/index.ts"]
+      "@brandlyframes/core-context": ["./packages/core-context/src/context/index.ts"],
+      "@brandlyframes/core-runtime": ["./packages/core-runtime/src/runtime/index.ts"]
     }
   }
 }

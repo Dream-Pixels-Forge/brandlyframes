@@ -42,6 +42,7 @@
     "@brandlyframes/core-animation": "workspace:*",
     "@brandlyframes/core-context": "workspace:*",
     "@brandlyframes/core-registry": "workspace:*",
+    "@brandlyframes/core-runtime": "workspace:*",
     "@brandlyframes/core-timing": "workspace:*",
     "@brandlyframes/core-utils": "workspace:*",
     "zod": "^4.6.7"
