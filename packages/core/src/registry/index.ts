@@ -1,9 +1,10 @@
 /**
- * Composition registry (BF-002) + Zod props validation (BF-008): declare
- * compositions with `<Composition>`, validate them with
- * `resolveCompositionMetadata`. No rendering, no DOM.
+ * Composition registry (BF-002) + Zod props validation (BF-008) — re-exported
+ * from {@link @brandlyframes/core-registry}.
+ * Kept as a re-export shim so existing `brandlyframes` callers keep working
+ * during the expand–contract migration of the monolithic core package.
  */
-export { Composition } from './Composition';
+export { Composition } from '@brandlyframes/core-registry';
 export {
   assertValidCompositionValues,
   clearCompositions,
@@ -19,8 +20,8 @@ export {
   type CompositionSchema,
   type RegisteredCalculateMetadata,
   type RegisteredComposition,
-} from './composition-registry';
+} from '@brandlyframes/core-registry';
 export {
   resolveCompositionMetadata,
   type ResolvedCompositionMetadata,
-} from './resolve-metadata';
+} from '@brandlyframes/core-registry';

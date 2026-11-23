@@ -1,0 +1,44 @@
+{
+  "name": "@brandlyframes/core-registry",
+  "version": "1.3.0",
+  "description": "BrandlyFrames core-registry — composition registry (BF-002) + Zod props validation (BF-008)",
+  "type": "module",
+  "main": "dist/registry/index.js",
+  "types": "dist/registry/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/registry/index.d.ts",
+      "default": "./dist/registry/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "dev": "vitest"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.4",
+    "@vitest/coverage-v8": "^5.0.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dream-Pixels-Forge/brandlyframes.git"
+  },
+  "license": "MIT"
+}
