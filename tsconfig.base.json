@@ -12,23 +12,7 @@
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
-    "paths": {
-      "@brandlyframes/webcodecs": ["./packages/webcodecs/src/index.ts"],
-      "@brandlyframes/zod-types": ["./packages/zod-types/src/index.ts"],
-      "@brandlyframes/brand": ["./packages/brand/src/index.ts"],
-      "@brandlyframes/mcp": ["./packages/mcp/src/index.ts"],
-      "@brandlyframes/audio-reactive": ["./packages/audio-reactive/src/index.ts"],
-      "@brandlyframes/fx": ["./packages/fx/src/index.ts"],
-      "@brandlyframes/ai": ["./packages/ai/src/index.ts"],
-      "@brandlyframes/interop": ["./packages/interop/src/index.ts"],
-      "@brandlyframes/core-timing": ["./packages/core-timing/src/timing/index.ts"],
-      "@brandlyframes/core-animation": ["./packages/core-animation/src/animation/index.ts"],
-      "@brandlyframes/core-registry": ["./packages/core-registry/src/registry/index.ts"],
-      "@brandlyframes/core-utils": ["./packages/core-utils/src/utils/index.ts"],
-      "@brandlyframes/core-context": ["./packages/core-context/src/context/index.ts"],
-      "@brandlyframes/core-runtime": ["./packages/core-runtime/src/runtime/index.ts"]
-    }
+    "baseUrl": ".",
+    "noEmit": false
   }
 }

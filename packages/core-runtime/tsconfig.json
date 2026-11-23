@@ -9,7 +9,7 @@
     "noEmit": false,
     "allowImportingTsExtensions": false,
     "jsx": "react-jsx",
-    "baseUrl": ".",
+    "baseUrl": "../..",
     "paths": {
       "@/*": ["./src/*"]
     }
