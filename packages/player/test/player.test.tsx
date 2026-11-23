@@ -5,8 +5,8 @@ import React from 'react';
 import '@testing-library/jest-dom';
 
 // Mock registerRoot
-vi.mock('brandlyframes', async () => {
-  const actual = await vi.importActual('brandlyframes');
+vi.mock('@brandlyframes/core-context', async () => {
+  const actual = await vi.importActual('@brandlyframes/core-context');
   return {
     ...actual,
     registerRoot: vi.fn(),

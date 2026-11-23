@@ -35,8 +35,9 @@
     "vitest": "^5.0.4"
   },
   "dependencies": {
-    "@brandlyframes/design": "workspace:*",
-    "brandlyframes": "workspace:*"
+    "@brandlyframes/core-context": "workspace:*",
+    "@brandlyframes/core-runtime": "workspace:*",
+    "@brandlyframes/design": "workspace:*"
   },
   "repository": {
     "type": "git",

@@ -966,12 +966,15 @@ importers:
 
   packages/player:
     dependencies:
+      '@brandlyframes/core-context':
+        specifier: workspace:*
+        version: link:../core-context
+      '@brandlyframes/core-runtime':
+        specifier: workspace:*
+        version: link:../core-runtime
       '@brandlyframes/design':
         specifier: workspace:*
         version: link:../design
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
     devDependencies:
       '@testing-library/jest-dom':
         specifier: ^7.0.1
