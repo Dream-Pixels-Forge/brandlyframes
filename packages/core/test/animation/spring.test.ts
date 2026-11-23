@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { spring } from '../../src/animation/spring';
+import { spring } from '../../src/animation';
 
 describe('spring — basic trajectory', () => {
   it('starts exactly at `from` on frame 0', () => {

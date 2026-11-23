@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Easing } from '../../src/animation/easing';
+import { Easing } from '../../src/animation';
 
 /**
  * Golden values computed independently from the standard CSS / easings.net

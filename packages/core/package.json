@@ -39,6 +39,7 @@
     "vitest": "^5.0.4"
   },
   "dependencies": {
+    "@brandlyframes/core-animation": "workspace:*",
     "@brandlyframes/core-timing": "workspace:*",
     "zod": "^4.6.7"
   },

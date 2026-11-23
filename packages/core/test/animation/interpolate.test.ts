@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Easing } from '../../src/animation/easing';
-import { interpolate } from '../../src/animation/interpolate';
+import { Easing, interpolate } from '../../src/animation';
 
 describe('interpolate — basic mapping', () => {
   it('maps the midpoint linearly', () => {

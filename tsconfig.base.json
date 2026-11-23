@@ -23,7 +23,8 @@
       "@brandlyframes/fx": ["./packages/fx/src/index.ts"],
       "@brandlyframes/ai": ["./packages/ai/src/index.ts"],
       "@brandlyframes/interop": ["./packages/interop/src/index.ts"],
-      "@brandlyframes/core-timing": ["./packages/core-timing/src/timing/index.ts"]
+      "@brandlyframes/core-timing": ["./packages/core-timing/src/timing/index.ts"],
+      "@brandlyframes/core-animation": ["./packages/core-animation/src/animation/index.ts"]
     }
   }
 }

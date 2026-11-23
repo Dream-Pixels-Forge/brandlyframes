@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { interpolateColors } from '../../src/animation/interpolate-colors';
+import { interpolateColors } from '../../src/animation';
 
 describe('interpolateColors — midpoint exactness', () => {
   it('black → white at the midpoint is exactly rgb(128, 128, 128)', () => {

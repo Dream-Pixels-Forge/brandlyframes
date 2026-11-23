@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseColor } from '../../src/animation/parse-color';
+import { parseColor } from '../../src/animation';
 
 describe('parseColor — hex', () => {
   it('parses 6-digit hex', () => {
