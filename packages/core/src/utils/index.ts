@@ -1,14 +1,14 @@
 /**
- * Framework-free utilities — no React, no DOM (safe in render workers and
- * Node): input props bootstrap, static asset paths, seeded randomness
- * (BF-400) and time helpers (BF-401).
+ * Framework-free utilities — re-exported from {@link @brandlyframes/core-utils}.
+ * Kept as a re-export shim so existing `brandlyframes` callers keep working
+ * during the expand–contract migration of the monolithic core package.
  */
-export { getInputProps, setInputProps } from './input-props';
-export { random, randomInt, randomPick, type RandomSeed } from './random';
-export { staticFile } from './static-file';
-export { watchStaticFile } from './watch-static-file';
-export { MediaCache } from './media-cache';
-export { ms, sec, tc } from './time-helpers';
+export { random, randomInt, randomPick, type RandomSeed } from '@brandlyframes/core-utils';
+export { ms, sec, tc } from '@brandlyframes/core-utils';
+export { staticFile } from '@brandlyframes/core-utils';
+export { watchStaticFile } from '@brandlyframes/core-utils';
+export { MediaCache } from '@brandlyframes/core-utils';
+export { getInputProps, setInputProps } from '@brandlyframes/core-utils';
 export {
   registerPlugin,
   getPlugin,

@@ -1,0 +1,35 @@
+{
+  "name": "@brandlyframes/core-utils",
+  "version": "1.3.0",
+  "description": "BrandlyFrames core-utils — seeded randomness, time helpers, static asset paths, media cache, input props",
+  "type": "module",
+  "main": "dist/utils/index.js",
+  "types": "dist/utils/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/utils/index.d.ts",
+      "default": "./dist/utils/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "dev": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.4",
+    "@vitest/coverage-v8": "^5.0.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dream-Pixels-Forge/brandlyframes.git"
+  },
+  "license": "MIT"
+}
