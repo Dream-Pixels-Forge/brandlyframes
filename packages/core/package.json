@@ -40,6 +40,7 @@
   },
   "dependencies": {
     "@brandlyframes/core-animation": "workspace:*",
+    "@brandlyframes/core-context": "workspace:*",
     "@brandlyframes/core-registry": "workspace:*",
     "@brandlyframes/core-timing": "workspace:*",
     "@brandlyframes/core-utils": "workspace:*",

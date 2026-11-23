@@ -1,11 +1,21 @@
-export { useCurrentFrame } from './use-current-frame';
-export { useVideoConfig } from './use-video-config';
-export { usePixelDensity } from './use-pixel-density';
-export { useCurrentScale } from './use-current-scale';
-export { useIsInsideNonPremountFreeze } from './use-is-inside-non-premount-freeze';
-export { useBufferState, type BufferState, type BufferedRange, type MediaElementLike } from './use-buffer-state';
-export { computeBufferState } from './use-buffer-state';
-export { useAudioData, useBeat, useLoudness, useSpectrum, type AudioFrameData } from './use-audio-data';
+/**
+ * Frame-scoped hooks — re-exported from {@link @brandlyframes/core-context}.
+ * Kept as a shim so existing `brandlyframes` callers keep working.
+ */
+export { useCurrentFrame } from '@brandlyframes/core-context';
+export { useVideoConfig } from '@brandlyframes/core-context';
+export { usePixelDensity } from '@brandlyframes/core-context';
+export { useCurrentScale } from '@brandlyframes/core-context';
+export { useIsInsideNonPremountFreeze } from '@brandlyframes/core-context';
+export { useBufferState, type BufferState, type BufferedRange, type MediaElementLike } from '@brandlyframes/core-context';
+export { computeBufferState } from '@brandlyframes/core-context';
+export {
+  useAudioData,
+  useBeat,
+  useLoudness,
+  useSpectrum,
+  type AudioFrameData,
+} from '@brandlyframes/core-context';
 export {
   analyzeAudioBuffer,
   getAudioAnalysis,
@@ -16,4 +26,4 @@ export {
   type AnalyzeAudioOptions,
   type AudioBufferLike,
   type Beat,
-} from './audio-analysis';
+} from '@brandlyframes/core-context';

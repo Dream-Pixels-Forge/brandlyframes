@@ -1,0 +1,45 @@
+{
+  "name": "@brandlyframes/core-context",
+  "version": "1.3.0",
+  "description": "BrandlyFrames core-context — frame context, video config, audio data provider, and frame hooks",
+  "type": "module",
+  "main": "dist/context/index.js",
+  "types": "dist/context/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/context/index.d.ts",
+      "default": "./dist/context/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "dev": "vitest"
+  },
+  "dependencies": {
+    "@brandlyframes/core-timing": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.4",
+    "@vitest/coverage-v8": "^5.0.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dream-Pixels-Forge/brandlyframes.git"
+  },
+  "license": "MIT"
+}
