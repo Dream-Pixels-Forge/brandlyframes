@@ -24,3 +24,10 @@ export {
   resolveCompositionMetadata,
   type ResolvedCompositionMetadata,
 } from './resolve-metadata';
+export {
+  registerTemplate,
+  getTemplate,
+  listTemplates,
+  clearTemplates,
+  type Template,
+} from './template-registry';
