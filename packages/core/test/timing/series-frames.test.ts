@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeSeriesStarts, totalSeriesDuration } from '../../src/timing/series-frames';
+import { computeSeriesStarts, totalSeriesDuration } from '../../src/timing';
 
 describe('computeSeriesStarts', () => {
   it('returns an empty list for an empty series', () => {

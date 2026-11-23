@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isSequenceVisible, resolveSequenceFrame } from '../../src/timing/sequence-frames';
+import { isSequenceVisible, resolveSequenceFrame } from '../../src/timing';
 
 describe('resolveSequenceFrame', () => {
   it('resolves frame 0 when the parent frame equals `from`', () => {

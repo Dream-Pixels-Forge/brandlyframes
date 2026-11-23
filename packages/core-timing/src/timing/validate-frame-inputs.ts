@@ -1,4 +1,13 @@
-import type { VideoConfig } from '../context/frame-context';
+/**
+ * Video configuration carried by the frame context.
+ * `fps` can be fractional (e.g. 29.97); width/height/durationInFrames must be positive integers.
+ */
+export type VideoConfig = {
+  readonly fps: number;
+  readonly width: number;
+  readonly height: number;
+  readonly durationInFrames: number;
+};
 
 /**
  * Renders an invalid value for inclusion in a validation error message.

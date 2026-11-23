@@ -5,7 +5,7 @@ import {
   validateLayout,
   validatePositiveInteger,
   validateVideoConfig,
-} from '../../src/timing/validate-frame-inputs';
+} from '../../src/timing';
 
 const validConfig: VideoConfig = { fps: 30, width: 1080, height: 1920, durationInFrames: 120 };
 

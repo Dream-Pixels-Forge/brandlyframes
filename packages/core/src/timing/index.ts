@@ -1,17 +1,23 @@
 /**
- * Pure timing math for the BrandlyFrames timeline engine.
- * Every frame computation used by the timeline components lives here as a
- * total, deterministic function with no React, DOM or wall-clock dependency.
+ * Pure timing math — re-exported from {@link @brandlyframes/core-timing}.
+ * Kept as a re-export shim so existing `brandlyframes` callers keep working
+ * during the expand–contract migration of the monolithic core package.
  */
-export { isSequenceVisible, resolveSequenceFrame } from './sequence-frames';
-export { computeSeriesStarts, totalSeriesDuration } from './series-frames';
-export { isLoopActive, resolveLoopFrame } from './loop-frames';
-export { resolveFreezeFrame, type FreezeFrameOverride } from './freeze-frames';
-export { formatSequenceTrace, type SequenceScope } from './sequence-stack-traces';
 export {
+  isSequenceVisible,
+  resolveSequenceFrame,
+  computeSeriesStarts,
+  totalSeriesDuration,
+  isLoopActive,
+  resolveLoopFrame,
+  resolveFreezeFrame,
+  formatSequenceTrace,
+  type SequenceScope,
+  type FreezeFrameOverride,
   formatInvalidValue,
   validateFrame,
   validateLayout,
   validatePositiveInteger,
   validateVideoConfig,
-} from './validate-frame-inputs';
+  type VideoConfig,
+} from '@brandlyframes/core-timing';

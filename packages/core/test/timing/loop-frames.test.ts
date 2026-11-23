@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isLoopActive, resolveLoopFrame } from '../../src/timing/loop-frames';
+import { isLoopActive, resolveLoopFrame } from '../../src/timing';
 
 describe('resolveLoopFrame', () => {
   it('resolves frame 0 at the start of the loop', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveFreezeFrame } from '../../src/timing/freeze-frames';
+import { resolveFreezeFrame } from '../../src/timing';
 
 describe('resolveFreezeFrame', () => {
   it('a static override pins the frame regardless of the parent frame', () => {
