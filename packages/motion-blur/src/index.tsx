@@ -7,7 +7,7 @@
 
 import React from 'react';
 import type { FC, SVGProps } from 'react';
-import { useCurrentFrame, useVideoConfig } from 'brandlyframes';
+import { useCurrentFrame, useVideoConfig } from '@brandlyframes/core-context';
 
 /**
  * Motion blur quality presets.

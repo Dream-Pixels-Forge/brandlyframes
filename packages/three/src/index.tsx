@@ -8,7 +8,7 @@
  */
 
 import React, { type FC, RefObject } from 'react';
-import { useCurrentFrame, useVideoConfig } from 'brandlyframes';
+import { useCurrentFrame, useVideoConfig } from '@brandlyframes/core-context';
 import * as THREE from 'three';
 
 // Simple font implementation (subset of THREE.Font)

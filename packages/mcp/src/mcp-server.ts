@@ -21,7 +21,7 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
 import { z } from 'zod';
-import { getCompositions, validateCompositionProps } from 'brandlyframes';
+import { getCompositions, validateCompositionProps } from '@brandlyframes/core-registry';
 import { validateBrandKit } from '@brandlyframes/zod-types';
 import {
   captureFrame,

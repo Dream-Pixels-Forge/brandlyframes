@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
-import { FrameContextProvider } from 'brandlyframes';
+import { FrameContextProvider } from '@brandlyframes/core-context';
 import { Camera } from '../src/camera';
 import type { CameraMoveConfig } from '../src/types';
 

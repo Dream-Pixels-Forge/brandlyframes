@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { z } from 'zod';
-import { clearCompositions, registerComposition } from 'brandlyframes';
+import { clearCompositions, registerComposition } from '@brandlyframes/core-registry';
 import {
   BrandlyFramesMCPServer,
   type McpServerDeps,

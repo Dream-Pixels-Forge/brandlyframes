@@ -1,4 +1,4 @@
-import { useCurrentFrame } from 'brandlyframes';
+import { useCurrentFrame } from '@brandlyframes/core-context';
 import { computeCameraTransform } from './camera-transform';
 import type { CameraMoveConfig, CameraTransform } from './types';
 

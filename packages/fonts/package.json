@@ -22,7 +22,8 @@
     "react": ">=18"
   },
   "dependencies": {
-    "brandlyframes": "workspace:*"
+    "@brandlyframes/core-context": "workspace:*",
+    "@brandlyframes/core-runtime": "workspace:*"
   },
   "devDependencies": {
     "@brandlyframes/design": "workspace:*",

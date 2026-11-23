@@ -12,7 +12,7 @@
  */
 
 import type { FC, SVGProps } from 'react';
-import { useCurrentFrame } from 'brandlyframes';
+import { useCurrentFrame } from '@brandlyframes/core-context';
 
 // ---------------------------------------------------------------------------
 // Point-sampling utilities

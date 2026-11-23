@@ -17,7 +17,7 @@ import { crc32, deflateSync } from 'node:zlib';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { z } from 'zod';
-import { clearCompositions, registerComposition } from 'brandlyframes';
+import { clearCompositions, registerComposition } from '@brandlyframes/core-registry';
 import { BrandlyFramesMCPServer } from '../src/index.js';
 
 const hasFfmpeg = (() => {

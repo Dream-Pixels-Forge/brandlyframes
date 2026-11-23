@@ -6,7 +6,7 @@
  */
 
 import type { FC, SVGProps } from 'react';
-import { useCurrentFrame } from 'brandlyframes';
+import { useCurrentFrame } from '@brandlyframes/core-context';
 import { morphPaths, samplePath, polygonToPath, DreamMorph } from './morph';
 export { morphPaths, samplePath, polygonToPath, DreamMorph };
 export type { MorphOptions, DreamMorphProps } from './morph';

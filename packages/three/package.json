@@ -23,7 +23,7 @@
     "three": ">=0.160"
   },
   "dependencies": {
-    "brandlyframes": "workspace:*"
+    "@brandlyframes/core-context": "workspace:*"
   },
   "devDependencies": {
     "@brandlyframes/design": "workspace:*",

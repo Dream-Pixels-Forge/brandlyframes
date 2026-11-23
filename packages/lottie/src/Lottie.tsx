@@ -8,7 +8,7 @@
 
 import type { FC } from 'react';
 import { useEffect, useRef, useCallback } from 'react';
-import { useCurrentFrame, useVideoConfig } from 'brandlyframes';
+import { useCurrentFrame, useVideoConfig } from '@brandlyframes/core-context';
 import type {
   AnimationModel,
   LottieAnimation,

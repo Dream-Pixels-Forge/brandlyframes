@@ -9,7 +9,7 @@
  */
 
 import { fbmNoise } from '@brandlyframes/noise';
-import { useCurrentFrame, useVideoConfig } from 'brandlyframes';
+import { useCurrentFrame, useVideoConfig } from '@brandlyframes/core-context';
 import type { FC, SVGAttributes } from 'react';
 
 /**
