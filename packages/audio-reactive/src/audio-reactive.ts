@@ -13,11 +13,7 @@ export type {
   AnalyzeAudioOptions,
 } from './analysis.js';
 export { analyzeAudio, getBeatAtFrame } from './analysis.js';
-export type {
-  WavData,
-  SpectrumFrameOptions,
-  BeatDetectionOptions,
-} from './wav.js';
+export type { WavData, SpectrumFrameOptions, BeatDetectionOptions } from './wav.js';
 export {
   decodeWav,
   fft,

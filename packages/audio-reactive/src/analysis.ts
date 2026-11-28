@@ -10,10 +10,11 @@
  * in CI; tests use the synthetic `makeWav` / `makeBeatedWav` fixtures.
  */
 
-import { readFileSync } from 'node:fs';
 import {
   decodeWav,
   detectBeats,
+  monoMixdown,
+  nextPow2,
   spectrumFrames,
   type BeatDetectionOptions,
   type SpectrumFrameOptions,
@@ -70,43 +71,40 @@ export const analyzeAudio = (
 ): AudioAnalysis => {
   const fps = options.fps ?? 30;
   const specOpts = options.spectrum ?? {};
-  const buf: Uint8Array | ArrayBuffer =
-    typeof src === 'string' ? readFileSync(src) : src;
+  const buf: Uint8Array | ArrayBuffer = typeof src === 'string' ? readWavFile(src) : src;
   const wav = decodeWav(buf);
 
   // Spectrum rows are quantised at the spectrum hop; we then resample them
   // onto the composition frame grid (fps) so `spectrum[frame]` is always
   // defined for 0..durationInFrames.
-  const specWindow = nextPow2Of(specOpts.windowSize ?? 1024);
+  const specWindow = nextPow2(specOpts.windowSize ?? 1024);
   const specHop = specOpts.hop ?? specWindow / 2;
   const specRows = spectrumFrames(wav, {
     ...specOpts,
     windowSize: specWindow,
     hop: specHop,
   });
-  const bins = (specRows[0]?.length ?? 0);
+  const bins = specRows[0]?.length ?? 0;
 
   // Duration in composition frames.
   const durationSec = wav.frameCount / wav.sampleRate;
   const durationInFrames = Math.max(1, Math.round(durationSec * fps));
 
-  // Map each composition frame to the spectrum row covering it.
-  const specRowsPerSec = wav.sampleRate / specHop;
+  // Map each composition frame to the spectrum row whose window is centred
+  // on it (row r covers samples [r * hop, r * hop + window)).
   const spectrum: number[][] = [];
   for (let f = 0; f < durationInFrames; f++) {
-    const sec = f / fps;
+    const centreSample = (f / fps) * wav.sampleRate;
     const row = Math.min(
       specRows.length - 1,
-      Math.max(0, Math.round(sec * specRowsPerSec)),
+      Math.max(0, Math.round((centreSample - specWindow / 2) / specHop)),
     );
     const r = specRows[row];
     spectrum.push(r ? Array.from(r) : new Array(bins).fill(0));
   }
 
   // Per-frame loudness: RMS of the source samples in that frame's window.
-  const mono = wav.channels === 1
-    ? wav.samples
-    : monoMixdown(wav.samples, wav.channels);
+  const mono = wav.channels === 1 ? wav.samples : monoMixdown(wav.samples, wav.channels);
   const samplesPerFrame = wav.sampleRate / fps;
   const loudness: number[] = [];
   for (let f = 0; f < durationInFrames; f++) {
@@ -127,7 +125,10 @@ export const analyzeAudio = (
 
   // Beats: detect on the spectrum rows, then the returned frames are
   // already in composition-frame space.
-  const beats = detectBeats(specRows, wav.sampleRate, fps, specHop, options.beats);
+  const beats = detectBeats(specRows, wav.sampleRate, fps, specHop, {
+    windowSize: specWindow,
+    ...options.beats,
+  });
 
   return {
     beats,
@@ -143,10 +144,7 @@ export const analyzeAudio = (
  * Look up the strongest beat at or immediately before `frame`.
  * Returns `null` if no beat has been detected up to `frame`.
  */
-export const getBeatAtFrame = (
-  analysis: AudioAnalysis,
-  frame: number,
-): Beat | null => {
+export const getBeatAtFrame = (analysis: AudioAnalysis, frame: number): Beat | null => {
   if (analysis.beats.length === 0) return null;
   // Beats are sorted by frame. Binary-search the last beat <= frame.
   let lo = 0;
@@ -165,23 +163,20 @@ export const getBeatAtFrame = (
   return result;
 };
 
-// ---------------------------------------------------------------------------
-// Internal helpers
-// ---------------------------------------------------------------------------
-
-const nextPow2Of = (n: number): number => {
-  let p = 1;
-  while (p < n) p <<= 1;
-  return p;
-};
-
-const monoMixdown = (samples: Float32Array, channels: number): Float32Array => {
-  const n = Math.floor(samples.length / channels);
-  const out = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    let sum = 0;
-    for (let c = 0; c < channels; c++) sum += samples[i * channels + c] ?? 0;
-    out[i] = sum / channels;
+/**
+ * Read a WAV file from disk. `node:fs` is loaded on demand rather than
+ * imported, so this module (and `useAudio`) still bundles for the browser,
+ * where callers pass the WAV bytes instead of a path.
+ */
+const readWavFile = (path: string): Uint8Array => {
+  const fs =
+    typeof process !== 'undefined'
+      ? (process.getBuiltinModule?.('node:fs') as typeof import('node:fs') | undefined)
+      : undefined;
+  if (!fs) {
+    throw new Error(
+      `analyzeAudio: cannot read "${path}" outside Node; pass the WAV bytes (Uint8Array/ArrayBuffer) instead`,
+    );
   }
-  return out;
+  return fs.readFileSync(path);
 };

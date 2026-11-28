@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   decodeWav,
@@ -140,7 +143,10 @@ describe('detectBeats', () => {
 
 describe('analyzeAudio + getBeatAtFrame', () => {
   it('produces a frame-quantised analysis with matching track lengths', () => {
-    const analysis = analyzeAudio(makeBeatedWav(200, 2, 2, 44100), { fps: 30, spectrum: { windowSize: 1024, bins: 32 } });
+    const analysis = analyzeAudio(makeBeatedWav(200, 2, 2, 44100), {
+      fps: 30,
+      spectrum: { windowSize: 1024, bins: 32 },
+    });
     expect(analysis.durationInFrames).toBeGreaterThan(0);
     expect(analysis.loudness.length).toBe(analysis.durationInFrames);
     expect(analysis.spectrum.length).toBe(analysis.durationInFrames);
@@ -151,7 +157,10 @@ describe('analyzeAudio + getBeatAtFrame', () => {
   });
 
   it('getBeatAtFrame returns the strongest beat at-or-before the frame', () => {
-    const analysis = analyzeAudio(makeBeatedWav(200, 2, 2, 44100), { fps: 30, spectrum: { windowSize: 1024, bins: 32 } });
+    const analysis = analyzeAudio(makeBeatedWav(200, 2, 2, 44100), {
+      fps: 30,
+      spectrum: { windowSize: 1024, bins: 32 },
+    });
     if (analysis.beats.length === 0) {
       // No beats detected in this fixture → the API still returns null cleanly.
       expect(getBeatAtFrame(analysis, 0)).toBeNull();
@@ -166,6 +175,13 @@ describe('analyzeAudio + getBeatAtFrame', () => {
     }
   });
 
+  it('reads a WAV file path the same as its bytes', () => {
+    const buf = makeBeatedWav(200, 1, 2, 44100);
+    const file = join(mkdtempSync(join(tmpdir(), 'bf-audio-')), 'beat.wav');
+    writeFileSync(file, buf);
+    expect(analyzeAudio(file, { fps: 30 })).toEqual(analyzeAudio(buf, { fps: 30 }));
+  });
+
   it('is deterministic: same buffer + options → identical analysis', () => {
     const buf = makeBeatedWav(200, 1, 2, 44100);
     const a = analyzeAudio(buf, { fps: 30, spectrum: { windowSize: 1024, bins: 16 } });
@@ -173,5 +189,88 @@ describe('analyzeAudio + getBeatAtFrame', () => {
     expect(a.loudness).toEqual(b.loudness);
     expect(a.spectrum).toEqual(b.spectrum);
     expect(a.beats).toEqual(b.beats);
+  });
+});
+
+describe('beat detection tracks the actual rhythm', () => {
+  const beatFrames = (bps: number, seconds: number, amplitude = 1) => {
+    const buf = makeBeatedWav(100, seconds, bps, 44100);
+    if (amplitude !== 1) {
+      // Scale the PCM payload in place (data starts at byte 44).
+      const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+      for (let o = 44; o + 1 < buf.byteLength; o += 2) {
+        view.setInt16(o, Math.round(view.getInt16(o, true) * amplitude), true);
+      }
+    }
+    return analyzeAudio(buf, { fps: 30 }).beats.map((b) => b.frame);
+  };
+
+  /** Expected onset frames for `bps` beats/sec over `seconds` at 30 fps. */
+  const expected = (bps: number, seconds: number) =>
+    Array.from({ length: Math.round(bps * seconds) }, (_, i) => (i * 30) / bps);
+
+  it.each([1, 2, 4])('finds one beat per onset at %i beats/sec', (bps) => {
+    const frames = beatFrames(bps, 4);
+    const want = expected(bps, 4);
+    expect(frames).toHaveLength(want.length);
+    frames.forEach((f, i) => expect(Math.abs(f - want[i]!)).toBeLessThanOrEqual(1));
+  });
+
+  it('distinguishes 2 from 4 beats/sec', () => {
+    expect(beatFrames(4, 4).length).toBe(2 * beatFrames(2, 4).length);
+  });
+
+  it('is gain-independent: a quiet copy yields the same beats', () => {
+    expect(beatFrames(2, 4, 0.05)).toEqual(beatFrames(2, 4));
+  });
+
+  it('a steady tone has only its start as an onset', () => {
+    const beats = analyzeAudio(makeWav(440, 4, 44100, 0.5), { fps: 30 }).beats;
+    expect(beats.map((b) => b.frame)).toEqual([0]);
+  });
+
+  it('finds kicks and off-beat hats in a mix with a sustained pad', () => {
+    // 120 BPM kick (pitch-swept, decaying), off-beat noise hats, steady chord.
+    const sr = 44100;
+    const n = sr * 6;
+    const buf = new Uint8Array(44 + n * 2);
+    const view = new DataView(buf.buffer);
+    buf.set(makeWav(1, 0, sr).subarray(0, 44));
+    view.setUint32(4, 36 + n * 2, true);
+    view.setUint32(40, n * 2, true);
+    let seed = 1;
+    const noise = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 2 ** 32) * 2 - 1;
+    for (let i = 0; i < n; i++) {
+      const t = i / sr;
+      const k = t % 0.5;
+      const h = (t + 0.25) % 0.5;
+      const kick = Math.sin(2 * Math.PI * (55 + 80 * Math.exp(-k * 30)) * k) * Math.exp(-k * 9);
+      const hat = noise() * Math.exp(-h * 60) * 0.25;
+      const pad =
+        0.12 *
+        (Math.sin(2 * Math.PI * 220 * t) +
+          Math.sin(2 * Math.PI * 277 * t) +
+          Math.sin(2 * Math.PI * 330 * t));
+      view.setInt16(44 + i * 2, Math.round((0.6 * kick + hat + pad) * 0.6 * 32767), true);
+    }
+    const frames = analyzeAudio(buf, { fps: 30 }).beats.map((b) => b.frame);
+    // Onsets every 0.25 s = every 7.5 frames: kicks on 15k, hats on 15k + 7.5.
+    const want = Array.from({ length: 24 }, (_, i) => i * 7.5);
+    expect(frames).toHaveLength(want.length);
+    frames.forEach((f, i) => expect(Math.abs(f - want[i]!)).toBeLessThanOrEqual(1));
+  });
+
+  it('silence has no beats', () => {
+    expect(analyzeAudio(makeWav(0, 2, 44100, 0), { fps: 30 }).beats).toEqual([]);
+  });
+
+  it('spectrum keeps loudness: a quieter passage has smaller magnitudes', () => {
+    const rows = spectrumFrames(decodeWav(makeBeatedWav(200, 1, 1, 44100)), {
+      windowSize: 1024,
+      hop: 512,
+    });
+    const energy = (r: readonly number[]) => r.reduce((a, b) => a + b, 0);
+    // Row 1 sits on the onset; a row ~0.8 s later sits in the decayed tail.
+    expect(energy(rows[Math.floor((0.8 * 44100) / 512)]!)).toBeLessThan(energy(rows[1]!) * 0.5);
   });
 });
