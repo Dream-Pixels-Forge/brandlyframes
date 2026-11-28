@@ -142,9 +142,20 @@ describe('runRenderJob — capture + progress', () => {
       }
       expect(frameDones[frameDones.length - 1]).toBe(10);
       expect(frameEvents.every((event) => event.framesTotal === 10)).toBe(true);
-      const lastChunkDone = events[events.length - 1] as Extract<RenderProgress, { type: 'chunk-done' }>;
-      expect(lastChunkDone.chunk).toEqual({ start: 8, end: 10 });
-      expect(lastChunkDone.framesDone).toBe(10);
+      // Parallel chunks finish in whatever order their I/O allows, so assert
+      // the guarantees (each chunk done once; the final event completes the
+      // job), not which chunk happens to finish last.
+      const chunkDones = events.filter(
+        (event): event is Extract<RenderProgress, { type: 'chunk-done' }> => event.type === 'chunk-done',
+      );
+      expect(chunkDones.map((event) => event.chunk).sort((a, b) => a.start - b.start)).toEqual([
+        { start: 0, end: 4 },
+        { start: 4, end: 8 },
+        { start: 8, end: 10 },
+      ]);
+      const lastEvent = events[events.length - 1];
+      expect(lastEvent?.type).toBe('chunk-done');
+      expect(lastEvent?.framesDone).toBe(10);
 
       // No leftover temp manifests.
       expect(files.some((file) => file.includes('.tmp'))).toBe(false);
