@@ -8,7 +8,7 @@
  * (never asserted).
  */
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   formatComparisonTable,
   runSceneBenchmark,
@@ -17,15 +17,24 @@ import {
   type BenchmarkablePath,
 } from '../src/index.js';
 
-/** Fake path: constant deterministic pixels + a busy-wait cost. */
+/**
+ * Virtual clock behind `performance.now()`. The suite still measures every
+ * frame itself; the fake paths just spend virtual time instead of burning
+ * CPU, so the measured ratios don't depend on how busy the machine is.
+ */
+let clock = 0;
+beforeEach(() => {
+  clock = 0;
+  vi.spyOn(performance, 'now').mockImplementation(() => clock);
+});
+afterEach(() => vi.restoreAllMocks());
+
+/** Fake path: constant deterministic pixels + a fixed per-frame cost. */
 function fakePath(backend: string, msPerFrame: number, tint: number): BenchmarkablePath {
   return {
     backend,
     async renderFrame({ url, frame, width, height }) {
-      const start = performance.now();
-      while (performance.now() - start < msPerFrame) {
-        // busy-wait to produce measurable per-frame cost
-      }
+      clock += msPerFrame;
       void url; // suite passes benchmark-scene:// URLs; fake ignores them
       const pixels = new Uint8ClampedArray(width * height * 4);
       if (tint !== 0) pixels.fill(tint);
@@ -66,10 +75,8 @@ describe('runSceneBenchmark', () => {
       speedupTarget: 2,
     });
 
-    // measured from the fake costs (~3x busy-wait ratio, diluted slightly
-    // by harness overhead) — never hardcoded
-    expect(report.measuredSpeedup).toBeGreaterThan(2);
-    expect(report.measuredSpeedup).toBeLessThan(4);
+    // measured by the suite from the fake costs (9ms vs 3ms) — never hardcoded
+    expect(report.measuredSpeedup).toBeCloseTo(3, 10);
     expect(report.meetsSpeedupTarget).toBe(true);
     expect(report.speedupTarget).toBe(2);
   });
@@ -83,7 +90,7 @@ describe('runSceneBenchmark', () => {
       speedupTarget: 3,
     });
 
-    expect(report.measuredSpeedup).toBeLessThan(1.5);
+    expect(report.measuredSpeedup).toBeCloseTo(1, 10);
     expect(report.meetsSpeedupTarget).toBe(false);
   });
 
