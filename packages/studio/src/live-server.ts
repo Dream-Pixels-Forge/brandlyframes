@@ -11,7 +11,7 @@
  * Output adapters (NDI, WebRTC, browser-source WS, test mocks) all implement
  * {@link LiveTransport}; nothing else in the server knows how frames travel.
  */
-import { frameAt, type LiveClock, wallClock } from './live-clock';
+import { frameAt, type LiveClock, wallClock } from './live-clock.js';
 
 /** A frame pushed to live outputs: frame number plus wall-time stamp. */
 export interface LiveFrameMessage {

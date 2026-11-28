@@ -7,7 +7,7 @@
  * package — adapters own their transports, tests register in-memory fakes.
  */
 
-import type { CaptionCue } from './index';
+import type { CaptionCue } from './index.js';
 
 // ---------------------------------------------------------------------------
 // Translation

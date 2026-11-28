@@ -5,8 +5,8 @@
  */
 import type { ButtonHTMLAttributes, CSSProperties, MouseEvent } from 'react';
 import { useState } from 'react';
-import { cssVar } from '../tokens';
-import { typography } from '../typography';
+import { cssVar } from '../tokens.js';
+import { typography } from '../typography.js';
 
 /** Visual variant of {@link Button}. */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';

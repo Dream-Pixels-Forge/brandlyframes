@@ -41,7 +41,7 @@ export {
   validateVideoConfig,
   formatSequenceTrace,
   type SequenceScope,
-} from './timing';
+} from './timing/index.js';
 
 /**
  * Frame context (BF-006, context half): the provider that carries the
@@ -57,7 +57,7 @@ export {
   type FrameContextProviderProps,
   AudioDataProvider,
   type AudioDataProviderProps,
-} from './context';
+} from './context/index.js';
 
 /**
  * Frame hooks (BF-006, context half): the inputs every visual component
@@ -65,7 +65,7 @@ export {
  * ratio. All throw a helpful error when used outside a
  * {@link FrameContextProvider}.
  */
-export { useCurrentFrame, useVideoConfig, usePixelDensity, useCurrentScale, useIsInsideNonPremountFreeze, useBufferState, computeBufferState } from './hooks';
+export { useCurrentFrame, useVideoConfig, usePixelDensity, useCurrentScale, useIsInsideNonPremountFreeze, useBufferState, computeBufferState } from './hooks/index.js';
 
 /**
  * Audio-reactive hooks (BF-130/131/132): per-frame loudness, spectrum and
@@ -90,7 +90,7 @@ export {
   type AnalyzeAudioOptions,
   type AudioBufferLike,
   type Beat,
-} from './hooks';
+} from './hooks/index.js';
 
 /**
  * Timeline components (BF-003, BF-004): frame-scoping building blocks.
@@ -113,7 +113,7 @@ export {
   type AbsoluteFillProps,
   HtmlInCanvas,
   type HtmlInCanvasProps,
-} from './components';
+} from './components/index.js';
 
 /**
  * Animation utilities (BF-005): pure TypeScript, zero React or DOM imports
@@ -132,7 +132,7 @@ export {
   spring,
   type SpringConfig,
   type SpringProps,
-} from './animation';
+} from './animation/index.js';
 
 /**
  * Composition registry (BF-002) and Zod props validation (BF-008):
@@ -159,7 +159,7 @@ export {
   type RegisteredComposition,
   resolveCompositionMetadata,
   type ResolvedCompositionMetadata,
-} from './registry';
+} from './registry/index.js';
 
 /**
  * Runtime primitives: the entry-point bootstrap ({@link registerRoot},
@@ -216,7 +216,7 @@ export {
   type CompositionMarkersProviderProps,
   getRootComponent,
   registerRoot,
-} from './runtime';
+} from './runtime/index.js';
 
 /**
  * Framework-free utilities — no React, no DOM (safe in render workers and
@@ -237,4 +237,4 @@ export {
   ms,
   sec,
   tc,
-} from './utils';
+} from './utils/index.js';

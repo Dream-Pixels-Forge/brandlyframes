@@ -47,6 +47,13 @@ export default tseslint.config(
     },
   },
   {
+    // Repo tooling scripts run under plain Node.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: { process: 'readonly', console: 'readonly' },
+    },
+  },
+  {
     // Cloud control-plane job ids are infrastructure, not composition output.
     files: ['packages/cloud/src/**'],
     rules: { 'no-restricted-syntax': 'off' },

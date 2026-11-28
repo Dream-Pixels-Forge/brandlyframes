@@ -16,7 +16,7 @@ export {
   type FontFaceSetLike,
   type FontFetchLike,
   type FontFetchResponseLike,
-} from './environment';
+} from './environment.js';
 export {
   clearFontCache,
   DEFAULT_FONT_TIMEOUT_IN_MILLISECONDS,
@@ -24,10 +24,10 @@ export {
   type FontSource,
   type GoogleFontSpec,
   type LoadFontOptions,
-} from './load-font';
+} from './load-font.js';
 export {
   mountFontEffect,
   type FontEffectCleanup,
   type MountFontEffectOptions,
-} from './mount-font';
-export { useFont, type UseFontOptions } from './use-font';
+} from './mount-font.js';
+export { useFont, type UseFontOptions } from './use-font.js';

@@ -7,8 +7,8 @@
  */
 
 import type { FC, AudioHTMLAttributes } from 'react';
-import { useCurrentFrame } from '../../hooks';
-import { useVideoConfig } from '../../hooks';
+import { useCurrentFrame } from '../../hooks/index.js';
+import { useVideoConfig } from '../../hooks/index.js';
 
 export type AudioProps = AudioHTMLAttributes<HTMLAudioElement> & {
   /** Audio source — usually built with `staticFile()`. */

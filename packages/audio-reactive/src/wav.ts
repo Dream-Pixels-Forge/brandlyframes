@@ -59,7 +59,8 @@ export const decodeWav = (buffer: Uint8Array | ArrayBuffer): WavData => {
     off += 8 + len + (len & 1); // data blocks are word-aligned
   }
   if (bits !== 16) throw new Error(`decodeWav: unsupported bit depth ${bits} (need 16)`);
-  if (channels < 1 || channels > 2) throw new Error(`decodeWav: unsupported channel count ${channels}`);
+  if (channels < 1 || channels > 2)
+    throw new Error(`decodeWav: unsupported channel count ${channels}`);
   if (dataOff < 0) throw new Error('decodeWav: no data chunk found');
   const nSamples = Math.min(Math.floor(dataLen / 2), Math.floor((b.length - dataOff) / 2));
   const samples = new Float32Array(nSamples);
@@ -145,16 +146,19 @@ export interface SpectrumFrameOptions {
 
 /**
  * Compute a per-frame magnitude spectrum from interleaved PCM samples.
- * Returns one row per frame; each row has `bins` values in [0,1]
- * (normalised by the window's peak magnitude, so a full-scale sine shows
- * near 1.0 in its bin).
+ * Returns one row per frame; each row has `bins` values in [0,1].
+ *
+ * Rows are normalised by the single loudest bin across the whole clip, not
+ * per row, so relative loudness over time is preserved (a decaying hit
+ * shrinks; a quiet passage stays quiet) while the result is independent of
+ * the file's overall gain. That loudness contour is what
+ * {@link detectBeats} reads onsets from.
+ *
+ * Row `i` covers samples `[i * hop, i * hop + windowSize)`.
  *
  * Pure + deterministic.
  */
-export const spectrumFrames = (
-  wav: WavData,
-  options: SpectrumFrameOptions = {},
-): number[][] => {
+export const spectrumFrames = (wav: WavData, options: SpectrumFrameOptions = {}): number[][] => {
   const { windowSize = 1024, hop, bins = 64, window = true } = options;
   const h = hop ?? windowSize / 2;
   const w = nextPow2(windowSize);
@@ -168,7 +172,9 @@ export const spectrumFrames = (
       })()
     : undefined;
   const nFrames = Math.max(1, Math.floor((mono.length - w) / h) + 1);
+  const useBins = Math.min(bins, w / 2);
   const out: number[][] = [];
+  let peak = 0;
   for (let f = 0; f < nFrames; f++) {
     const start = f * h;
     const re = new Float32Array(w);
@@ -178,26 +184,26 @@ export const spectrumFrames = (
       re[i] = (hann ? s * hann[i]! : s) as number;
     }
     fft(re, im);
-    // Magnitude of the first `bins` positive-frequency bins, normalised by
-    // the max magnitude in this frame (robust to overall gain).
-    const half = w / 2;
-    const useBins = Math.min(bins, half);
-    let peak = 0;
-    for (let k = 1; k <= useBins; k++) {
-      const m = Math.hypot(re[k], im[k]);
-      if (m > peak) peak = m;
-    }
+    // Raw magnitudes of the first `bins` positive-frequency bins (DC zeroed).
     const row = new Array<number>(useBins);
-    for (let k = 0; k < useBins; k++) {
-      const m = k === 0 ? 0 : Math.hypot(re[k], im[k]);
-      row[k] = peak > 0 ? m / peak : 0;
+    row[0] = 0;
+    for (let k = 1; k < useBins; k++) {
+      const m = Math.hypot(re[k], im[k]);
+      row[k] = m;
+      if (m > peak) peak = m;
     }
     out.push(row);
   }
+  // Global normalisation: the loudest bin in the clip becomes 1.0.
+  if (peak > 0) for (const row of out) for (let k = 0; k < row.length; k++) row[k] = row[k]! / peak;
   return out;
 };
 
-const monoMixdown = (samples: Float32Array, channels: number): Float32Array => {
+/**
+ * Average interleaved channels into one mono track.
+ * @internal shared with `analysis.ts`; not re-exported from the package.
+ */
+export const monoMixdown = (samples: Float32Array, channels: number): Float32Array => {
   const n = Math.floor(samples.length / channels);
   const out = new Float32Array(n);
   for (let i = 0; i < n; i++) {
@@ -213,24 +219,58 @@ const monoMixdown = (samples: Float32Array, channels: number): Float32Array => {
 // ---------------------------------------------------------------------------
 
 export interface BeatDetectionOptions {
-  /** Minimum seconds between two beats (refractory period). Default 0.25. */
+  /**
+   * Minimum seconds between two beats (refractory period). Within the gap
+   * the stronger onset wins. Default 0.1 (up to 600 BPM).
+   */
   readonly minBeatGapSec?: number;
-  /** Flux multiplier threshold. Default 1.4. */
+  /** A beat must exceed this multiple of the local mean flux. Default 1.5. */
   readonly threshold?: number;
-  /** Look-back frames for the baseline. Default 8. */
-  readonly baseline?: number;
+  /**
+   * Absolute flux floor, as a fraction of the clip's largest flux, below
+   * which nothing counts as a beat. Default 0.1.
+   */
+  readonly floor?: number;
+  /** A beat must be the flux maximum within ± this many seconds. Default 0.03. */
+  readonly peakWindowSec?: number;
+  /** Half-width in seconds of the local-mean window. Default 0.1. */
+  readonly averageWindowSec?: number;
+  /**
+   * Log-compression factor applied to magnitudes before flux:
+   * `log1p(compression * m)`. Higher values weight quiet partials (hats,
+   * transients) more against loud tonal energy. Default 100; 0 disables.
+   */
+  readonly compression?: number;
+  /**
+   * FFT window size the spectrum was computed with, used to timestamp each
+   * row at its window centre. Default `2 * hop` (the {@link spectrumFrames}
+   * default).
+   */
+  readonly windowSize?: number;
 }
 
 /**
- * Detect beats from a pre-computed spectrum. Uses positive spectral flux
- * (sum of magnitude increases vs. a rolling baseline) and a refractory
- * period. Pure + deterministic.
+ * Detect beats (onsets) from a pre-computed spectrum, offline.
+ *
+ * 1. Onset strength: positive spectral flux of log-compressed magnitudes
+ *    (summed increase per bin since the previous row). The row before the
+ *    clip counts as silence, so a clip that opens on a hit has a beat at
+ *    frame 0.
+ * 2. Peak picking: a row is a beat if it is the flux maximum within
+ *    ±`peakWindowSec`, exceeds `threshold` × the mean flux within
+ *    ±`averageWindowSec`, and exceeds the absolute `floor`.
+ * 3. Refractory: two beats closer than `minBeatGapSec` keep the stronger.
+ *
+ * Each beat is timestamped at its window centre. Needs a spectrum that
+ * preserves loudness over time, such as {@link spectrumFrames}' output;
+ * rows normalised individually carry no onset information.
+ * Pure + deterministic.
  *
  * @param spectrum - rows of magnitude bins (from {@link spectrumFrames})
  * @param sampleRate - the source sample rate
  * @param fps - target composition fps (beats are timestamped in frames)
- * @param hop - the spectrum's hop (samples/frame); default = windowSize/2
- * @returns beats sorted by frame, each with a strength in [0,1]
+ * @param hop - the spectrum's hop in samples
+ * @returns beats sorted by frame, each with a strength in [0.5, 1]
  */
 export const detectBeats = (
   spectrum: readonly number[][],
@@ -239,58 +279,78 @@ export const detectBeats = (
   hop: number,
   options: BeatDetectionOptions = {},
 ): { readonly frame: number; readonly strength: number }[] => {
-  const { minBeatGapSec = 0.25, threshold = 1.4, baseline = 8 } = options;
+  const {
+    minBeatGapSec = 0.1,
+    threshold = 1.5,
+    floor = 0.1,
+    peakWindowSec = 0.03,
+    averageWindowSec = 0.1,
+    compression = 100,
+    windowSize = 2 * hop,
+  } = options;
+  const rowsPerSec = sampleRate / hop;
+  const toRows = (sec: number) => Math.max(1, Math.round(sec * rowsPerSec));
+  const compress = compression > 0 ? (m: number) => Math.log1p(compression * m) : (m: number) => m;
 
-  // Positive flux per spectrum row.
+  // 1. Onset strength per row.
   const flux: number[] = [];
-  let prev: number[] | null = null;
-  for (const row of spectrum) {
-    if (prev === null) {
-      flux.push(0);
-      prev = row;
-      continue;
-    }
+  let prev: readonly number[] = [];
+  let maxFlux = 0;
+  for (const raw of spectrum) {
+    const row = raw.map(compress);
     let f = 0;
     for (let k = 0; k < row.length; k++) {
-      const d = row[k]! - prev[k]!;
+      const d = row[k]! - (prev[k] ?? 0);
       if (d > 0) f += d;
     }
     flux.push(f);
+    if (f > maxFlux) maxFlux = f;
     prev = row;
   }
+  if (maxFlux === 0) return [];
 
-  // Refractory period expressed in spectrum-row space: one row covers
-  // `hop / sampleRate` seconds → `hop * fps / sampleRate` comp-frames.
-  const rowsPerSec = sampleRate / hop;
-  const minGapRows = Math.max(1, Math.round(minBeatGapSec * rowsPerSec));
-
-  const beats: { frame: number; strength: number }[] = [];
-  let lastBeatRow = -minGapRows;
-  let maxFlux = 0;
-  for (let i = 1; i < flux.length; i++) {
-    // Rolling baseline: mean of the prior `baseline` flux values.
-    let base = 0;
+  // 2. Peak picking.
+  const peakRows = toRows(peakWindowSec);
+  const avgRows = toRows(averageWindowSec);
+  const absFloor = floor * maxFlux;
+  const candidates: { row: number; flux: number }[] = [];
+  for (let i = 0; i < flux.length; i++) {
+    const v = flux[i]!;
+    if (v <= absFloor) continue;
+    let isMax = true;
+    for (let j = Math.max(0, i - peakRows); j <= Math.min(flux.length - 1, i + peakRows); j++) {
+      // Ties go to the earliest row so a flat-topped onset yields one beat.
+      if (flux[j]! > v || (flux[j] === v && j < i)) {
+        isMax = false;
+        break;
+      }
+    }
+    if (!isMax) continue;
+    let sum = 0;
     let count = 0;
-    for (let j = Math.max(0, i - baseline); j < i; j++) {
-      base += flux[j]!;
+    for (let j = Math.max(0, i - avgRows); j <= Math.min(flux.length - 1, i + avgRows); j++) {
+      sum += flux[j]!;
       count++;
     }
-    base = count > 0 ? base / count : 0;
-    const v = flux[i]!;
-    if (v > Math.max(base * threshold, 0.02) && i - lastBeatRow >= minGapRows) {
-      // One spectrum row is `hop` samples = hop/sampleRate seconds.
-      const compFrame = Math.floor(((i * hop) / sampleRate) * fps);
-      beats.push({ frame: compFrame, strength: v });
-      maxFlux = Math.max(maxFlux, v);
-      lastBeatRow = i;
-    }
+    if (v > threshold * (sum / count)) candidates.push({ row: i, flux: v });
   }
-  // Rescale strengths to [0.5, 1] so the strongest beat = 1.0.
-  for (const b of beats) {
-    b.strength = 0.5 + 0.5 * (b.strength / Math.max(maxFlux, 1e-6));
+
+  // 3. Refractory: within the gap, the stronger onset wins.
+  const gapRows = toRows(minBeatGapSec);
+  const kept: { row: number; flux: number }[] = [];
+  for (const c of candidates) {
+    const last = kept[kept.length - 1];
+    if (last && c.row - last.row < gapRows) {
+      if (c.flux > last.flux) kept[kept.length - 1] = c;
+    } else kept.push(c);
   }
-  beats.sort((a, b) => a.frame - b.frame);
-  return beats;
+
+  // Strengths rescaled to [0.5, 1]; the strongest beat in the clip = 1.0.
+  const top = Math.max(...kept.map((c) => c.flux), 1e-9);
+  return kept.map((c) => ({
+    frame: Math.max(0, Math.round(((c.row * hop + windowSize / 2) / sampleRate) * fps)),
+    strength: 0.5 + 0.5 * (c.flux / top),
+  }));
 };
 
 // ---------------------------------------------------------------------------

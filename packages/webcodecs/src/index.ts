@@ -5,22 +5,22 @@
  * ([BF-050]) and is re-exported here as the source of truth.
  * Alpha and color-space handling lives in `./color-alpha` ([BF-057]).
  */
-export { detectAlphaFromCodec, parseColorSpace, alphaBlendOver } from './color-alpha';
+export { detectAlphaFromCodec, parseColorSpace, alphaBlendOver } from './color-alpha.js';
 export type {
   ColorSpace,
   AlphaMode,
   AlphaInfo,
   SrgbPixel,
   SrgbPixelWithAlpha,
-} from './color-alpha';
-export { reduceRational, probeVideoFallback, probeVideo } from './probe-video';
+} from './color-alpha.js';
+export { reduceRational, probeVideoFallback, probeVideo } from './probe-video.js';
 export type {
   ProbeRational,
   ProbeableVideoElement,
   ProbeSourceInfo,
   ProbedVideo,
-} from './probe-video';
-export { probeVideoDecode, probeAudioDecode, fpsFromFrames } from './decode';
+} from './probe-video.js';
+export { probeVideoDecode, probeAudioDecode, fpsFromFrames } from './decode.js';
 export type {
   DecodedVideoFrameLike,
   VideoCodecLike,
@@ -29,13 +29,13 @@ export type {
   AudioCodecFactory,
   VideoDecodeProbe,
   AudioDecodeProbe,
-} from './decode';
+} from './decode.js';
 export {
   encodeVideoFrames,
   encodeAudioFrames,
   createDefaultVideoEncoderFactory,
   createDefaultAudioEncoderFactory,
-} from './encode';
+} from './encode.js';
 export type {
   EncodableVideoFrameLike,
   EncodedChunkLike,
@@ -44,7 +44,7 @@ export type {
   AudioEncoderLike,
   AudioEncoderFactory,
   EncodeResult,
-} from './encode';
+} from './encode.js';
 
 /**
  * Check if we're in a browser environment with WebCodecs support

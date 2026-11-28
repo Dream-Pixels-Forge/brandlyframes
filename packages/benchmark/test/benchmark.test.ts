@@ -5,7 +5,7 @@
  * report formatting, and edge cases (empty paths, single path).
  */
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   comparePaths,
   formatReport,
@@ -15,6 +15,18 @@ import {
 // ---------------------------------------------------------------------------
 // Fake render path
 // ---------------------------------------------------------------------------
+
+/**
+ * Virtual clock behind `performance.now()`: the benchmark still times every
+ * frame itself, but fake paths spend virtual time instead of busy-waiting,
+ * so measured speedups don't depend on how loaded the machine is.
+ */
+let clock = 0;
+beforeEach(() => {
+  clock = 0;
+  vi.spyOn(performance, 'now').mockImplementation(() => clock);
+});
+afterEach(() => vi.restoreAllMocks());
 
 class FakePath {
   constructor(
@@ -35,11 +47,7 @@ class FakePath {
     readonly height: number;
     readonly pixels: Uint8ClampedArray;
   }> {
-    // Add a deterministic delay so performance.now() measures something real.
-    const start = performance.now();
-    while (performance.now() - start < this.msPerFrame) {
-      // busy-wait for the simulated render time
-    }
+    clock += this.msPerFrame;
     const pixels = new Uint8ClampedArray(640 * 480 * 4);
     pixels.fill(this.pixelValue);
     return {

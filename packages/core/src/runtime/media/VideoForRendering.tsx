@@ -8,8 +8,8 @@
  */
 
 import type { FC, VideoHTMLAttributes } from 'react';
-import { useCurrentFrame } from '../../hooks';
-import { useVideoConfig } from '../../hooks';
+import { useCurrentFrame } from '../../hooks/index.js';
+import { useVideoConfig } from '../../hooks/index.js';
 
 export type VideoRenderingProps = VideoHTMLAttributes<HTMLVideoElement> & {
   /** Video source — usually built with `staticFile()`. */

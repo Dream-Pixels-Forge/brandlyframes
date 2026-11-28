@@ -1,14 +1,14 @@
 import type { FC, ReactNode } from 'react';
-import { AbsoluteFill } from '../absolute-fill/AbsoluteFill';
-import { FrameContextProvider } from '../../context/frame-context-provider';
-import { useCurrentFrame } from '../../hooks/use-current-frame';
+import { AbsoluteFill } from '../absolute-fill/AbsoluteFill.js';
+import { FrameContextProvider } from '../../context/frame-context-provider.js';
+import { useCurrentFrame } from '../../hooks/use-current-frame.js';
 import {
   isSequenceVisible,
   resolveSequenceFrame,
   validateFrame,
   validateLayout,
   validatePositiveInteger,
-} from '../../timing';
+} from '../../timing/index.js';
 
 /** How a frame-scoper renders its children inside the layout. */
 export type SequenceLayout = 'absolute-fill' | 'none';

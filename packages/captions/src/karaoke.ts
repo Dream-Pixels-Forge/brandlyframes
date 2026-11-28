@@ -3,7 +3,7 @@
  * Advanced karaoke timing, highlighting, and effects
  */
 
-import type { KaraokeData, KaraokeWord, CaptionCue } from './index';
+import type { KaraokeData, KaraokeWord, CaptionCue } from './index.js';
 
 export interface KaraokeOptions {
   highlightColor?: string;
@@ -378,4 +378,4 @@ export function importKaraokeJSON(json: string): KaraokeData {
   };
 }
 
-export * from './index';
+export * from './index.js';

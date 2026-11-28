@@ -1,6 +1,6 @@
 import type { FC, ImgHTMLAttributes } from 'react';
 import { useEffect } from 'react';
-import { autoHoldFrame } from '../../utils/auto-hold';
+import { autoHoldFrame } from '../../utils/auto-hold.js';
 
 /**
  * Default hold timeout for `<Img>`: 30 seconds of virtual time during a

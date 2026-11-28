@@ -9,7 +9,7 @@
 import { createHash } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { Duplex } from 'node:stream';
-import type { LiveFrameMessage, LiveTransport } from './live-server';
+import type { LiveFrameMessage, LiveTransport } from './live-server.js';
 
 export interface HttpLiveTransportOptions {
   /** TCP port to bind. Default: 0 (ephemeral) — read the real one from {@link url}. */

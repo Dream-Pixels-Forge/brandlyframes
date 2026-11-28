@@ -1,1 +1,1 @@
-export * from './zod-types';
+export * from './zod-types.js';

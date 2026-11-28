@@ -5,5 +5,5 @@
  * detection, WAV decoding, synthetic fixtures) plus the `useAudio` React
  * hook.
  */
-export * from './audio-reactive';
-export * from './use-audio';
+export * from './audio-reactive.js';
+export * from './use-audio.js';

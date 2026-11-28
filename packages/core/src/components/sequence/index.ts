@@ -1,1 +1,1 @@
-export { Sequence, type SequenceLayout, type SequenceProps } from './Sequence';
+export { Sequence, type SequenceLayout, type SequenceProps } from './Sequence.js';

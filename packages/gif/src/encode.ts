@@ -5,9 +5,9 @@
  * image blocks, and trailer. Pure bytes — no canvas, no browser globals.
  */
 
-import { lzwEncode } from './lzw';
-import { buildPalette, paddedPalette, quantizeToPalette } from './palette';
-import type { EncodeGifOptions } from './types';
+import { lzwEncode } from './lzw.js';
+import { buildPalette, paddedPalette, quantizeToPalette } from './palette.js';
+import type { EncodeGifOptions } from './types.js';
 
 /** Minimum LZW code size for a global palette with `entries` colors. */
 function minCodeSizeFor(entries: number): number {

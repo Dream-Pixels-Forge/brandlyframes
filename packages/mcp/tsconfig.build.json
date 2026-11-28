@@ -8,7 +8,8 @@
     "moduleResolution": "bundler",
     "noEmit": false,
     "allowImportingTsExtensions": false,
-    "paths": {}
+    "paths": {},
+    "rootDir": "src"
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],
   "exclude": ["node_modules", "dist", "test", "**/*.test.ts", "**/*.test.tsx"]

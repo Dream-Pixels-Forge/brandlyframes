@@ -15,7 +15,7 @@
  */
 
 import { useState, type ReactElement } from 'react';
-import { mapFrameVideoIndex } from './frame-video';
+import { mapFrameVideoIndex } from './frame-video.js';
 
 /** RGBA pixels for a single source frame: width * height * 4 bytes. */
 export type DecodedFrame = Uint8ClampedArray;

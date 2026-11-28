@@ -1,5 +1,5 @@
-import { holdFrame, releaseFrame } from '../runtime';
-import { DEFAULT_FONT_TIMEOUT_IN_MILLISECONDS, loadFont } from './load-font';
+import { holdFrame, releaseFrame } from '../runtime/index.js';
+import { DEFAULT_FONT_TIMEOUT_IN_MILLISECONDS, loadFont } from './load-font.js';
 
 /**
  * Frame-holding font mount (BF-410): the lifecycle `useFont()` runs on

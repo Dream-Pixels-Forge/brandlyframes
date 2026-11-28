@@ -1,6 +1,8 @@
 name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -33,6 +35,11 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      # Vitest runs against src/; this imports the built dist/ the way a
+      # consumer would, so broken package entry points fail CI.
+      - name: Check package exports
+        run: pnpm check-exports
 
       - name: Test
         run: pnpm test

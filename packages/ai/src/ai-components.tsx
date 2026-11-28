@@ -7,8 +7,8 @@
  * a player / image.
  */
 
-import { AIComponentProps } from './ai';
-import { getAIProvider } from './ai-provider';
+import { AIComponentProps } from './ai.js';
+import { getAIProvider } from './ai-provider.js';
 
 export interface AIVideoProps extends AIComponentProps {
   provider?: string;

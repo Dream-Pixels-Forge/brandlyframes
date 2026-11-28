@@ -14,7 +14,7 @@
  * - `makeGlitchSteps` — compose()-ready EffectStep[] wrapper
  */
 
-import type { EffectStep, FramePixels } from './fx';
+import type { EffectStep, FramePixels } from './fx.js';
 
 // Deterministic hash (same as fx.ts) — kept local so this module is self-contained.
 const hash = (n: number): number => {

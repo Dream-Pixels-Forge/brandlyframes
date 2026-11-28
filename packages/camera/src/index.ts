@@ -7,7 +7,7 @@
  * Use {@link Camera} to move a subtree, or {@link useCameraTransform} to
  * drive custom layers from the current frame.
  */
-export { Camera, type CameraProps } from './camera';
-export { computeCameraTransform } from './camera-transform';
-export { useCameraTransform } from './use-camera-transform';
-export type { CameraMode, Transform2D, CameraTransform, CameraMoveConfig, DollyMove, PanMove, ParallaxMove } from './types';
+export { Camera, type CameraProps } from './camera.js';
+export { computeCameraTransform } from './camera-transform.js';
+export { useCameraTransform } from './use-camera-transform.js';
+export type { CameraMode, Transform2D, CameraTransform, CameraMoveConfig, DollyMove, PanMove, ParallaxMove } from './types.js';

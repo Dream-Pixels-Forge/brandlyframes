@@ -19,7 +19,7 @@ export {
   renderLottieFrame,
   createLottiePlayer,
   markerToFrame,
-} from './Lottie';
+} from './Lottie.js';
 
 export type {
   LottieAnimation,
@@ -53,6 +53,6 @@ export type {
   MarkerModel,
   LottieProps,
   LottieControls,
-} from './types';
+} from './types.js';
 
-export { parseAnimationJson } from './parser';
+export { parseAnimationJson } from './parser.js';

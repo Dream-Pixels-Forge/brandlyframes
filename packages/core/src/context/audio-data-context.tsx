@@ -1,5 +1,5 @@
 import { createContext, type FC, type ReactNode } from 'react';
-import type { AudioBufferLike } from '../hooks/audio-analysis';
+import type { AudioBufferLike } from '../hooks/audio-analysis.js';
 
 /**
  * Audio data context (BF-130/131): maps a composition's audio `src` values to

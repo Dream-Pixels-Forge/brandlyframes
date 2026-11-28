@@ -93,18 +93,18 @@ export const ptsToFrame = (pts: bigint, fps: Rational): number => {
 
 // --- FrameStore [BF-052] — content-hashed keys + LRU memory cache ---
 
-export { deriveFrameKey, FrameStore } from './frame-store';
-export type { FrameStoreOptions } from './frame-store';
+export { deriveFrameKey, FrameStore } from './frame-store.js';
+export type { FrameStoreOptions } from './frame-store.js';
 
 // --- FPS conversion modes [BF-055] — exact / nearest / blend ---
 
-export { convertFrameIndex } from './fps-conversion';
-export type { FpsConversionMode } from './fps-conversion';
+export { convertFrameIndex } from './fps-conversion.js';
+export type { FpsConversionMode } from './fps-conversion.js';
 
 // --- <FrameVideo> [BF-054] — trim / playbackRate / reverse / freeze / ping-pong ---
 
-export { mapFrameVideoIndex, FrameVideo } from './frame-video';
-export type { FrameVideoOptions, FrameVideoProps } from './frame-video';
+export { mapFrameVideoIndex, FrameVideo } from './frame-video.js';
+export type { FrameVideoOptions, FrameVideoProps } from './frame-video.js';
 
 // --- <OffthreadVideo> — off-main-thread frame decode [BF-053 equivalent] ---
 
@@ -113,16 +113,16 @@ export {
   type OffthreadVideoProps,
   type OffthreadVideoDecoder,
   type DecodedFrame,
-} from './offthread-video';
+} from './offthread-video.js';
 
 // --- <FrameAudio> [BF-059] — slicing + pitch-preserve ---
 
-export { mapFrameAudioIndex, FrameAudio } from './frame-audio';
-export type { FrameAudioOptions, FrameAudioProps } from './frame-audio';
+export { mapFrameAudioIndex, FrameAudio } from './frame-audio.js';
+export type { FrameAudioOptions, FrameAudioProps } from './frame-audio.js';
 
 // --- useVideoFrame pixel access + prefetch [BF-058] ---
 
-export { mountVideoFrameEffect, planPrefetchFrames } from './use-video-frame';
+export { mountVideoFrameEffect, planPrefetchFrames } from './use-video-frame.js';
 export type {
   HoldFn,
   MountVideoFrameEffectOptions,
@@ -130,22 +130,22 @@ export type {
   VideoFrameData,
   VideoFrameEffectCleanup,
   VideoFrameLoader,
-} from './use-video-frame';
+} from './use-video-frame.js';
 
 // --- VFR normalization via PTS table [BF-056] — CFR frame→source-frame map ---
 
-export { buildPtsTable, ptsTableLookup, normalizeToCfr } from './vfr-normalization';
-export type { PtsTable } from './vfr-normalization';
+export { buildPtsTable, ptsTableLookup, normalizeToCfr } from './vfr-normalization.js';
+export type { PtsTable } from './vfr-normalization.js';
 
 // --- extractFrames API [BF-060] — programmatic frame extraction ---
 
-export { extractFrames, extractFramesToDisk, extractSingleFrame } from './extract-frames';
+export { extractFrames, extractFramesToDisk, extractSingleFrame } from './extract-frames.js';
 export type {
   ExtractFramesOptions,
   ExtractFramesToDiskOptions,
   ExtractFramesToDiskResult,
   ExtractedFrame,
-} from './extract-frames';
+} from './extract-frames.js';
 
 // --- Test clips [BF-061] — CFR/VFR/alpha frame-counter clips + 4K/60 bench ---
 
@@ -156,12 +156,12 @@ export {
   generateTestClipManifest,
   writeTestClipManifest,
   runPerfBenchmark,
-} from './test-clips';
+} from './test-clips.js';
 export type {
   FrameCounterClipSpec,
   VFRPattern,
   PerfBenchmarkResult,
-} from './test-clips';
+} from './test-clips.js';
 
 // ---------------------------------------------------------------------------
 // time-warp (BF-509 / BF-510)
@@ -173,6 +173,6 @@ export {
   layerFrame,
   layerTimeline,
   timeWarpFrame,
-} from './time-warp';
-export type { SpeedSegment, LayerTimeline, TimeWarpOptions } from './time-warp';
-export * from './branch';
+} from './time-warp.js';
+export type { SpeedSegment, LayerTimeline, TimeWarpOptions } from './time-warp.js';
+export * from './branch.js';

@@ -1,4 +1,4 @@
-import type { VideoConfig } from '../context/frame-context';
+import type { VideoConfig } from '../context/frame-context.js';
 
 /**
  * Renders an invalid value for inclusion in a validation error message.

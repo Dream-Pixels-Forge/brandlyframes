@@ -1,6 +1,6 @@
 import { jsx } from 'react/jsx-runtime';
-import { mapGifFrameIndex } from './gif-frame-index';
-import type { DecodedGif } from './types';
+import { mapGifFrameIndex } from './gif-frame-index.js';
+import type { DecodedGif } from './types.js';
 
 /** Props for {@link AnimatedImage}. */
 export interface AnimatedImageProps {

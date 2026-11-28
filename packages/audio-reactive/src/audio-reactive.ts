@@ -11,13 +11,9 @@ export type {
   SpectrumTrack,
   AudioAnalysis,
   AnalyzeAudioOptions,
-} from './analysis';
-export { analyzeAudio, getBeatAtFrame } from './analysis';
-export type {
-  WavData,
-  SpectrumFrameOptions,
-  BeatDetectionOptions,
-} from './wav';
+} from './analysis.js';
+export { analyzeAudio, getBeatAtFrame } from './analysis.js';
+export type { WavData, SpectrumFrameOptions, BeatDetectionOptions } from './wav.js';
 export {
   decodeWav,
   fft,
@@ -26,4 +22,4 @@ export {
   detectBeats,
   makeWav,
   makeBeatedWav,
-} from './wav';
+} from './wav.js';

@@ -6,25 +6,25 @@
  * functions. Deterministic: same frame number always yields same pixels.
  */
 
-import { LSystem, getLSystemAtFrame } from './lsystem';
-import type { LSystemProps, LSystemConfig } from './lsystem';
+import { LSystem, getLSystemAtFrame } from './lsystem.js';
+import type { LSystemProps, LSystemConfig } from './lsystem.js';
 
 import {
   CellularAutomata,
   gameOfLifeRule,
   getCellularStateAtFrame,
-} from './cellular';
-import type { CellularConfig } from './cellular';
+} from './cellular.js';
+import type { CellularConfig } from './cellular.js';
 
-import { Terrain, defaultTerrainConfig, getTerrainPoints } from './terrain';
-import type { TerrainConfig } from './terrain';
+import { Terrain, defaultTerrainConfig, getTerrainPoints } from './terrain.js';
+import type { TerrainConfig } from './terrain.js';
 
 import {
   FractalZoom,
   defaultFractalConfig,
   getFractalPoints,
-} from './fractal';
-import type { FractalConfig, FractalType } from './fractal';
+} from './fractal.js';
+import type { FractalConfig, FractalType } from './fractal.js';
 
 export { LSystem, getLSystemAtFrame };
 export type { LSystemProps, LSystemConfig };
@@ -51,8 +51,8 @@ import {
   GROWTH_PRESETS,
   resolveGrowthPreset,
   growthPathForPreset,
-} from './growth';
-import type { GrowthPreset, GrowthOptions } from './growth';
+} from './growth.js';
+import type { GrowthPreset, GrowthOptions } from './growth.js';
 
 export {
   lSystemGrowthPath,
@@ -76,4 +76,4 @@ export default {
   coralGrowth,
   lightningGrowth,
 };
-export * from './broll';
+export * from './broll.js';

@@ -23,31 +23,31 @@
  * `src/tokens.css` for the themed CSS form (dark default, Paper inverse) and
  * `tokens.json` for the flat machine-readable export.
  */
-export { cssVar, designTokens, type DesignTokenName, type DesignTokenValue } from './tokens';
+export { cssVar, designTokens, type DesignTokenName, type DesignTokenValue } from './tokens.js';
 
 /**
  * Typography tokens (DESIGN.md §4): display / UI / mono font stacks and the
  * tabular-numeric rule for mono readouts.
  */
-export { monoNumeric, typography, type TypographyRole } from './typography';
+export { monoNumeric, typography, type TypographyRole } from './typography.js';
 
 /**
  * WCAG 2.x relative luminance and contrast ratio — pure math used to gate
  * AA contrast on the shipped text pairs (DESIGN.md §3).
  */
-export { contrastRatio, hexToRgb01, relativeLuminance, type Rgb01 } from './contrast';
+export { contrastRatio, hexToRgb01, relativeLuminance, type Rgb01 } from './contrast.js';
 
 /**
  * UI components (BF-013, DESIGN.md §6). Timeline, Scrubber, Props editor
  * fields, Modal and Command palette land with the Studio phases (BF-011/
  * BF-012); this package ships the primitives they will be built from.
  */
-export { Button, type ButtonProps, type ButtonVariant } from './components/Button';
-export { FrameCounter, type FrameCounterProps } from './components/FrameCounter';
-export { LogoLockup, type LogoLockupProps } from './components/LogoLockup';
-export { Panel, type PanelProps } from './components/Panel';
-export { Progress, type ProgressProps, type ProgressVariant } from './components/Progress';
-export { Tabs, type TabItem, type TabsProps } from './components/Tabs';
-export { TimecodeInput, type TimecodeInputProps } from './components/TimecodeInput';
-export { Toast, type ToastProps, type ToastVariant } from './components/Toast';
-export { Tooltip, type TooltipProps } from './components/Tooltip';
+export { Button, type ButtonProps, type ButtonVariant } from './components/Button.js';
+export { FrameCounter, type FrameCounterProps } from './components/FrameCounter.js';
+export { LogoLockup, type LogoLockupProps } from './components/LogoLockup.js';
+export { Panel, type PanelProps } from './components/Panel.js';
+export { Progress, type ProgressProps, type ProgressVariant } from './components/Progress.js';
+export { Tabs, type TabItem, type TabsProps } from './components/Tabs.js';
+export { TimecodeInput, type TimecodeInputProps } from './components/TimecodeInput.js';
+export { Toast, type ToastProps, type ToastVariant } from './components/Toast.js';
+export { Tooltip, type TooltipProps } from './components/Tooltip.js';
