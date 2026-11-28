@@ -4,7 +4,7 @@ import {
   type FontFaceDescriptorsLike,
   type FontFaceLike,
   type FontFetchResponseLike,
-} from './environment';
+} from './environment.js';
 
 /**
  * `loadFont()` (BF-410): loads a web font into the runtime's font set and

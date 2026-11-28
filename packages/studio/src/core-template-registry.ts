@@ -4,7 +4,7 @@
  * {@link GalleryRegistry} shape the studio gallery consumes.
  */
 import { getTemplate, listTemplates } from 'brandlyframes/template-registry';
-import type { GalleryRegistry, GalleryTemplate } from './template-gallery';
+import type { GalleryRegistry, GalleryTemplate } from './template-gallery.js';
 
 /** Gallery source backed by `brandlyframes/template-registry`. */
 export const coreTemplateGalleryRegistry: GalleryRegistry = {

@@ -536,11 +536,11 @@ export function scaleCues(cues: CaptionCue[], factor: number): CaptionCue[] {
   }));
 }
 
-export * from './word-timings';
-export * from './i18n';
-export * from './safe-area';
-export * from './styles';
-export * from './translation';
-export * from './auto-captions';
-export * from './caption-renderer';
-export * from './karaoke';
+export * from './word-timings.js';
+export * from './i18n.js';
+export * from './safe-area.js';
+export * from './styles.js';
+export * from './translation.js';
+export * from './auto-captions.js';
+export * from './caption-renderer.js';
+export * from './karaoke.js';

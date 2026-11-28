@@ -1,6 +1,6 @@
 import { useCurrentFrame } from 'brandlyframes';
-import { computeCameraTransform } from './camera-transform';
-import type { CameraMoveConfig, CameraTransform } from './types';
+import { computeCameraTransform } from './camera-transform.js';
+import type { CameraMoveConfig, CameraTransform } from './types.js';
 
 /**
  * The camera transform for the current frame of the enclosing timeline

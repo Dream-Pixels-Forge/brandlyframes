@@ -8,8 +8,8 @@
  * Clean-room implementation.
  */
 
-import { deriveFrameKey, FrameStore } from './frame-store';
-import { mapFrameVideoIndex } from './frame-video';
+import { deriveFrameKey, FrameStore } from './frame-store.js';
+import { mapFrameVideoIndex } from './frame-video.js';
 
 /**
  * Options for frame extraction.

@@ -7,9 +7,9 @@
 
 import type { FC, SVGProps } from 'react';
 import { useCurrentFrame } from 'brandlyframes';
-import { morphPaths, samplePath, polygonToPath, DreamMorph } from './morph';
+import { morphPaths, samplePath, polygonToPath, DreamMorph } from './morph.js';
 export { morphPaths, samplePath, polygonToPath, DreamMorph };
-export type { MorphOptions, DreamMorphProps } from './morph';
+export type { MorphOptions, DreamMorphProps } from './morph.js';
 
 /**
  * Path command types for building paths programmatically.

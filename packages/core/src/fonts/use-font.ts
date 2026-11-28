@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { mountFontEffect } from './mount-font';
+import { mountFontEffect } from './mount-font.js';
 
 /**
  * `useFont()` (BF-410): font loading that just works — the hook triggers the

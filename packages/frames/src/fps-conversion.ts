@@ -11,7 +11,7 @@
  * {@link validateRational} from the package root [BF-051].
  */
 
-import { validateRational, type Rational } from './index';
+import { validateRational, type Rational } from './index.js';
 
 /**
  * Frame-mapping strategy for fps conversion [BF-055].

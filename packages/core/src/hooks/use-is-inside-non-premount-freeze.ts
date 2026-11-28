@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { FreezeContext } from '../context/freeze-context';
+import { FreezeContext } from '../context/freeze-context.js';
 
 /**
  * Returns `true` when the current scope is inside a `<Freeze>` that has not

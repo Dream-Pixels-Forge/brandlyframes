@@ -7,7 +7,7 @@
  * behind a provider adapter (not part of this module).
  */
 
-import type { CloudProvider, StorageBackend } from './index';
+import type { CloudProvider, StorageBackend } from './index.js';
 
 /** Options for {@link planCloudDeploy}. */
 export interface DeployPlanOptions {

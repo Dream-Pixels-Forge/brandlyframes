@@ -8,7 +8,7 @@
  * the karaoke renderer and `<AutoCaptions>` consume.
  */
 
-import type { CaptionCue, KaraokeData, KaraokeWord } from './index';
+import type { CaptionCue, KaraokeData, KaraokeWord } from './index.js';
 
 /** VTT/SRT clock timestamp inside cue text, e.g. `<00:00:01.240>`. */
 const WORD_TS = /<(\d{1,2}):(\d{2}):(\d{2})[.,](\d{1,3})>/g;

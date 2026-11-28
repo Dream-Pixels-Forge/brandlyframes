@@ -779,7 +779,7 @@ class Semaphore {
 // Cloud readiness doctor (BF-080/081/082)
 // ============================================================================
 
-export { cloudDoctor, type CloudDoctorReport, type CloudDoctorCheck } from './doctor';
+export { cloudDoctor, type CloudDoctorReport, type CloudDoctorCheck } from './doctor.js';
 
 // ============================================================================
 // Deploy plan + plain-language error explanations (BF-470)
@@ -791,13 +791,13 @@ export {
   type DeployPlan,
   type DeployPlanOptions,
   type DeployPlanResource,
-} from './deploy-plan';
+} from './deploy-plan.js';
 
 export {
   CLOUD_ERROR_EXPLANATIONS,
   explainCloudError,
   type CloudErrorExplanation,
-} from './doctor';
+} from './doctor.js';
 
 // ============================================================================
 // Artifact-free audio concat (BF-472)
@@ -816,7 +816,7 @@ export {
   type AudioConcatStreamOptions,
   type AudioDriftHarnessOptions,
   type MockClockOptions,
-} from './audio-concat';
+} from './audio-concat.js';
 
 // ============================================================================
 // Large props by reference (BF-473)
@@ -837,7 +837,7 @@ export {
   type PropRefHandle,
   type PropRefResolver,
   type PropRefStore,
-} from './prop-ref';
+} from './prop-ref.js';
 
 // ============================================================================
 // Warm render server (BF-474)
@@ -851,7 +851,7 @@ export {
   type WarmPoolStats,
   type WarmRenderPool,
   type WarmWorker,
-} from './warm-pool';
+} from './warm-pool.js';
 
 // ============================================================================
 // Safe multi-tenant rendering (BF-475)
@@ -873,7 +873,7 @@ export {
   type TenantRenderInvocation,
   type TenantRenderOutcome,
   type TenantRenderRequest,
-} from './tenant-safety';
+} from './tenant-safety.js';
 
 // ============================================================================
 // Shareable cloud preview links (BF-300)
@@ -890,7 +890,7 @@ export {
   type PreviewCommentListFilter,
   type PreviewCommentStore,
   type PreviewLinkOptions,
-} from './preview-links';
+} from './preview-links.js';
 
 // ============================================================================
 // Cost guard (BF-471)
@@ -901,7 +901,7 @@ export {
   runWithBudget,
   BudgetExceededError,
   type BudgetGuardResult,
-} from './cost-guard';
+} from './cost-guard.js';
 
 // ============================================================================
 // CLI Helpers

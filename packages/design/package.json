@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs');fs.copyFileSync('src/tokens.css','dist/tokens.css');fs.copyFileSync('tokens.json','dist/tokens.json')\"",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "dev": "vitest"

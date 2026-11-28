@@ -1,8 +1,8 @@
 import type { FC, ReactNode } from 'react';
-import { FrameContextProvider } from '../../context/frame-context-provider';
-import { FreezeContextProvider } from '../../context/freeze-context';
-import { useCurrentFrame } from '../../hooks/use-current-frame';
-import { resolveFreezeFrame, type FreezeFrameOverride } from '../../timing';
+import { FrameContextProvider } from '../../context/frame-context-provider.js';
+import { FreezeContextProvider } from '../../context/freeze-context.js';
+import { useCurrentFrame } from '../../hooks/use-current-frame.js';
+import { resolveFreezeFrame, type FreezeFrameOverride } from '../../timing/index.js';
 
 export type FreezeProps = {
   /**

@@ -8,7 +8,7 @@
 import { type FC, type ReactElement, cloneElement, isValidElement, CSSProperties } from 'react';
 
 type TypedReactElement = ReactElement<Record<string, unknown>>;
-import { TransitionBaseProps, createProgress, easeInOut } from './types';
+import { TransitionBaseProps, createProgress, easeInOut } from './types.js';
 
 /**
  * Slide direction.

@@ -27,7 +27,7 @@ import type {
   TransformModel,
   TrimPathsShape,
   ValueAccessor,
-} from './types';
+} from './types.js';
 
 /** Resolve a static value or keyframe group into a ValueAccessor. */
 function makeValueAccessor(

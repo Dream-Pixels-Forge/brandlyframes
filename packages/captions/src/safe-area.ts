@@ -6,7 +6,7 @@
  * deterministic — no canvas, no clock.
  */
 
-import type { CaptionCue } from './index';
+import type { CaptionCue } from './index.js';
 
 /** Aspect presets captions are positioned within. */
 export type CaptionAspectRatio = '9:16' | '16:9' | '1:1';

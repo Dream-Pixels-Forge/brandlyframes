@@ -15,7 +15,7 @@ export {
   type ActiveFrameHold,
   type FrameHold,
   type HoldFrameOptions,
-} from './holds';
+} from './holds.js';
 export {
   CSS_ADAPTER_NAME,
   type AnimationAdapter,
@@ -27,7 +27,7 @@ export {
   resumeAllAnimations,
   seekAllAnimations,
   unregisterAnimationAdapter,
-} from './animation-adapter';
+} from './animation-adapter.js';
 export {
   installVirtualClock,
   uninstallVirtualClock,
@@ -35,7 +35,7 @@ export {
   getVirtualClockFrame,
   isVirtualClockActive,
   isWallClockUnsafe,
-} from './virtual-clock';
+} from './virtual-clock.js';
 export {
   Audio,
   type AudioProps,
@@ -51,12 +51,12 @@ export {
   type VideoPreviewProps,
   VideoForRendering,
   type VideoRenderingProps,
-} from './media';
+} from './media/index.js';
 export {
   CompositionMarkersProvider,
   MarkerContext,
   useMarker,
   type CompositionMarkers,
   type CompositionMarkersProviderProps,
-} from './markers';
-export { getRootComponent, registerRoot } from './register-root';
+} from './markers.js';
+export { getRootComponent, registerRoot } from './register-root.js';

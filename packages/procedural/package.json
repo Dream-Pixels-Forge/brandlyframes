@@ -2,6 +2,7 @@
   "name": "@brandlyframes/procedural",
   "version": "1.3.0",
   "description": "Procedural composition generators for BrandlyFrames: L-systems, cellular automata, noise-based terrain, fractals — all pure (frame) -> ReactNode functions.",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -41,5 +42,11 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Dream-Pixels-Forge/brandlyframes.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   }
 }

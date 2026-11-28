@@ -1,14 +1,14 @@
 import { ReactNode, useCallback, useState, MouseEvent } from 'react';
 import { Button } from '@brandlyframes/design';
-import { suggestFix } from './errorCapture';
-import { FrameHistory } from './frameHistory';
-import { InspectorRegistry, inspectElement, InspectedElement } from './inspector';
+import { suggestFix } from './errorCapture.js';
+import { FrameHistory } from './frameHistory.js';
+import { InspectorRegistry, inspectElement, InspectedElement } from './inspector.js';
 
-export { ErrorCapture, suggestFix, extractComponentName } from './errorCapture';
-export type { CapturedRenderError, RecordErrorInput } from './errorCapture';
-export { FrameHistory } from './frameHistory';
-export { InspectorRegistry, inspectElement, resolveElementProps, getElementStyles } from './inspector';
-export type { InspectedElement } from './inspector';
+export { ErrorCapture, suggestFix, extractComponentName } from './errorCapture.js';
+export type { CapturedRenderError, RecordErrorInput } from './errorCapture.js';
+export { FrameHistory } from './frameHistory.js';
+export { InspectorRegistry, inspectElement, resolveElementProps, getElementStyles } from './inspector.js';
+export type { InspectedElement } from './inspector.js';
 
 // Template gallery + no-code props form (BF-481): browse the core template
 // registry, pick a template, fill the Zod-driven form, render from it.
@@ -17,7 +17,7 @@ export {
   NoCodePropsForm,
   coreTemplateGalleryRegistry,
   readTemplatePayload,
-} from './gallery';
+} from './gallery.js';
 export type {
   GalleryRegistry,
   GalleryTemplate,
@@ -25,7 +25,7 @@ export type {
   NoCodePropsFormProps,
   PropsSchema,
   TemplateGalleryProps,
-} from './gallery';
+} from './gallery.js';
 
 // Studio Shell - Main container for the Studio interface
 // Includes: composition sidebar, canvas, scrubber, hot reload (BF-011)
@@ -291,7 +291,7 @@ export const RenderParityButton = ({
 // handles, markers, and a playhead scrub synced with the studio preview
 // (wire `onSeek` to the player). Pure model reducers ship alongside so the
 // drag/trim clamping rules are testable without a DOM.
-export { TimelinePanel, type TimelinePanelProps } from './timeline/TimelinePanel';
+export { TimelinePanel, type TimelinePanelProps } from './timeline/TimelinePanel.js';
 export {
   clamp,
   formatTimecode,
@@ -304,11 +304,11 @@ export {
   type TimelineClip,
   type TimelineClipPatch,
   type TimelineMarker,
-} from './timeline/timeline-model';
+} from './timeline/timeline-model.js';
 // BF-121 keyframe editor: per-property keyframe tracks, bezier/spring curve
 // editor, live value preview. Pure model in timeline/keyframe-model.ts so
 // the easing/spring math is testable without a DOM.
-export { KeyframePanel, type KeyframePanelProps } from './timeline/KeyframePanel';
+export { KeyframePanel, type KeyframePanelProps } from './timeline/KeyframePanel.js';
 export {
   type EasingKind,
   type Keyframe,
@@ -318,7 +318,7 @@ export {
   removeKeyframe,
   sampleKeyframeTrack,
   upsertKeyframe,
-} from './timeline/keyframe-model';
+} from './timeline/keyframe-model.js';
 
 // BF-122 AST write-back: serialize timeline/keyframe edits back to source.
 // parse → edit → write → parse produces identical semantics; where no edit
@@ -332,4 +332,4 @@ export {
   parseCompositionSource,
   verifyNoEditRoundTrip,
   writeBackTimeline,
-} from './timeline/ast-writeback';
+} from './timeline/ast-writeback.js';

@@ -4,8 +4,8 @@
  * dark-orange tint (no red); success is white with a check icon.
  */
 import type { CSSProperties, FC, ReactNode } from 'react';
-import { cssVar } from '../tokens';
-import { typography } from '../typography';
+import { cssVar } from '../tokens.js';
+import { typography } from '../typography.js';
 
 /** Severity of a {@link Toast}. */
 export type ToastVariant = 'info' | 'success' | 'error';

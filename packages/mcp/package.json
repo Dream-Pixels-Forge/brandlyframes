@@ -40,5 +40,11 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Dream-Pixels-Forge/brandlyframes.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   }
 }

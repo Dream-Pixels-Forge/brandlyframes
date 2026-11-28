@@ -25,7 +25,7 @@ import {
   type TimelineClip,
   type TimelineClipPatch,
   type TimelineMarker,
-} from './timeline-model';
+} from './timeline-model.js';
 
 export interface TimelinePanelProps {
   /** Composition duration in frames (the ruler span). */

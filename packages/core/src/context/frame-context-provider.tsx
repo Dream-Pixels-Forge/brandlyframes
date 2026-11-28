@@ -1,6 +1,6 @@
 import { useContext, type FC, type ReactNode } from 'react';
-import { FrameContext, VideoConfigContext, type VideoConfig } from './frame-context';
-import { validateFrame, validateVideoConfig } from '../timing/validate-frame-inputs';
+import { FrameContext, VideoConfigContext, type VideoConfig } from './frame-context.js';
+import { validateFrame, validateVideoConfig } from '../timing/validate-frame-inputs.js';
 
 export type FrameContextProviderProps = {
   /** The current frame. Omitted to inherit it from the enclosing provider. */

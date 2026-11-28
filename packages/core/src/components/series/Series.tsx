@@ -1,6 +1,6 @@
 import { Children, isValidElement, type FC, type ReactElement, type ReactNode } from 'react';
-import { Sequence, type SequenceLayout } from '../sequence/Sequence';
-import { computeSeriesStarts, formatInvalidValue, validatePositiveInteger } from '../../timing';
+import { Sequence, type SequenceLayout } from '../sequence/Sequence.js';
+import { computeSeriesStarts, formatInvalidValue, validatePositiveInteger } from '../../timing/index.js';
 
 export type SeriesSequenceProps = {
   /** Length of this child's slot in frames. Positive integer. */

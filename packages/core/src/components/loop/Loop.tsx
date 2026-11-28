@@ -1,9 +1,9 @@
 import type { FC, ReactNode } from 'react';
-import { AbsoluteFill } from '../absolute-fill/AbsoluteFill';
-import { FrameContextProvider } from '../../context/frame-context-provider';
-import { useCurrentFrame } from '../../hooks/use-current-frame';
-import type { SequenceLayout } from '../sequence/Sequence';
-import { isLoopActive, resolveLoopFrame, validateLayout, validatePositiveInteger } from '../../timing';
+import { AbsoluteFill } from '../absolute-fill/AbsoluteFill.js';
+import { FrameContextProvider } from '../../context/frame-context-provider.js';
+import { useCurrentFrame } from '../../hooks/use-current-frame.js';
+import type { SequenceLayout } from '../sequence/Sequence.js';
+import { isLoopActive, resolveLoopFrame, validateLayout, validatePositiveInteger } from '../../timing/index.js';
 
 export type LoopProps = {
   /** Length of one iteration in frames. Positive integer. */

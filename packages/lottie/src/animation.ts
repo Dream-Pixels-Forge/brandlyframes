@@ -5,7 +5,7 @@
  * the BrandlyFrames composition frame clock.
  */
 
-import type { AnimationModel, LottieControls } from './types';
+import type { AnimationModel, LottieControls } from './types.js';
 
 /** Internal playback state. */
 interface PlaybackState {

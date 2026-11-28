@@ -17,7 +17,7 @@ import {
   applyLut,
   type FramePixels,
   type Lut,
-} from './fx';
+} from './fx.js';
 export type { FramePixels };
 
 // ---------------------------------------------------------------------------

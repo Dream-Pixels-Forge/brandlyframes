@@ -1,11 +1,10 @@
 {
   "name": "@brandlyframes/export-browser",
-  "type": "module",
   "version": "1.3.0",
   "description": "BrandlyFrames browser-side video export via WebCodecs [BF-201]",
+  "type": "module",
   "private": false,
   "main": "dist/index.js",
-  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "files": [
     "dist"
@@ -41,5 +40,11 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Dream-Pixels-Forge/brandlyframes.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   }
 }

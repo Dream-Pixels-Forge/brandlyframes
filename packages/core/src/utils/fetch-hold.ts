@@ -1,4 +1,4 @@
-import { holdFrame, releaseFrame } from '../runtime/holds';
+import { holdFrame, releaseFrame } from '../runtime/holds.js';
 
 /**
  * Auto-wait a `fetch()` with a timeout, naming the asset (`fetch <url>`)

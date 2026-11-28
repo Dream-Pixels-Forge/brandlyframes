@@ -1,4 +1,4 @@
-import { formatInvalidValue } from './validate-frame-inputs';
+import { formatInvalidValue } from './validate-frame-inputs.js';
 
 /**
  * Pure frame math for `<Freeze>` — no React, no DOM.

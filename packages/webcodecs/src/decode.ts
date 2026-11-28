@@ -14,8 +14,8 @@
  * produce exact-rational fps + duration.
  */
 
-import { reduceRational } from './probe-video';
-import type { ProbeRational } from './probe-video';
+import { reduceRational } from './probe-video.js';
+import type { ProbeRational } from './probe-video.js';
 
 /** The single environment error message used across decode paths. */
 const ENV_ERROR = 'WebCodecs VideoDecoder is not available in this environment';
