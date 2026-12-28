@@ -22,7 +22,8 @@
     "dev": "vitest"
   },
   "dependencies": {
-    "@brandlyframes/core-context": "workspace:*"
+    "@brandlyframes/core-context": "workspace:*",
+    "@brandlyframes/core-timing": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19"

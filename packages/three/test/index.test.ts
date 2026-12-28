@@ -74,8 +74,8 @@ vi.mock('three', async () => {
   };
 });
 
-// Mock brandlyframes hooks
-vi.mock('brandlyframes', () => ({
+// Mock brandlyframes hooks (source imports from @brandlyframes/core-context since the package split)
+vi.mock('@brandlyframes/core-context', () => ({
   useCurrentFrame: vi.fn(() => 0),
   useVideoConfig: vi.fn(() => ({ fps: 30, width: 1920, height: 1080, durationInFrames: 90 })),
 }));

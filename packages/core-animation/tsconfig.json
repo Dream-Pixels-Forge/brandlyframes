@@ -9,8 +9,11 @@
     "allowImportingTsExtensions": false,
     "jsx": "preserve",
     "paths": {
-      "@/*": ["./src/*"]
-    }
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "rootDir": "src"
   },
   "include": [
     "src/**/*"

@@ -10,8 +10,11 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@brandlyframes/core-timing": ["../core-timing/dist/timing/index.d.ts"]
-    }
+      "@brandlyframes/core-timing": [
+        "../core-timing/dist/timing/index.d.ts"
+      ]
+    },
+    "rootDir": "src"
   },
   "include": [
     "src/**/*"

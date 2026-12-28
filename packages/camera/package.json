@@ -26,6 +26,12 @@
     "@brandlyframes/core-context": "workspace:*",
     "@brandlyframes/fx": "workspace:*"
   },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "vitest": "^3.1.0"
+  },
   "keywords": [
     "brandlyframes",
     "camera",

@@ -45,6 +45,7 @@
   },
   "dependencies": {
     "@brandlyframes/core-animation": "workspace:*",
+    "@brandlyframes/core-registry": "workspace:*",
     "@brandlyframes/design": "workspace:*",
     "zod": "^4.6.7"
   },

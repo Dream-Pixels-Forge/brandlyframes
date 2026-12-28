@@ -9,8 +9,11 @@
     "allowImportingTsExtensions": false,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": ["./src/*"]
-    }
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "rootDir": "src"
   },
   "include": [
     "src/**/*"

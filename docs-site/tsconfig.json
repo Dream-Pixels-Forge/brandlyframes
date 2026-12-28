@@ -2,6 +2,8 @@
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "jsx": "react-jsx",
+    "baseUrl": ".",
+    "noEmit": true,
     "plugins": [
       {
         "name": "@tanstack/router-plugin",

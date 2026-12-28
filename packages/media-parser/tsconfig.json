@@ -6,8 +6,11 @@
     "declarationMap": true,
     "sourceMap": true,
     "paths": {
-      "@brandlyframes/webcodecs": ["../webcodecs/src/index.ts"]
-    }
+      "@brandlyframes/webcodecs": [
+        "../webcodecs/src/index.ts"
+      ]
+    },
+    "rootDir": "src"
   },
   "include": [
     "src/**/*"

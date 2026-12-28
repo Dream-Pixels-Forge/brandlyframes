@@ -62,3 +62,25 @@ export {
   type CompositionMarkersProviderProps,
 } from './markers';
 export { getRootComponent, registerRoot } from './register-root';
+
+/**
+ * Frame-scoping timeline components (restored from the pre-split core):
+ * Sequence/Series/Loop/Freeze scope time, AbsoluteFill is the layout
+ * baseline, HtmlInCanvas renders HTML into a canvas fast lane.
+ */
+export {
+  Sequence,
+  type SequenceLayout,
+  type SequenceProps,
+  Series,
+  type SeriesProps,
+  type SeriesSequenceProps,
+  Loop,
+  type LoopProps,
+  Freeze,
+  type FreezeProps,
+  AbsoluteFill,
+  type AbsoluteFillProps,
+  HtmlInCanvas,
+  type HtmlInCanvasProps,
+} from './components';

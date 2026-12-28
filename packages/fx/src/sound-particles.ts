@@ -15,7 +15,6 @@
 
 import {
   ParticleSystem,
-  createParticleSystem,
   renderParticles,
   type FramePixels,
   type Particle,
@@ -155,7 +154,8 @@ export const modulateFromSpectrum = (
     beatDisplacement = 0.3,
     sizeBin = 16,
     opacityBin = 24,
-    beatColor,
+    // Accepted for API symmetry with createSoundParticles; modulation uses the raw beat value.
+    beatColor: _beatColor,
   } = options;
   const beat = input.beat ?? 0;
   const sizeMag = input.spectrum[sizeBin] ?? 0;
