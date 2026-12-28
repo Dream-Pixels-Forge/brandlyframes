@@ -173,3 +173,48 @@ describe('spring — validation', () => {
     ).toThrow(/settle/);
   });
 });
+
+describe('spring numerical stability (regression: overdamped blowup)', () => {
+  // The raw semi-implicit Euler scheme explodes when damping·dt/mass > 2:
+  // the velocity update factor (1 - c·dt/m) flips sign and amplifies each
+  // step. Found by differential comparison against Remotion —
+  // spring({damping: 200}) produced -5.7e5 by frame 10 and -2.6e89 by 120.
+  // Substepped integration restores stability; stable configs keep exactly
+  // one substep, so their trajectories stay bit-identical.
+
+  it('stays finite and bounded for heavily overdamped configs', () => {
+    const config = { damping: 200, mass: 1, stiffness: 100 };
+    for (let frame = 0; frame <= 200; frame += 10) {
+      const value = spring({ frame, fps: 30, config });
+      expect(Number.isFinite(value)).toBe(true);
+      expect(Math.abs(value)).toBeLessThan(10);
+    }
+    // Overdamped springs approach the target monotonically — no overshoot.
+    const late = spring({ frame: 200, fps: 30, config });
+    expect(late).toBeGreaterThan(0.9);
+    expect(late).toBeLessThanOrEqual(1.0001);
+  });
+
+  it('stays finite across extreme-but-valid configs at any fps', () => {
+    const configs = [
+      { damping: 1000, mass: 0.1, stiffness: 100 },
+      { damping: 0, mass: 0.01, stiffness: 10000 }, // undamped: oscillates, must stay bounded
+      { damping: 50, mass: 1, stiffness: 10000 },
+      { damping: 200, mass: 1, stiffness: 100 },
+    ];
+    for (const config of configs) {
+      for (const fps of [1, 30, 240]) {
+        for (const frame of [0, 5, 30, 120, 600]) {
+          const value = spring({ frame, fps, config, from: 0, to: 1 });
+          expect(Number.isFinite(value)).toBe(true);
+          expect(Math.abs(value)).toBeLessThan(1e3);
+        }
+      }
+    }
+  });
+
+  it('is deterministic across calls for previously-unstable configs', () => {
+    const config = { damping: 200, mass: 1, stiffness: 100 };
+    expect(spring({ frame: 37, fps: 30, config })).toBe(spring({ frame: 37, fps: 30, config }));
+  });
+});

@@ -55,6 +55,7 @@ Also covered under a different name: `VERSION` → `BRANDLYFRAMES_VERSION`;
 | GAP-007 | Environment detection (`getBrandlyFramesEnvironment` + hook) | core-utils / core-context | MISSING | [OBS-007] BrandlyFrames-named, deterministic |
 | GAP-008 | **AI feature: implement @brandlyframes/ai stubs** | ai | MISSING | autoCaptions/translateText/dubAudio/generateImage/generateVideo via injectable providers (BF-220 registry already exists; functions are stubs) |
 | GAP-009 | **AI feature: MCP AI tools** | mcp | MISSING | ai_list_providers, ai_generate_image, ai_generate_video, ai_auto_captions, ai_translate_text, ai_dub_audio; injectable deps; e2e tests |
+| GAP-010 | **spring stability (found by differential verification)** | core-animation | DIVERGENT | Overdamped configs (damping·dt/mass > 2) exploded exponentially — Remotion stays bounded. Fixed with stability substepping + divergence guards; stable configs bit-identical. See dev-notes/reports/remotion-differential-parity.md |
 
 ### GAPS — DEFERRED (dispositioned, with rationale)
 | Item | Class | Rationale |
@@ -97,6 +98,8 @@ Also covered under a different name: `VERSION` → `BRANDLYFRAMES_VERSION`;
 - [x] All four gates green repo-wide: build 48/48, type-check 71/71, test 95/95 tasks, lint clean.
 - [x] Changeset present (`.changeset/goal-03-parity-ai-mcp.md`, minor, lockstep group).
 - [x] Independent audit verdict: **MET, confidence 10/10** (reviewer agent, gates + all 9 GAP test files + cleanroom + changeset verified; finding: lockfile commit — resolved).
+- [x] **Differential numeric verification vs Remotion 4.0.552** (interpolate exact, Easing endpoint micro-diff documented, spring stable post-GAP-010, random streams intentionally distinct): `dev-notes/reports/remotion-differential-parity.md`.
+- [x] GAP-010 fixed: spring overdamped stability (substepping + divergence guards + measureSpring fps validation), 154/154 core-animation tests.
 
 ## Anti-drift rules
 - Clean-room: no Remotion source text copied into BrandlyFrames (behavior observed, code written fresh).
