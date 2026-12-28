@@ -2,13 +2,13 @@
 // This file is .ts (not .tsx) so JSX syntax inside template literals won't be parsed
 
 export const helloVideoCode = `import { registerRoot, Composition, useCurrentFrame, useVideoConfig, spring, interpolate } from 'brandlyframes';
-import { Player } from '@brandlyframes/player';
 
 const MyVideo = () => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   
-  const scale = spring(frame, {
+  const scale = spring({
+    frame,
     fps,
     durationInFrames: 60,
     from: 0.5,
@@ -39,20 +39,21 @@ const MyVideo = () => {
   );
 };
 
-registerRoot(MyVideo);
+const App = () => (
+  <Composition
+    id="my-video"
+    component={MyVideo}
+    durationInFrames={300}
+    fps={30}
+    width={1280}
+    height={720}
+  />
+);
 
-export default function App() {
-  return (
-    <Player 
-      compositionId="my-video" 
-      autoPlay 
-      loop 
-      controls 
-      width={1280} 
-      height={720}
-    />
-  );
-}`;
+// Register the root at module level; <Composition> registers its id
+// when the tree renders (ids must stay unique).
+registerRoot(App);
+`;
 
 export const frameContextCode = `// What the frame context provides:
 interface FrameContext {
@@ -76,7 +77,7 @@ const { fps, width, height, durationInFrames } = useVideoConfig();
 
 // All animations derive from frame:
 const opacity = interpolate(frame, [0, 30], [0, 1]);
-const scale = spring(frame, { fps, durationInFrames: 60, from: 0, to: 1 });
+const scale = spring({ frame, fps, durationInFrames: 60, from: 0, to: 1 });
 const rotation = interpolate(frame, [0, durationInFrames], [0, 360]);`;
 
 export const compositionCode = `import { registerRoot, Composition } from 'brandlyframes';
@@ -87,8 +88,7 @@ const MyVideo = () => {
   return <div>Frame: {frame}</div>;
 };
 
-// Register at module level (top of file)
-registerRoot(
+const App = () => (
   <Composition
     id="my-video"                    // Unique identifier
     component={MyVideo}              // React component
@@ -107,7 +107,10 @@ registerRoot(
       durationInFrames: props.text ? 600 : 300,
     })}
   />
-);`;
+);
+
+// Register the root component at module level (top of file)
+registerRoot(App);`;
 
 export const sequenceCode = `import { Sequence, useCurrentFrame } from 'brandlyframes';
 
@@ -121,8 +124,9 @@ const Scene = () => {
 </Sequence>
 
 // Props:
-// from: number           // Start frame (inclusive)
-// durationInFrames?: number // Optional: clamp children
+// from?: number              // Start frame (inclusive, default 0)
+// durationInFrames: number   // Required: length in frames
+// layout?: 'absolute-fill' | 'none'  // wrapper for children (default absolute-fill)
 // children: ReactNode`;
 
 export const seriesCode = `import { Series, useCurrentFrame } from 'brandlyframes';
@@ -178,7 +182,7 @@ const opacity = interpolate(frame, [0, 100], [0, 1]);
 
 // With easing
 const scale = interpolate(frame, [0, 60], [1, 2], {
-  easing: Easing.easeOutExpo,
+  easing: Easing.exp.out,
 });
 
 // Extrapolation
@@ -194,54 +198,41 @@ const color = interpolateColors(frame, [0, 60], ['#000', '#FF6A00']);`;
 
 export const springCode = `import { spring } from 'brandlyframes';
 
-const scale = spring(frame, {
+// One object argument: frame, fps, plus optional from/to/config.
+const scale = spring({
+  frame,
   fps: 30,
-  durationInFrames: 60,
+  durationInFrames: 60,   // spring reaches \`to\` at exactly this frame
   from: 0,
   to: 1,
-  stiffness: 100,    // Spring stiffness
-  damping: 10,       // Damping ratio
-  mass: 1,           // Mass
-  clamp: true,       // Clamp to [from, to]
-});
-
-// Presets available:
-spring.bouncy(frame, { fps, durationInFrames: 60, from: 0, to: 1 });
-spring.smooth(frame, { fps, durationInFrames: 60, from: 0, to: 1 });
-spring.snappy(frame, { fps, durationInFrames: 60, from: 0, to: 1 });`;
+  config: {
+    stiffness: 100,            // higher = snappier
+    damping: 10,               // higher = less oscillation
+    mass: 1,
+    overshootClamping: true,   // never move past [from, to]
+  },
+});`;
 
 
 export const easingCode = `import { Easing } from 'brandlyframes';
 
-// Standard easings
+// Curve families expose { in, out, inOut }; the curves without variants
+// (linear, bezier, steps) are plain functions.
 Easing.linear
-Easing.easeInQuad
-Easing.easeOutQuad
-Easing.easeInOutQuad
-Easing.easeInCubic
-Easing.easeOutCubic
-Easing.easeInOutCubic
-Easing.easeInQuart
-Easing.easeOutQuart
-Easing.easeInOutQuart
-Easing.easeInQuint
-Easing.easeOutQuint
-Easing.easeInOutQuint
-Easing.easeInExpo
-Easing.easeOutExpo
-Easing.easeInOutExpo
-Easing.easeInCirc
-Easing.easeOutCirc
-Easing.easeInOutCirc
-Easing.easeInBack
-Easing.easeOutBack
-Easing.easeInOutBack
-Easing.easeInElastic
-Easing.easeOutElastic
-Easing.easeInOutElastic`;
+Easing.quad.in / Easing.quad.out / Easing.quad.inOut
+Easing.cubic.in / Easing.cubic.out / Easing.cubic.inOut
+Easing.poly(4).in                 // tⁿ for any n
+Easing.sin.in / Easing.sin.out / Easing.sin.inOut
+Easing.circle.in / Easing.circle.out / Easing.circle.inOut
+Easing.exp.in / Easing.exp.out / Easing.exp.inOut
+Easing.bounce.in / Easing.bounce.out / Easing.bounce.inOut
+Easing.elastic.in / Easing.elastic.out / Easing.elastic.inOut
+Easing.back(1.7).in               // overshoot, optional tension
+Easing.bezier(x1, y1, x2, y2)     // custom cubic bezier
+Easing.steps(5)                   // stepped; 'start' | 'end' position`;
 
 
-export const timeHelpersCode = `import { sec, ms, tc, frames } from 'brandlyframes';
+export const timeHelpersCode = `import { sec, ms, tc } from 'brandlyframes';
 
 // Convert time to frames (at current fps)
 sec(2.5)      // 75 frames at 30fps

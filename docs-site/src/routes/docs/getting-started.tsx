@@ -108,13 +108,16 @@ const HelloVideo = () => {
   const { width, height, fps } = useVideoConfig();
 
   // Spring animation: scale from 0.5 to 1.2 over 60 frames
-  const scale = spring(frame, {
+  const scale = spring({
+    frame,
     fps,
     durationInFrames: 60,
     from: 0.5,
     to: 1.2,
-    stiffness: 100,
-    damping: 15,
+    config: {
+      stiffness: 100,
+      damping: 15,
+    },
   });
 
   // Fade in/out over the composition duration
