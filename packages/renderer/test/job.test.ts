@@ -83,6 +83,32 @@ const healthyTab = (): FakeTab => {
   return tab;
 };
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Tab whose middle-chunk frames (4–7) are slow, so the 2-frame tail chunk
+ * [8,10) completes BEFORE the middle [4,8) — the chunk-done ordering CI
+ * exposed when the test assumed tail-last.
+ */
+const slowMiddleTab = (): FakeTab => {
+  const tab: FakeTab = {
+    url: 'http://localhost:3000',
+    seeks: [],
+    closed: false,
+    gotoFrame: async (frame: number) => {
+      if (tab.closed) throw new Error('tab closed');
+      tab.seeks.push(frame);
+      if (frame >= 4 && frame <= 7) await sleep(20);
+    },
+    screenshotPng: async (): Promise<Uint8Array> =>
+      new Uint8Array([tab.seeks[tab.seeks.length - 1] ?? 0]),
+    close: async () => {
+      tab.closed = true;
+    },
+  };
+  return tab;
+};
+
 const makeOutDir = async (): Promise<string> => mkdtemp(join(tmpdir(), 'bf-job-'));
 
 const readManifest = async (outDir: string) =>
@@ -142,12 +168,66 @@ describe('runRenderJob — capture + progress', () => {
       }
       expect(frameDones[frameDones.length - 1]).toBe(10);
       expect(frameEvents.every((event) => event.framesTotal === 10)).toBe(true);
-      const lastChunkDone = events[events.length - 1] as Extract<RenderProgress, { type: 'chunk-done' }>;
-      expect(lastChunkDone.chunk).toEqual({ start: 8, end: 10 });
-      expect(lastChunkDone.framesDone).toBe(10);
+      // Chunk-done ORDER is not deterministic under concurrency 2: the 2-frame
+      // tail chunk [8,10) can complete before a slower 4-frame middle chunk
+      // (observed on CI). Assert the SET of completed chunks and the final
+      // cumulative count — never the sequence.
+      const chunkDones = events.filter(
+        (event): event is Extract<RenderProgress, { type: 'chunk-done' }> =>
+          event.type === 'chunk-done',
+      );
+      expect(chunkDones).toHaveLength(3);
+      expect(chunkDones.map((event) => event.chunk)).toEqual(
+        expect.arrayContaining([
+          { start: 0, end: 4 },
+          { start: 4, end: 8 },
+          { start: 8, end: 10 },
+        ]),
+      );
+      expect(Math.max(...chunkDones.map((event) => event.framesDone))).toBe(10);
 
       // No leftover temp manifests.
       expect(files.some((file) => file.includes('.tmp'))).toBe(false);
+    } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
+  });
+
+  it('reports every chunk when a late chunk finishes before an earlier one', async () => {
+    // Regression for the CI-only failure: with concurrency 2 the tail chunk
+    // [8,10) can complete BEFORE the middle [4,8). The job must report all
+    // three chunks regardless of completion order — the old "last event is
+    // the tail chunk" assertion encoded chunk order as if guaranteed.
+    const outDir = await makeOutDir();
+    try {
+      const pool = makePool(slowMiddleTab);
+      const events: RenderProgress[] = [];
+      const result = await runRenderJob(
+        {
+          url: 'http://localhost:3000',
+          start: 0,
+          end: 10,
+          outDir,
+          concurrency: 2,
+          chunkSize: 4,
+          onProgress: (progress) => events.push(progress),
+        },
+        () => Promise.resolve(pool.launcher),
+      );
+      expect(result.framesRendered).toBe(10);
+
+      const chunkDones = events.filter(
+        (event): event is Extract<RenderProgress, { type: 'chunk-done' }> =>
+          event.type === 'chunk-done',
+      );
+      expect(chunkDones).toHaveLength(3);
+      const tailIndex = chunkDones.findIndex((event) => event.chunk.start === 8);
+      const middleIndex = chunkDones.findIndex((event) => event.chunk.start === 4);
+      // The slow middle finishes last — exactly the ordering CI exposed.
+      expect(middleIndex).toBe(chunkDones.length - 1);
+      expect(tailIndex).toBeLessThan(middleIndex);
+      // The final cumulative count rides the last-completing chunk.
+      expect(chunkDones[middleIndex].framesDone).toBe(10);
     } finally {
       await rm(outDir, { recursive: true, force: true });
     }
