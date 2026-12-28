@@ -28,6 +28,12 @@ export interface SceneBenchmarkOptions {
   readonly tolerance?: number;
   /** Speedup target for the verdict. Default 3. */
   readonly speedupTarget?: number;
+  /**
+   * Clock used for per-frame measurement (default `performance.now`).
+   * Injectable so tests can drive the suite with a deterministic clock
+   * instead of runner-dependent wall-clock busy-waits.
+   */
+  readonly now?: () => number;
 }
 
 /** Result of benchmarking one scene through both paths. */
@@ -55,16 +61,17 @@ async function benchmarkSceneFrame(
   path: BenchmarkablePath,
   scene: StandardScene,
   frame: number,
+  now: () => number,
 ): Promise<{ ms: number; pixels: Uint8ClampedArray }> {
   const url = sceneUrl(scene.id);
-  const start = performance.now();
+  const start = now();
   const result = await path.renderFrame({
     url,
     frame,
     width: scene.width,
     height: scene.height,
   });
-  return { ms: performance.now() - start, pixels: result.pixels };
+  return { ms: now() - start, pixels: result.pixels };
 }
 
 /** Max absolute per-channel pixel difference between two RGBA buffers. */
@@ -91,6 +98,8 @@ export async function runSceneBenchmark(
 ): Promise<SceneBenchmarkReport> {
   const tolerance = options.tolerance ?? 0.01;
   const speedupTarget = options.speedupTarget ?? 3;
+  // Wrapped, never detached: `performance.now` requires its `this` binding.
+  const now = options.now ?? (() => performance.now());
 
   const sceneIds = options.scenes ?? STANDARD_SCENES.map((s) => s.id);
   const scenes: SceneBenchmarkResult[] = [];
@@ -109,8 +118,8 @@ export async function runSceneBenchmark(
     let baselineMs = 0;
     let candidateMs = 0;
     for (let frame = 0; frame < frameCount; frame++) {
-      baselineMs += (await benchmarkSceneFrame(baseline, scene, frame)).ms;
-      candidateMs += (await benchmarkSceneFrame(candidate, scene, frame)).ms;
+      baselineMs += (await benchmarkSceneFrame(baseline, scene, frame, now)).ms;
+      candidateMs += (await benchmarkSceneFrame(candidate, scene, frame, now)).ms;
     }
     totalBaselineMs += baselineMs;
     totalCandidateMs += candidateMs;
@@ -128,8 +137,8 @@ export async function runSceneBenchmark(
     });
 
     // Tolerance check: re-render one frame through both paths and compare.
-    const baseFrame = await benchmarkSceneFrame(baseline, scene, frameCount - 1);
-    const candFrame = await benchmarkSceneFrame(candidate, scene, frameCount - 1);
+    const baseFrame = await benchmarkSceneFrame(baseline, scene, frameCount - 1, now);
+    const candFrame = await benchmarkSceneFrame(candidate, scene, frameCount - 1, now);
     const maxDiff = maxPixelDiff(baseFrame.pixels, candFrame.pixels);
 
     const speedup = candidateMs > 0 ? baselineMs / candidateMs : 0;
