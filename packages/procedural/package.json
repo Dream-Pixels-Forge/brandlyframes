@@ -17,7 +17,7 @@
     "react": ">=18"
   },
   "dependencies": {
-    "brandlyframes": "workspace:*",
+    "@brandlyframes/core-context": "workspace:*",
     "@brandlyframes/noise": "workspace:*",
     "@brandlyframes/shapes": "workspace:*"
   },

@@ -75,6 +75,12 @@ export interface BenchmarkOptions {
   readonly tolerance?: number;
   /** Speedup target factor. Default 3. */
   readonly speedupTarget?: number;
+  /**
+   * Clock used for per-frame measurement (default `performance.now`).
+   * Injectable so tests can drive benchmarks with a deterministic clock
+   * instead of runner-dependent wall-clock busy-waits.
+   */
+  readonly now?: () => number;
 }
 
 /** A render path that can be benchmarked. */

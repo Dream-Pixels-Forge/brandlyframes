@@ -5,7 +5,7 @@
  * Clean-room implementation.
  */
 
-import { useCurrentFrame, useVideoConfig } from 'brandlyframes';
+import { useCurrentFrame, useVideoConfig } from '@brandlyframes/core-context';
 
 /**
  * 1D noise function (simple pseudo-random).

@@ -6,7 +6,7 @@
  */
 
 import type { FC, SVGAttributes } from 'react';
-import { useCurrentFrame, useVideoConfig } from 'brandlyframes';
+import { useCurrentFrame, useVideoConfig } from '@brandlyframes/core-context';
 
 /**
  * Shape style options.

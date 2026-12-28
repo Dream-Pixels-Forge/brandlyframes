@@ -16,11 +16,27 @@ import {
 // Fake render path
 // ---------------------------------------------------------------------------
 
+/**
+ * Deterministic clock (same pattern as suite.test.ts): wall-clock busy-waits
+ * are runner-dependent — shared CI CPUs distort sub-100ms ratios — so the
+ * ratio tests inject this clock and the fake paths consume it exactly.
+ */
+interface TestClock {
+  now: () => number;
+  advance: (ms: number) => void;
+}
+
+function makeClock(): TestClock {
+  let t = 1_000;
+  return { now: () => t, advance: (ms: number) => { t += ms; } };
+}
+
 class FakePath {
   constructor(
     readonly backend: string,
     readonly msPerFrame: number,
     readonly pixelValue: number,
+    readonly clock?: TestClock,
   ) {}
 
   async renderFrame(_options: {
@@ -35,10 +51,16 @@ class FakePath {
     readonly height: number;
     readonly pixels: Uint8ClampedArray;
   }> {
-    // Add a deterministic delay so performance.now() measures something real.
-    const start = performance.now();
-    while (performance.now() - start < this.msPerFrame) {
-      // busy-wait for the simulated render time
+    if (this.clock) {
+      // Consume exactly msPerFrame on the injected clock — deterministic.
+      const start = this.clock.now();
+      while (this.clock.now() - start < this.msPerFrame) this.clock.advance(0.5);
+    } else {
+      // Real busy-wait so the default performance.now path measures something.
+      const start = performance.now();
+      while (performance.now() - start < this.msPerFrame) {
+        // busy-wait for the simulated render time
+      }
     }
     const pixels = new Uint8ClampedArray(640 * 480 * 4);
     pixels.fill(this.pixelValue);
@@ -58,10 +80,11 @@ class FakePath {
 
 describe('runBenchmark', () => {
   it('benchmarks multiple paths and reports fastest/slowest', async () => {
-    const fast = new FakePath('gpu', 20, 100);
-    const slow = new FakePath('screenshot', 100, 100);
+    const clock = makeClock();
+    const fast = new FakePath('gpu', 20, 100, clock);
+    const slow = new FakePath('screenshot', 100, 100, clock);
 
-    const report = await runBenchmark([slow, fast], { frameCount: 5 });
+    const report = await runBenchmark([slow, fast], { frameCount: 5, now: clock.now });
 
     expect(report.frameCount).toBe(5);
     expect(report.summary.backendCount).toBe(2);
@@ -70,18 +93,19 @@ describe('runBenchmark', () => {
   });
 
   it('computes speedup correctly in comparisons', async () => {
-    const fast = new FakePath('gpu', 20, 100);
-    const slow = new FakePath('screenshot', 100, 100);
+    // Injected clock: 100ms vs 20ms per frame → exactly 5x on any runner
+    // (the busy-wait version's >2x assertion was runner-dependent).
+    const clock = makeClock();
+    const fast = new FakePath('gpu', 20, 100, clock);
+    const slow = new FakePath('screenshot', 100, 100, clock);
 
-    const report = await runBenchmark([slow, fast], { frameCount: 5 });
+    const report = await runBenchmark([slow, fast], { frameCount: 5, now: clock.now });
 
     expect(report.comparisons).toHaveLength(1);
     const comp = report.comparisons[0];
     expect(comp.baseline.backend).toBe('screenshot');
     expect(comp.candidate.backend).toBe('gpu');
-    expect(comp.speedup).toBeGreaterThan(1);
-    // screenshot (~100ms) is significantly slower than gpu (~20ms)
-    expect(comp.speedup).toBeGreaterThan(2);
+    expect(comp.speedup).toBeCloseTo(5, 5);
   });
 
   it('reports within tolerance when pixels match', async () => {
@@ -142,28 +166,31 @@ describe('runBenchmark', () => {
 
 describe('comparePaths', () => {
   it('produces a comparison between baseline and candidate', async () => {
-    const baseline = new FakePath('screenshot', 100, 100);
-    const candidate = new FakePath('gpu', 20, 100);
+    const clock = makeClock();
+    const baseline = new FakePath('screenshot', 100, 100, clock);
+    const candidate = new FakePath('gpu', 20, 100, clock);
 
-    const comp = await comparePaths(baseline, candidate, { frameCount: 4 });
+    const comp = await comparePaths(baseline, candidate, { frameCount: 4, now: clock.now });
 
     expect(comp.baseline.backend).toBe('screenshot');
     expect(comp.candidate.backend).toBe('gpu');
-    expect(comp.speedup).toBeGreaterThan(1);
-    expect(comp.meetsSpeedupTarget).toBe(true); // ~5x >= 3x target
+    expect(comp.speedup).toBeCloseTo(5, 5); // exact on the injected clock
+    expect(comp.meetsSpeedupTarget).toBe(true); // 5x >= 3x target
     expect(comp.withinTolerance).toBe(true);
   });
 
   it('reports below target when speedup is insufficient', async () => {
-    const baseline = new FakePath('screenshot', 100, 100);
-    const candidate = new FakePath('gpu', 90, 100); // only ~1.1x
+    const clock = makeClock();
+    const baseline = new FakePath('screenshot', 100, 100, clock);
+    const candidate = new FakePath('gpu', 90, 100, clock); // 100/90 ≈ 1.11x
 
     const comp = await comparePaths(baseline, candidate, {
       frameCount: 4,
       speedupTarget: 3,
+      now: clock.now,
     });
 
-    expect(comp.speedup).toBeLessThan(3);
+    expect(comp.speedup).toBeCloseTo(100 / 90, 5);
     expect(comp.meetsSpeedupTarget).toBe(false);
   });
 });

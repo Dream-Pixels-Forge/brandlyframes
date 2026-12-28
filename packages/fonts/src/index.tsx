@@ -6,7 +6,8 @@
  */
 
 import type { FC } from 'react';
-import { useCurrentFrame, holdFrame, releaseFrame } from 'brandlyframes';
+import { useCurrentFrame } from '@brandlyframes/core-context';
+import { holdFrame, releaseFrame } from '@brandlyframes/core-runtime';
 
 /**
  * Font weight values.

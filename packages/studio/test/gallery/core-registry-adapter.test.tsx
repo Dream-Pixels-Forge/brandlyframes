@@ -6,7 +6,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { fireEvent, render } from '@testing-library/react';
-import { clearTemplates, listTemplates, registerTemplate, type Template } from 'brandlyframes/template-registry';
+import { clearTemplates, listTemplates, registerTemplate, type Template } from '@brandlyframes/core-registry';
 import { coreTemplateGalleryRegistry, TemplateGallery } from '../../src/gallery';
 
 function register(name: string, payload: unknown): void {

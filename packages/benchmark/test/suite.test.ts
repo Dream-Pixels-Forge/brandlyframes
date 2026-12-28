@@ -34,14 +34,51 @@ function fakePath(backend: string, msPerFrame: number, tint: number): Benchmarka
   };
 }
 
+/**
+ * Deterministic clock shared between the suite's measurement and the fake
+ * path's cost: wall-clock busy-waits are runner-dependent (shared CI CPUs
+ * distort sub-10ms ratios), so the aggregate test injects this instead.
+ */
+interface TestClock {
+  now: () => number;
+  advance: (ms: number) => void;
+}
+
+function makeClock(): TestClock {
+  let t = 1_000;
+  return { now: () => t, advance: (ms: number) => { t += ms; } };
+}
+
+/** Fake path that consumes exactly `msPerFrame` on the injected clock. */
+function fakePathOnClock(
+  backend: string,
+  msPerFrame: number,
+  clock: TestClock,
+): BenchmarkablePath {
+  return {
+    backend,
+    async renderFrame({ url, frame, width, height }) {
+      const start = clock.now();
+      while (clock.now() - start < msPerFrame) clock.advance(0.25);
+      void url; // suite passes benchmark-scene:// URLs; fake ignores them
+      const pixels = new Uint8ClampedArray(width * height * 4);
+      return { backend, frame, width, height, pixels };
+    },
+  };
+}
+
 describe('runSceneBenchmark', () => {
   it('benchmarks both paths on all 3 standard scenes', async () => {
-    const baseline = fakePath('screenshot', 8, 0);
-    const candidate = fakePath('gpu', 2, 0);
+    // Deterministic injected clock: the busy-wait ratio (8ms vs 2ms) is not
+    // reliable on shared CI runners — the 2ms wait overshot its timer
+    // granularity under contention and measured SLOWER (0.97x observed).
+    const clock = makeClock();
+    const baseline = fakePathOnClock('screenshot', 8, clock);
+    const candidate = fakePathOnClock('gpu', 2, clock);
 
     const report = await runSceneBenchmark(baseline, candidate, {
-      msPerFrame: { baseline: 8, candidate: 2 },
       framesPerScene: 2,
+      now: clock.now,
     });
 
     expect(report.scenes.map((s) => s.sceneId)).toEqual(
@@ -52,38 +89,47 @@ describe('runSceneBenchmark', () => {
       expect(scene.baseline.backend).toBe('screenshot');
       expect(scene.candidate.backend).toBe('gpu');
       expect(scene.baseline.frameCount).toBe(2);
-      expect(scene.speedup).toBeGreaterThan(1);
+      // Exact on the injected clock: 8ms baseline vs 2ms candidate per frame.
+      expect(scene.speedup).toBeCloseTo(4, 5);
       expect(scene.withinTolerance).toBe(true);
     }
   });
 
-  it('reports a measured aggregate speedup (validated, not asserted)', async () => {
-    const baseline = fakePath('screenshot', 9, 0);
-    const candidate = fakePath('gpu', 3, 0);
+  it('reports a measured aggregate speedup (validated on an injected clock, not asserted)', async () => {
+    // The clock is advanced by the fake paths themselves; the suite measures
+    // through the same clock, so the aggregate is exact on any runner:
+    // 9ms baseline vs 3ms candidate per frame → 3x, never hardcoded.
+    const clock = makeClock();
+    const baseline = fakePathOnClock('screenshot', 9, clock);
+    const candidate = fakePathOnClock('gpu', 3, clock);
 
     const report = await runSceneBenchmark(baseline, candidate, {
       framesPerScene: 2,
       speedupTarget: 2,
+      now: clock.now,
     });
 
-    // measured from the fake costs (~3x busy-wait ratio, diluted slightly
-    // by harness overhead) — never hardcoded
-    expect(report.measuredSpeedup).toBeGreaterThan(2);
-    expect(report.measuredSpeedup).toBeLessThan(4);
+    expect(report.measuredSpeedup).toBeCloseTo(3, 5);
     expect(report.meetsSpeedupTarget).toBe(true);
     expect(report.speedupTarget).toBe(2);
   });
 
   it('flags scenes below the speedup target instead of asserting 3x', async () => {
-    const baseline = fakePath('screenshot', 4, 0);
-    const candidate = fakePath('gpu', 4, 0);
+    // Equal costs on the injected clock → the measured speedup is exactly
+    // 1x, below the 3x target. The busy-wait version of this test measured
+    // <1.5x only by luck: equal-cost waits diverge under CI contention
+    // (timer granularity hits the two loops differently).
+    const clock = makeClock();
+    const baseline = fakePathOnClock('screenshot', 4, clock);
+    const candidate = fakePathOnClock('gpu', 4, clock);
 
     const report = await runSceneBenchmark(baseline, candidate, {
       framesPerScene: 2,
       speedupTarget: 3,
+      now: clock.now,
     });
 
-    expect(report.measuredSpeedup).toBeLessThan(1.5);
+    expect(report.measuredSpeedup).toBeCloseTo(1, 5);
     expect(report.meetsSpeedupTarget).toBe(false);
   });
 

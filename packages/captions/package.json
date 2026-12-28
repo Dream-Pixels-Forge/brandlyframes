@@ -24,9 +24,7 @@
     "dev": "vitest"
   },
   "dependencies": {
-    "@brandlyframes/design": "workspace:*",
-    "brandlyframes": "workspace:*"
-  },
+    "@brandlyframes/design": "workspace:*"},
   "devDependencies": {
     "@brandlyframes/fonts": "workspace:*",
     "@brandlyframes/frames": "workspace:*",

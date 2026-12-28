@@ -80,12 +80,6 @@ global.performance = {
   toJSON: vi.fn(() => ({})),
 } as unknown as Performance;
 
-// Mock brandlyframes hooks
-vi.mock('brandlyframes', () => ({
-  useCurrentFrame: vi.fn(() => 0),
-  useVideoConfig: vi.fn(() => ({ fps: 30, width: 1920, height: 1080, durationInFrames: 90 })),
-}));
-
 const simpleRectAnimation = {
   v: '5.7.5',
   fr: 30,

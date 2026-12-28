@@ -11,19 +11,23 @@
  * {@link Series}, {@link Loop} and {@link Freeze}, and animate with
  * {@link interpolate}, {@link spring} and {@link interpolateColors}.
  *
+ * This package is the user-facing re-export shim over the `@brandlyframes/
+ * core-*` packages. It re-exports the same public contract as the pre-split
+ * monolithic core; import from `brandlyframes` in application code.
+ *
  * Strictly typed: the public API contains no `any`.
  */
 
 /**
  * Version of the `brandlyframes` package (mirrors package.json).
  */
-export const BRANDLYFRAMES_VERSION = '0.1.0';
+export const BRANDLYFRAMES_VERSION = '1.3.0';
 
 /**
- * Pure timing math (BF-003, BF-004): the frame computations behind the
- * timeline components, as total deterministic functions with no React, DOM
- * or wall-clock dependency. Useful for testing layouts and for building
- * custom timeline components on the same math.
+ * Pure timing math: the frame computations behind the timeline components,
+ * as total deterministic functions with no React, DOM or wall-clock
+ * dependency. Useful for testing layouts and for building custom timeline
+ * components on the same math.
  */
 export {
   isSequenceVisible,
@@ -41,13 +45,12 @@ export {
   validateVideoConfig,
   formatSequenceTrace,
   type SequenceScope,
-} from './timing';
+} from '@brandlyframes/core-timing';
 
 /**
- * Frame context (BF-006, context half): the provider that carries the
- * current frame and the video config through the component tree. The
- * timeline components mount it for you; export it for advanced runtimes
- * (Player, Studio, custom scopes).
+ * Frame context: the provider that carries the current frame and the video
+ * config through the component tree. The timeline components mount it for
+ * you; export it for advanced runtimes (Player, Studio, custom scopes).
  */
 export {
   FrameContext,
@@ -57,46 +60,29 @@ export {
   type FrameContextProviderProps,
   AudioDataProvider,
   type AudioDataProviderProps,
-} from './context';
+} from '@brandlyframes/core-context';
 
 /**
- * Frame hooks (BF-006, context half): the inputs every visual component
- * needs — the current frame, the composition config and the device pixel
- * ratio. All throw a helpful error when used outside a
- * {@link FrameContextProvider}.
- */
-export { useCurrentFrame, useVideoConfig, usePixelDensity, useCurrentScale, useIsInsideNonPremountFreeze, useBufferState, computeBufferState } from './hooks';
-
-/**
- * Audio-reactive hooks (BF-130/131/132): per-frame loudness, spectrum and
- * beat values derived from decoded audio, deterministic by frame. Audio is
- * analyzed once and cached per buffer+fps (`analyzeAudioBuffer` /
- * `getAudioAnalysis`); hooks sample the cache at the current frame. Sources
- * are injected per composition with `<AudioDataProvider>`; without one the
- * hooks return neutral values (SSR / render workers stay deterministic).
+ * Frame hooks: the inputs every visual component needs — the current frame,
+ * the composition config and the device pixel ratio. All throw a helpful
+ * error when used outside a {@link FrameContextProvider}.
  */
 export {
-  useAudioData,
-  useBeat,
-  useLoudness,
-  useSpectrum,
-  analyzeAudioBuffer,
-  getAudioAnalysis,
-  getLoudnessAtFrame,
-  getSpectrumAtFrame,
-  getBeatAtFrame,
-  type AudioFrameData,
-  type AudioAnalysis,
-  type AnalyzeAudioOptions,
-  type AudioBufferLike,
-  type Beat,
-} from './hooks';
+  useCurrentFrame,
+  useVideoConfig,
+  usePixelDensity,
+  useCurrentScale,
+  useIsInsideNonPremountFreeze,
+  useBufferState,
+  computeBufferState,
+} from '@brandlyframes/core-context';
 
 /**
- * Timeline components (BF-003, BF-004): frame-scoping building blocks.
- * {@link Sequence} offsets and truncates time, {@link Series} lays out
- * children back-to-back, {@link Loop} wraps time, {@link Freeze} pins it,
- * and {@link AbsoluteFill} is the style baseline for every layer.
+ * Timeline components: frame-scoping building blocks. {@link Sequence}
+ * offsets and truncates time, {@link Series} lays out children back-to-back,
+ * {@link Loop} wraps time, {@link Freeze} pins it, {@link AbsoluteFill} is
+ * the style baseline for every layer, and {@link HtmlInCanvas} renders HTML
+ * into a canvas fast lane.
  */
 export {
   Sequence,
@@ -113,12 +99,12 @@ export {
   type AbsoluteFillProps,
   HtmlInCanvas,
   type HtmlInCanvasProps,
-} from './components';
+} from '@brandlyframes/core-runtime';
 
 /**
- * Animation utilities (BF-005): pure TypeScript, zero React or DOM imports
- * (safe in render workers and Node). {@link interpolate} maps values across
- * ranges, {@link Easing} provides easing curves, {@link spring} provides
+ * Animation utilities: pure TypeScript, zero React or DOM imports (safe in
+ * render workers and Node). {@link interpolate} maps values across ranges,
+ * {@link Easing} provides easing curves, {@link spring} provides
  * physics-based motion, and {@link interpolateColors} interpolates colors.
  */
 export {
@@ -132,14 +118,13 @@ export {
   spring,
   type SpringConfig,
   type SpringProps,
-} from './animation';
+} from '@brandlyframes/core-animation';
 
 /**
- * Composition registry (BF-002) and Zod props validation (BF-008):
- * declare compositions with {@link Composition}, read them back with
- * {@link getCompositions}, and resolve runtime metadata (async
- * `calculateMetadata` overrides, schema-validated props) with
- * {@link resolveCompositionMetadata}.
+ * Composition registry and Zod props validation: declare compositions with
+ * {@link Composition}, read them back with {@link getCompositions}, and
+ * resolve runtime metadata (async `calculateMetadata` overrides,
+ * schema-validated props) with {@link resolveCompositionMetadata}.
  */
 export {
   Composition,
@@ -159,14 +144,13 @@ export {
   type RegisteredComposition,
   resolveCompositionMetadata,
   type ResolvedCompositionMetadata,
-} from './registry';
+} from '@brandlyframes/core-registry';
 
 /**
- * Runtime primitives: the entry-point bootstrap ({@link registerRoot},
- * BF-002), frame-blocking async readiness ({@link holdFrame}/
- * {@link releaseFrame}, BF-006), named composition markers
- * ({@link useMarker}, BF-401) and the frame-driven media primitives
- * {@link Img}, {@link Audio} and {@link Video} (BF-007).
+ * Runtime primitives: the entry-point bootstrap ({@link registerRoot}),
+ * frame-blocking async readiness ({@link holdFrame}/{@link releaseFrame}),
+ * named composition markers ({@link useMarker}) and the frame-driven media
+ * primitives {@link Img}, {@link Audio} and {@link Video}.
  */
 export {
   assertNoLeakedHolds,
@@ -216,13 +200,12 @@ export {
   type CompositionMarkersProviderProps,
   getRootComponent,
   registerRoot,
-} from './runtime';
+} from '@brandlyframes/core-runtime';
 
 /**
  * Framework-free utilities — no React, no DOM (safe in render workers and
  * Node): input props bootstrap, static asset paths, seeded randomness
- * ({@link random}, {@link randomInt}, {@link randomPick}, BF-400) and time
- * helpers ({@link sec}, {@link ms}, {@link tc}, BF-401).
+ * ({@link random}) and time helpers ({@link sec}, {@link ms}, {@link tc}).
  */
 export {
   getInputProps,
@@ -237,4 +220,4 @@ export {
   ms,
   sec,
   tc,
-} from './utils';
+} from '@brandlyframes/core-utils';

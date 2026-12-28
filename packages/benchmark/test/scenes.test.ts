@@ -37,7 +37,9 @@ describe('generateScenePixels', () => {
     for (const scene of STANDARD_SCENES) {
       const f0 = generateScenePixels(scene.id, 0, scene.width, scene.height);
       const f1 = generateScenePixels(scene.id, 1, scene.width, scene.height);
-      expect(Array.from(f0)).not.toEqual(Array.from(f1));
+      // Compare the typed arrays directly — Array.from would box ~1M numbers
+      // per buffer and time out on slow CI runners.
+      expect(f0).not.toEqual(f1);
     }
   });
 

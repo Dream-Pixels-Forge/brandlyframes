@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { holdFrame, releaseFrame, getActiveHolds, clearFrameHolds } from 'brandlyframes';
+import { holdFrame, releaseFrame, getActiveHolds, clearFrameHolds } from '@brandlyframes/core-runtime';
 import {
   FontRegistry,
   fontRegistry,

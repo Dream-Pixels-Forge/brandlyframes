@@ -93,9 +93,6 @@ importers:
       '@brandlyframes/zod-types':
         specifier: workspace:*
         version: link:../zod-types
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       react:
         specifier: '>=18'
         version: 19.3.0
@@ -140,9 +137,6 @@ importers:
 
   packages/audio-reactive:
     dependencies:
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       react:
         specifier: '>=18'
         version: 19.3.0
@@ -190,9 +184,6 @@ importers:
       '@brandlyframes/zod-types':
         specifier: workspace:*
         version: link:../zod-types
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       zod:
         specifier: ^3.23.0
         version: 3.25.76
@@ -214,10 +205,6 @@ importers:
         version: 3.2.7(@types/node@20.19.43)(happy-dom@21.0.1)(jiti@2.7.0)(jsdom@30.1.3)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
 
   packages/bundler:
-    dependencies:
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -261,46 +248,31 @@ importers:
 
   packages/camera:
     dependencies:
+      '@brandlyframes/core-context':
+        specifier: workspace:*
+        version: link:../core-context
       '@brandlyframes/fx':
         specifier: workspace:*
         version: link:../fx
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
     devDependencies:
-      '@types/node':
-        specifier: ^24.19.2
-        version: 24.19.2
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.0
-      '@types/react-dom':
-        specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.0)
-      '@vitest/coverage-v8':
-        specifier: 5.0.4
-        version: 5.0.4(vitest@5.0.4)
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
       vitest:
-        specifier: ^5.0.4
-        version: 5.0.4(@types/node@24.19.2)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        specifier: ^3.1.0
+        version: 3.2.7(@types/node@24.19.2)(happy-dom@21.0.1)(jiti@2.7.0)(jsdom@30.1.3)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
 
   packages/captions:
     dependencies:
       '@brandlyframes/design':
         specifier: workspace:*
         version: link:../design
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
     devDependencies:
       '@brandlyframes/fonts':
         specifier: workspace:*
@@ -366,9 +338,6 @@ importers:
       '@brandlyframes/renderer':
         specifier: workspace:*
         version: link:../renderer
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       react:
         specifier: ^19
         version: 19.3.0
@@ -388,9 +357,24 @@ importers:
 
   packages/core:
     dependencies:
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
+      '@brandlyframes/core-animation':
+        specifier: workspace:*
+        version: link:../core-animation
+      '@brandlyframes/core-context':
+        specifier: workspace:*
+        version: link:../core-context
+      '@brandlyframes/core-registry':
+        specifier: workspace:*
+        version: link:../core-registry
+      '@brandlyframes/core-runtime':
+        specifier: workspace:*
+        version: link:../core-runtime
+      '@brandlyframes/core-timing':
+        specifier: workspace:*
+        version: link:../core-timing
+      '@brandlyframes/core-utils':
+        specifier: workspace:*
+        version: link:../core-utils
     devDependencies:
       '@types/node':
         specifier: ^20.19.43
@@ -401,33 +385,168 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      '@vitest/coverage-v8':
-        specifier: 5.0.4
-        version: 5.0.4(vitest@5.0.4)
-      esbuild:
-        specifier: ^0.25.0
-        version: 0.25.12
       react:
         specifier: ^19.3.0
         version: 19.3.0
       react-dom:
         specifier: ^19.3.0
         version: 19.3.0(react@19.3.0)
-      tsx:
-        specifier: ^4.23.15
-        version: 4.23.15
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.1.0
+        version: 3.2.7(@types/node@20.19.43)(happy-dom@21.0.1)(jiti@2.7.0)(jsdom@30.1.3)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
+
+  packages/core-animation:
+    devDependencies:
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.43
+      '@vitest/coverage-v8':
+        specifier: ^5.0.4
+        version: 5.0.4(vitest@5.0.4)
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
       vitest:
         specifier: ^5.0.4
-        version: 5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/core-context:
+    dependencies:
+      '@brandlyframes/core-timing':
+        specifier: workspace:*
+        version: link:../core-timing
+      '@brandlyframes/core-utils':
+        specifier: workspace:*
+        version: link:../core-utils
+    devDependencies:
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.43
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      '@vitest/coverage-v8':
+        specifier: ^5.0.4
+        version: 5.0.4(vitest@5.0.4)
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.3.0
+        version: 19.3.0(react@19.3.0)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^5.0.4
+        version: 5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/core-registry:
+    dependencies:
+      react:
+        specifier: ^19
+        version: 19.3.0
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.43
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      '@vitest/coverage-v8':
+        specifier: ^5.0.4
+        version: 5.0.4(vitest@5.0.4)
+      react-dom:
+        specifier: ^19.3.0
+        version: 19.3.0(react@19.3.0)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^5.0.4
+        version: 5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/core-runtime:
+    dependencies:
+      '@brandlyframes/core-context':
+        specifier: workspace:*
+        version: link:../core-context
+      '@brandlyframes/core-registry':
+        specifier: workspace:*
+        version: link:../core-registry
+      '@brandlyframes/core-timing':
+        specifier: workspace:*
+        version: link:../core-timing
+    devDependencies:
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.43
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      '@vitest/coverage-v8':
+        specifier: ^5.0.4
+        version: 5.0.4(vitest@5.0.4)
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.3.0
+        version: 19.3.0(react@19.3.0)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^5.0.4
+        version: 5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/core-timing:
+    devDependencies:
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.43
+      '@vitest/coverage-v8':
+        specifier: ^5.0.4
+        version: 5.0.4(vitest@5.0.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^5.0.4
+        version: 5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/core-utils:
+    devDependencies:
+      '@types/node':
+        specifier: ^20.0.0
+        version: 20.19.43
+      '@vitest/coverage-v8':
+        specifier: ^5.0.4
+        version: 5.0.4(vitest@5.0.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^5.0.4
+        version: 5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
   packages/create-brandlyframes:
     dependencies:
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       commander:
         specifier: ^12.0.0
         version: 12.1.0
@@ -493,9 +612,12 @@ importers:
 
   packages/fonts:
     dependencies:
-      brandlyframes:
+      '@brandlyframes/core-context':
         specifier: workspace:*
-        version: link:../core
+        version: link:../core-context
+      '@brandlyframes/core-runtime':
+        specifier: workspace:*
+        version: link:../core-runtime
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -546,9 +668,6 @@ importers:
 
   packages/fx:
     dependencies:
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       react:
         specifier: '>=18'
         version: 19.3.0
@@ -565,9 +684,6 @@ importers:
 
   packages/gif:
     dependencies:
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       react:
         specifier: '>=18'
         version: 19.3.0
@@ -608,9 +724,9 @@ importers:
 
   packages/lottie:
     dependencies:
-      brandlyframes:
+      '@brandlyframes/core-context':
         specifier: workspace:*
-        version: link:../core
+        version: link:../core-context
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -639,9 +755,15 @@ importers:
 
   packages/mcp:
     dependencies:
+      '@brandlyframes/ai':
+        specifier: workspace:*
+        version: link:../ai
       '@brandlyframes/cli':
         specifier: workspace:*
         version: link:../cli
+      '@brandlyframes/core-registry':
+        specifier: workspace:*
+        version: link:../core-registry
       '@brandlyframes/renderer':
         specifier: workspace:*
         version: link:../renderer
@@ -651,9 +773,6 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.0.0
         version: 1.32.1(zod@4.6.7)
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -669,10 +788,6 @@ importers:
         version: 3.2.7(@types/node@24.19.2)(happy-dom@21.0.1)(jiti@2.7.0)(jsdom@30.1.3)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
 
   packages/media-parser:
-    dependencies:
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -703,10 +818,6 @@ importers:
         version: 5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
   packages/media-utils:
-    dependencies:
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -735,9 +846,9 @@ importers:
 
   packages/motion-blur:
     dependencies:
-      brandlyframes:
+      '@brandlyframes/core-context':
         specifier: workspace:*
-        version: link:../core
+        version: link:../core-context
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -760,9 +871,9 @@ importers:
 
   packages/noise:
     dependencies:
-      brandlyframes:
+      '@brandlyframes/core-context':
         specifier: workspace:*
-        version: link:../core
+        version: link:../core-context
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -785,9 +896,9 @@ importers:
 
   packages/paths:
     dependencies:
-      brandlyframes:
+      '@brandlyframes/core-context':
         specifier: workspace:*
-        version: link:../core
+        version: link:../core-context
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -810,12 +921,15 @@ importers:
 
   packages/player:
     dependencies:
+      '@brandlyframes/core-context':
+        specifier: workspace:*
+        version: link:../core-context
+      '@brandlyframes/core-runtime':
+        specifier: workspace:*
+        version: link:../core-runtime
       '@brandlyframes/design':
         specifier: workspace:*
         version: link:../design
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
     devDependencies:
       '@testing-library/jest-dom':
         specifier: ^7.0.1
@@ -865,15 +979,15 @@ importers:
 
   packages/procedural:
     dependencies:
+      '@brandlyframes/core-context':
+        specifier: workspace:*
+        version: link:../core-context
       '@brandlyframes/noise':
         specifier: workspace:*
         version: link:../noise
       '@brandlyframes/shapes':
         specifier: workspace:*
         version: link:../shapes
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       react:
         specifier: '>=18'
         version: 19.3.0
@@ -953,9 +1067,9 @@ importers:
 
   packages/shapes:
     dependencies:
-      brandlyframes:
+      '@brandlyframes/core-context':
         specifier: workspace:*
-        version: link:../core
+        version: link:../core-context
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -978,12 +1092,15 @@ importers:
 
   packages/studio:
     dependencies:
+      '@brandlyframes/core-animation':
+        specifier: workspace:*
+        version: link:../core-animation
+      '@brandlyframes/core-registry':
+        specifier: workspace:*
+        version: link:../core-registry
       '@brandlyframes/design':
         specifier: workspace:*
         version: link:../design
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1036,9 +1153,6 @@ importers:
 
   packages/test:
     dependencies:
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       react:
         specifier: '>=18'
         version: 19.3.0
@@ -1055,9 +1169,9 @@ importers:
 
   packages/three:
     dependencies:
-      brandlyframes:
+      '@brandlyframes/core-context':
         specifier: workspace:*
-        version: link:../core
+        version: link:../core-context
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -1115,10 +1229,6 @@ importers:
         version: 3.2.7(@types/node@24.19.2)(happy-dom@21.0.1)(jiti@2.7.0)(jsdom@30.1.3)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
 
   packages/webcodecs:
-    dependencies:
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
     devDependencies:
       '@brandlyframes/design':
         specifier: workspace:*
@@ -1147,9 +1257,6 @@ importers:
 
   packages/whisper:
     dependencies:
-      brandlyframes:
-        specifier: workspace:*
-        version: link:../core
       react:
         specifier: '>=18'
         version: 19.3.0
@@ -5646,7 +5753,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+      vitest: 5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
   '@vitest/expect@3.2.7':
     dependencies:
@@ -5677,15 +5784,6 @@ snapshots:
       magic-string: 0.30.21
     optionalDependencies:
       vite: 6.4.4(@types/node@24.19.2)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
-
-  '@vitest/mocker@5.0.4(vite@8.3.4(@types/node@20.19.43)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
-    dependencies:
-      '@jridgewell/trace-mapping': 0.3.31
-      '@vitest/spy': 5.0.4
-      estree-walker: 3.0.3
-      magic-string: 1.4.3
-    optionalDependencies:
-      vite: 8.3.4(@types/node@20.19.43)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
   '@vitest/mocker@5.0.4(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
@@ -6028,6 +6126,7 @@ snapshots:
       '@esbuild/win32-arm64': 0.28.2
       '@esbuild/win32-ia32': 0.28.2
       '@esbuild/win32-x64': 0.28.2
+    optional: true
 
   escalade@3.2.0: {}
 
@@ -6939,6 +7038,7 @@ snapshots:
       esbuild: 0.28.2
     optionalDependencies:
       fsevents: 2.3.3
+    optional: true
 
   turbo@2.11.7:
     optionalDependencies:
@@ -7081,21 +7181,6 @@ snapshots:
       tsx: 4.23.15
       yaml: 2.9.1
 
-  vite@8.3.4(@types/node@20.19.43)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1):
-    dependencies:
-      lightningcss: 1.33.0
-      picomatch: 4.0.7
-      postcss: 8.5.30
-      rolldown: 1.2.13
-      tinyglobby: 0.2.17
-    optionalDependencies:
-      '@types/node': 20.19.43
-      esbuild: 0.25.12
-      fsevents: 2.3.3
-      jiti: 2.7.0
-      tsx: 4.23.15
-      yaml: 2.9.1
-
   vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
@@ -7211,30 +7296,6 @@ snapshots:
       - terser
       - tsx
       - yaml
-
-  vitest@5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)):
-    dependencies:
-      '@types/chai': 5.2.3
-      '@vitest/mocker': 5.0.4(vite@8.3.4(@types/node@20.19.43)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-      chai: 6.3.0
-      es-module-lexer: 2.3.2
-      expect-type: 1.4.0
-      magic-string: 1.4.3
-      obug: 3.0.0
-      picomatch: 4.0.7
-      std-env: 4.3.0
-      tinybench: 6.2.2
-      tinyexec: 1.3.1
-      tinyglobby: 0.2.17
-      vite: 8.3.4(@types/node@20.19.43)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-      why-is-node-running: 3.2.1
-    optionalDependencies:
-      '@types/node': 20.19.43
-      '@vitest/coverage-v8': 5.0.4(vitest@5.0.4)
-      happy-dom: 21.0.1
-      jsdom: 30.1.3
-    transitivePeerDependencies:
-      - msw
 
   vitest@5.0.4(@types/node@20.19.43)(@vitest/coverage-v8@5.0.4)(happy-dom@21.0.1)(jsdom@30.1.3)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)):
     dependencies:

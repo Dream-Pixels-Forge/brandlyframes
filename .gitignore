@@ -27,3 +27,19 @@ docs-site/.tanstack/
 # OS
 .DS_Store
 demo/
+
+# Build artifacts in source directories (from running tsc on individual packages)
+src/**/*.js
+src/**/*.d.ts
+src/**/*.js.map
+src/**/*.d.ts.map
+
+# Environment artifacts
+.agents/
+.claude/
+
+# Compiled JS and declaration files in source directories
+packages/*/src/**/*.js
+packages/*/src/**/*.d.ts
+packages/*/src/**/*.js.map
+packages/*/src/**/*.d.ts.map

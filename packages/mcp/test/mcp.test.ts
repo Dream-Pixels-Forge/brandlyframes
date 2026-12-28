@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { z } from 'zod';
-import { clearCompositions, registerComposition } from 'brandlyframes';
+import { clearCompositions, registerComposition } from '@brandlyframes/core-registry';
 import {
   BrandlyFramesMCPServer,
   type McpServerDeps,
@@ -49,7 +49,7 @@ beforeEach(() => {
 });
 
 describe('MCP tool contract [BF-100]', () => {
-  it('registers exactly the 7 agent tools with object input schemas', async () => {
+  it('registers exactly the 13 agent tools with object input schemas', async () => {
     const { client } = await makeClient();
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name)).toEqual([
@@ -60,6 +60,13 @@ describe('MCP tool contract [BF-100]', () => {
       'render_video',
       'inspect_timeline',
       'read_render_status',
+      // AI tools [GAP-009]
+      'ai_list_providers',
+      'ai_generate_image',
+      'ai_generate_video',
+      'ai_auto_captions',
+      'ai_translate_text',
+      'ai_dub_audio',
     ]);
     for (const tool of tools) {
       expect(tool.inputSchema.type).toBe('object');

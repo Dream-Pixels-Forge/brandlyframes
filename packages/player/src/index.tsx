@@ -6,7 +6,7 @@ import {
   useCallback,
   useEffect,
 } from 'react';
-import { useCurrentFrame, useVideoConfig } from 'brandlyframes';
+import { useCurrentFrame, useVideoConfig } from '@brandlyframes/core-context';
 import { Button } from '@brandlyframes/design';
 import { compareRenderFrames, type RenderFrameDiff } from './compare-frames';
 
@@ -440,7 +440,7 @@ export const Player = forwardRef<PlayerRef, PlayerProps>(
 Player.displayName = 'Player';
 
 /** Re-export registerRoot from core for convenience */
-export { registerRoot } from 'brandlyframes';
+export { registerRoot } from '@brandlyframes/core-runtime';
 
 /**
  * Pure pixel comparison between two rendered frames (BF-440).

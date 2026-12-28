@@ -7,7 +7,7 @@
  * (damped harmonic oscillator config). All pure and deterministic.
  */
 
-import { spring, type SpringConfig } from 'brandlyframes';
+import { spring, type SpringConfig } from '@brandlyframes/core-animation';
 
 /** Easing kind for a keyframe segment. */
 export type EasingKind = 'linear' | 'bezier' | 'spring';

@@ -3,7 +3,7 @@
  * (PR #75, BF-301/302) surfaced through the injectable
  * {@link GalleryRegistry} shape the studio gallery consumes.
  */
-import { getTemplate, listTemplates } from 'brandlyframes/template-registry';
+import { getTemplate, listTemplates } from '@brandlyframes/core-registry';
 import type { GalleryRegistry, GalleryTemplate } from './template-gallery';
 
 /** Gallery source backed by `brandlyframes/template-registry`. */

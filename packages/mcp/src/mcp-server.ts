@@ -21,7 +21,23 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
 import { z } from 'zod';
-import { getCompositions, validateCompositionProps } from 'brandlyframes';
+import {
+  autoCaptions as aiAutoCaptions,
+  dubAudio as aiDubAudio,
+  generateImage as aiGenerateImage,
+  generateVideo as aiGenerateVideo,
+  listAIProviders,
+  translateText as aiTranslateText,
+  type AICaptionOptions,
+  type AIAsset,
+  type AIImageOptions,
+  type AIVideoOptions,
+  type CaptionSegment,
+  type DubbingOptions,
+  type GenerateOptions,
+  type TranslationOptions,
+} from '@brandlyframes/ai';
+import { getCompositions, validateCompositionProps } from '@brandlyframes/core-registry';
 import { validateBrandKit } from '@brandlyframes/zod-types';
 import {
   captureFrame,
@@ -96,6 +112,43 @@ const RenderVideoInput = z
 const InspectTimelineInput = z.object({ compositionId: z.string().min(1) });
 const ReadRenderStatusInput = z.object({ jobId: z.string().min(1) });
 
+// AI tool inputs [GAP-009] — provider selection is optional everywhere and
+// defaults to the "default" provider registered in @brandlyframes/ai.
+const AiListProvidersInput = z.object({});
+const AiGenerateImageInput = z.object({
+  prompt: z.string().min(1),
+  provider: z.string().min(1).optional(),
+  model: z.string().min(1).optional(),
+  seed: z.union([z.string(), z.number()]).optional(),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+});
+const AiGenerateVideoInput = z.object({
+  prompt: z.string().min(1),
+  provider: z.string().min(1).optional(),
+  model: z.string().min(1).optional(),
+  seed: z.union([z.string(), z.number()]).optional(),
+  durationInSeconds: z.number().positive().optional(),
+  fps: z.number().positive().optional(),
+});
+const AiAutoCaptionsInput = z.object({
+  src: z.string().min(1),
+  provider: z.string().min(1).optional(),
+  language: z.string().min(1).optional(),
+});
+const AiTranslateTextInput = z.object({
+  text: z.string().min(1),
+  sourceLang: z.string().min(1),
+  targetLang: z.string().min(1),
+  provider: z.string().min(1).optional(),
+});
+const AiDubAudioInput = z.object({
+  src: z.string().min(1),
+  voice: z.string().min(1),
+  language: z.string().min(1),
+  provider: z.string().min(1).optional(),
+});
+
 // ---------------------------------------------------------------------------
 // Render job status
 // ---------------------------------------------------------------------------
@@ -112,11 +165,35 @@ export type RenderJobStatus = {
  * Injectable renderer internals: real implementations are the defaults
  * (mirroring the CLI); tests inject fakes.
  */
+/**
+ * Injectable AI capability surface [GAP-009]: the defaults delegate to the
+ * real `@brandlyframes/ai` functions over its provider registry; tests (and
+ * host apps) inject fakes — no network, ever.
+ */
+export interface McpAIDeps {
+  listProviders: () => readonly string[];
+  generateImage: (
+    prompt: string,
+    options?: AIImageOptions & GenerateOptions,
+  ) => Promise<AIAsset>;
+  generateVideo: (
+    prompt: string,
+    options?: AIVideoOptions & GenerateOptions,
+  ) => Promise<AIAsset>;
+  autoCaptions: (
+    src: string,
+    options?: AICaptionOptions & GenerateOptions,
+  ) => Promise<CaptionSegment[]>;
+  translateText: (text: string, options: TranslationOptions & GenerateOptions) => Promise<string>;
+  dubAudio: (src: string, options: DubbingOptions & GenerateOptions) => Promise<string>;
+}
+
 export interface McpServerDeps {
   captureStill?: (options: CaptureFrameOptions, launcher: LauncherFn) => Promise<Uint8Array>;
   renderJob?: (options: RenderJobOptions, launcher: LauncherFn) => Promise<RenderJobResult>;
   stitch?: (inputDir: string, options: StitchFramesOptions) => Promise<void>;
   launcher?: LauncherFn;
+  ai?: McpAIDeps;
 }
 
 /** JSON Schema derived from a Zod prop schema, shaped for agent input [BF-101]. */
@@ -162,9 +239,17 @@ export class BrandlyFramesMCPServer {
       renderJob: deps.renderJob ?? ((options, launcher) => runRenderJob(options, launcher)),
       stitch: deps.stitch ?? ((input, options) => stitchFrames(input, options)),
       launcher: deps.launcher ?? createCdpLauncher,
+      ai: deps.ai ?? {
+        listProviders: listAIProviders,
+        generateImage: aiGenerateImage,
+        generateVideo: aiGenerateVideo,
+        autoCaptions: aiAutoCaptions,
+        translateText: aiTranslateText,
+        dubAudio: aiDubAudio,
+      },
     };
     this.server = new Server(
-      { name: '@brandlyframes/mcp', version: '1.0.0' },
+      { name: '@brandlyframes/mcp', version: '1.3.0' },
       { capabilities: { tools: {} } },
     );
 
@@ -207,6 +292,41 @@ export class BrandlyFramesMCPServer {
           name: 'read_render_status',
           description: 'Read the status of a render job started via render_video.',
           inputSchema: propsJsonSchema(ReadRenderStatusInput),
+        },
+        {
+          name: 'ai_list_providers',
+          description:
+            'List the AI providers registered in this BrandlyFrames session (image/video generation, captions, translation, dubbing).',
+          inputSchema: propsJsonSchema(AiListProvidersInput),
+        },
+        {
+          name: 'ai_generate_image',
+          description:
+            'Generate an image from a prompt through a registered AI provider. Returns { uri, provider, cached }; repeats of the same prompt+seed+model are cache-served.',
+          inputSchema: propsJsonSchema(AiGenerateImageInput),
+        },
+        {
+          name: 'ai_generate_video',
+          description:
+            'Generate a video from a prompt through a registered AI provider. Returns { uri, provider, cached }; repeats of the same prompt+seed+model are cache-served.',
+          inputSchema: propsJsonSchema(AiGenerateVideoInput),
+        },
+        {
+          name: 'ai_auto_captions',
+          description:
+            'Transcribe an audio/video source into frame-aligned caption segments via the provider\'s autoCaptions capability.',
+          inputSchema: propsJsonSchema(AiAutoCaptionsInput),
+        },
+        {
+          name: 'ai_translate_text',
+          description: 'Translate text between languages via the provider\'s translateText capability.',
+          inputSchema: propsJsonSchema(AiTranslateTextInput),
+        },
+        {
+          name: 'ai_dub_audio',
+          description:
+            'Dub an audio source with a voice in a target language via the provider\'s dubAudio capability. Returns { uri }.',
+          inputSchema: propsJsonSchema(AiDubAudioInput),
         },
       ],
     }));
@@ -300,6 +420,33 @@ export class BrandlyFramesMCPServer {
         const job = this.renderJobs.get(jobId);
         if (!job) throw new Error(`Unknown render job: "${jobId}".`);
         return job;
+      }
+      case 'ai_list_providers': {
+        AiListProvidersInput.parse(rawArgs);
+        return { providers: [...this.deps.ai.listProviders()] };
+      }
+      case 'ai_generate_image': {
+        const { prompt, ...options } = AiGenerateImageInput.parse(rawArgs);
+        return this.deps.ai.generateImage(prompt, options);
+      }
+      case 'ai_generate_video': {
+        const { prompt, ...options } = AiGenerateVideoInput.parse(rawArgs);
+        return this.deps.ai.generateVideo(prompt, options);
+      }
+      case 'ai_auto_captions': {
+        const { src, ...options } = AiAutoCaptionsInput.parse(rawArgs);
+        const segments = await this.deps.ai.autoCaptions(src, options);
+        return { segments };
+      }
+      case 'ai_translate_text': {
+        const { text, ...options } = AiTranslateTextInput.parse(rawArgs);
+        const translated = await this.deps.ai.translateText(text, options);
+        return { text: translated };
+      }
+      case 'ai_dub_audio': {
+        const { src, ...options } = AiDubAudioInput.parse(rawArgs);
+        const uri = await this.deps.ai.dubAudio(src, options);
+        return { uri };
       }
       default:
         throw new Error(`Unknown tool: ${name}`);
