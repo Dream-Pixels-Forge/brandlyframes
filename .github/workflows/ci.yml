@@ -26,13 +26,13 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Type-check
-        run: pnpm type-check
+        run: pnpm type-check --continue
 
       - name: Lint
         run: pnpm lint
 
       - name: Build
-        run: pnpm build
+        run: pnpm build --continue
 
       - name: Test
-        run: pnpm test
+        run: pnpm test --continue
