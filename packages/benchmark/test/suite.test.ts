@@ -69,12 +69,16 @@ function fakePathOnClock(
 
 describe('runSceneBenchmark', () => {
   it('benchmarks both paths on all 3 standard scenes', async () => {
-    const baseline = fakePath('screenshot', 8, 0);
-    const candidate = fakePath('gpu', 2, 0);
+    // Deterministic injected clock: the busy-wait ratio (8ms vs 2ms) is not
+    // reliable on shared CI runners — the 2ms wait overshot its timer
+    // granularity under contention and measured SLOWER (0.97x observed).
+    const clock = makeClock();
+    const baseline = fakePathOnClock('screenshot', 8, clock);
+    const candidate = fakePathOnClock('gpu', 2, clock);
 
     const report = await runSceneBenchmark(baseline, candidate, {
-      msPerFrame: { baseline: 8, candidate: 2 },
       framesPerScene: 2,
+      now: clock.now,
     });
 
     expect(report.scenes.map((s) => s.sceneId)).toEqual(
@@ -85,7 +89,8 @@ describe('runSceneBenchmark', () => {
       expect(scene.baseline.backend).toBe('screenshot');
       expect(scene.candidate.backend).toBe('gpu');
       expect(scene.baseline.frameCount).toBe(2);
-      expect(scene.speedup).toBeGreaterThan(1);
+      // Exact on the injected clock: 8ms baseline vs 2ms candidate per frame.
+      expect(scene.speedup).toBeCloseTo(4, 5);
       expect(scene.withinTolerance).toBe(true);
     }
   });
