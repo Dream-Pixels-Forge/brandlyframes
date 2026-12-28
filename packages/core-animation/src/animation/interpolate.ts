@@ -67,6 +67,21 @@ const validateRangePair = (inputRange: readonly number[], outputRange: readonly 
   }
 };
 
+/**
+ * Asserts that a value is a valid easing option for `interpolate()`:
+ * must be a function. Throws a descriptive error otherwise. Used by
+ * `interpolate()` internally and exposed for callers who want to
+ * pre-validate easing callbacks before passing them to `interpolate`.
+ */
+export const assertValidInterpolateEasingOption = (easing: unknown): easing is EasingFunction => {
+  if (typeof easing !== 'function') {
+    throw new Error(
+      `interpolate(): easing must be a function, but got ${formatInvalidValue(easing)}.`,
+    );
+  }
+  return true;
+};
+
 export const interpolate = (
   input: number,
   inputRange: readonly number[],

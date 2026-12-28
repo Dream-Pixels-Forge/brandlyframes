@@ -83,4 +83,8 @@ export {
   type AbsoluteFillProps,
   HtmlInCanvas,
   type HtmlInCanvasProps,
+  Solid,
+  type SolidProps,
+  Still,
+  type StillProps,
 } from './components';

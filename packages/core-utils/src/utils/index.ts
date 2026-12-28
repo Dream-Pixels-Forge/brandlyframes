@@ -9,3 +9,7 @@ export { staticFile } from './static-file';
 export { watchStaticFile } from './watch-static-file';
 export { MediaCache } from './media-cache';
 export { getInputProps, setInputProps } from './input-props';
+export {
+  getBrandlyFramesEnvironment,
+  type BrandlyFramesEnvironment,
+} from './environment';

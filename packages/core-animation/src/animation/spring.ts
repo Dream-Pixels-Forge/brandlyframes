@@ -170,6 +170,31 @@ const measureNaturalDuration = (
   );
 };
 
+/**
+ * Measures how many frames the base spring config needs to come to rest
+ * (within `REST_THRESHOLD_RATIO` of the target). Pure, deterministic,
+ * frame-count measurement — no Math.random, no wall clock.
+ *
+ * Used internally by `spring()` with `durationInFrames` to derive a
+ * duration-fitted config, and exposed publicly so callers can pre-compute
+ * a spring's settle time without running the trajectory.
+ */
+export const measureSpring = ({
+  fps,
+  config = {},
+  from = 0,
+  to = 1,
+}: {
+  fps: number;
+  config?: SpringConfig;
+  from?: number;
+  to?: number;
+}): number => {
+  const { damping = 10, mass = 1, stiffness = 100, overshootClamping = false } = config;
+  const resolvedConfig: ResolvedConfig = { damping, mass, stiffness, overshootClamping };
+  return measureNaturalDuration(fps, resolvedConfig, from, to);
+};
+
 export const spring = ({
   frame,
   fps,

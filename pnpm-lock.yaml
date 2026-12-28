@@ -418,6 +418,9 @@ importers:
       '@brandlyframes/core-timing':
         specifier: workspace:*
         version: link:../core-timing
+      '@brandlyframes/core-utils':
+        specifier: workspace:*
+        version: link:../core-utils
     devDependencies:
       '@types/node':
         specifier: ^20.0.0
@@ -480,6 +483,9 @@ importers:
       '@brandlyframes/core-context':
         specifier: workspace:*
         version: link:../core-context
+      '@brandlyframes/core-registry':
+        specifier: workspace:*
+        version: link:../core-registry
       '@brandlyframes/core-timing':
         specifier: workspace:*
         version: link:../core-timing

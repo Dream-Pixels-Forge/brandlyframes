@@ -12,6 +12,10 @@ export { FreezeContext, type FreezeContextProviderProps } from './freeze-context
 export { FreezeContextProvider } from './freeze-context';
 export { AudioDataContext, AudioDataProvider, type AudioDataProviderProps } from './audio-data-context';
 
+/** Environment hook. */
+export { useBrandlyFramesEnvironment } from '../hooks/use-brandly-frames-environment';
+export type { BrandlyFramesEnvironment } from '@brandlyframes/core-utils';
+
 /** Frame-scoped hooks. */
 export { useCurrentFrame } from '../hooks/use-current-frame';
 export { useVideoConfig } from '../hooks/use-video-config';

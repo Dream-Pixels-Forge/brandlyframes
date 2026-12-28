@@ -1,3 +1,7 @@
+/** Environment hook. */
+export { useBrandlyFramesEnvironment } from './use-brandly-frames-environment';
+export type { BrandlyFramesEnvironment } from '@brandlyframes/core-utils';
+
 /** Frame-scoped hooks. */
 export { useCurrentFrame } from './use-current-frame';
 export { useVideoConfig } from './use-video-config';
