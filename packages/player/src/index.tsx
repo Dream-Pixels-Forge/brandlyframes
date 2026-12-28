@@ -5,8 +5,18 @@ import {
   useState,
   useCallback,
   useEffect,
+  useMemo,
+  type FC,
 } from 'react';
-import { useCurrentFrame, useVideoConfig } from '@brandlyframes/core-context';
+import {
+  FrameContextProvider,
+  type VideoConfig,
+} from '@brandlyframes/core-context';
+import {
+  getCompositions,
+  validateCompositionProps,
+  type RegisteredComposition,
+} from '@brandlyframes/core-registry';
 import { Button } from '@brandlyframes/design';
 import { compareRenderFrames, type RenderFrameDiff } from './compare-frames';
 
@@ -43,9 +53,14 @@ export interface PlayerRef {
 
 /** Player props */
 export interface PlayerProps {
-  /** Composition ID to play (must be registered via registerRoot) */
+  /**
+   * Composition ID to play. The composition must be registered BEFORE the
+   * Player mounts — via a rendered `<Composition id={...} ... />` or an
+   * imperative `registerComposition({...})` call. An unknown id renders an
+   * error view and fires `onError`.
+   */
   compositionId: string;
-  /** Input props passed to the composition */
+  /** Input props passed to the composition (merged over its `defaultProps`, schema-validated) */
   inputProps?: Record<string, unknown>;
   /** Autoplay on mount */
   autoPlay?: boolean;
@@ -104,24 +119,67 @@ interface PlayerState {
   error: Error | null;
 }
 
+/** Resolve what the Player needs to mount: the registered composition + validated props. */
+type Resolution =
+  | { readonly error: string }
+  | { readonly composition: RegisteredComposition; readonly mergedProps: Record<string, unknown> };
+
 /**
- * BrandlyFrames Player — embeddable web player for BrandlyFrames compositions.
- * 
- * @example
- * ```tsx
- * import { Player, registerRoot } from '@brandlyframes/player';
- * import { MyComposition } from './compositions';
- * 
- * registerRoot(MyComposition);
- * 
- * <Player compositionId="my-comp" autoPlay loop controls />
- * ```
+ * Error view for compositions that cannot be mounted (unknown id, invalid
+ * inputProps). Fires `onError` once on mount.
  */
-export const Player = forwardRef<PlayerRef, PlayerProps>(
+const PlayerError = ({
+  message,
+  onError,
+  className,
+  style,
+}: {
+  message: string;
+  onError?: (error: Error) => void;
+  className?: string;
+  style?: React.CSSProperties;
+}) => {
+  const notified = useRef(false);
+  useEffect(() => {
+    if (!notified.current) {
+      notified.current = true;
+      onError?.(new Error(message));
+    }
+  }, [message, onError]);
+  return (
+    <div
+      className={`brandlyframes-player brandlyframes-player-error ${className ?? ''}`}
+      style={{
+        position: 'relative',
+        background: '#0a0a0a',
+        color: '#fafafa',
+        padding: '24px',
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '14px',
+        ...style,
+      }}
+      role="alert"
+    >
+      <strong>Player Error:</strong> {message}
+    </div>
+  );
+};
+
+interface PlayerInnerProps extends PlayerProps {
+  readonly composition: RegisteredComposition;
+  readonly mergedProps: Record<string, unknown>;
+}
+
+/**
+ * The mounted player: owns the playback clock, the controls, the ref API and
+ * the render-parity overlay, and renders the registered composition inside a
+ * frame context driven by that clock.
+ */
+const PlayerInner = forwardRef<PlayerRef, PlayerInnerProps>(
   (
     {
-      compositionId,
-      inputProps = {},
+      composition,
+      mergedProps,
       autoPlay = false,
       loop = false,
       playbackRate = 1,
@@ -132,7 +190,6 @@ export const Player = forwardRef<PlayerRef, PlayerProps>(
       onPause,
       onFrameChange,
       onEnded,
-      onError,
       renderParityMode = false,
       onRenderFrame,
       onPreviewFrame,
@@ -142,12 +199,16 @@ export const Player = forwardRef<PlayerRef, PlayerProps>(
     },
     ref,
   ) => {
-    // Get video config from the composition
-    const videoConfig = useVideoConfig();
-    const durationInFrames = videoConfig.durationInFrames;
-    const fps = videoConfig.fps;
-    const compWidth = width ?? videoConfig.width;
-    const compHeight = height ?? videoConfig.height;
+    // Video config comes from the registered composition — the player is
+    // self-contained and needs no outer frame context.
+    const { component: CompositionComponent, durationInFrames, fps } = composition;
+    const compWidth = width ?? composition.width;
+    const compHeight = height ?? composition.height;
+    const videoConfig = useMemo<VideoConfig>(
+      () => ({ fps, width: compWidth, height: compHeight, durationInFrames }),
+      [fps, compWidth, compHeight, durationInFrames],
+    );
+    const Mounted = CompositionComponent as unknown as FC<Record<string, unknown>>;
 
     // Internal state
     const [state, setState] = useState<PlayerState>({
@@ -291,7 +352,7 @@ export const Player = forwardRef<PlayerRef, PlayerProps>(
       if (state.isPlaying) {
         animationRef.current = requestAnimationFrame(animate);
       }
-    }, [state.isPlaying, state.playbackRate, fps, durationInFrames, loop, onPlay, onPause, onEnded, onFrameChange]);
+    }, [state.isPlaying, state.playbackRate, fps, durationInFrames, loop, onPause, onEnded, onFrameChange]);
 
     // Start/stop animation loop
     useEffect(() => {
@@ -314,21 +375,6 @@ export const Player = forwardRef<PlayerRef, PlayerProps>(
     useEffect(() => {
       lastFrameRef.current = state.currentFrame;
     }, [state.currentFrame]);
-
-    // Error boundary wrapper for composition
-    const [renderError, setRenderError] = useState<Error | null>(null);
-
-    if (renderError) {
-      onError?.(renderError);
-      return (
-        <div className="player-error" style={style} data-class={className}>
-          <div className="player-error-content">
-            <strong>Player Error:</strong> {renderError.message}
-            <Button onClick={() => setRenderError(null)}>Retry</Button>
-          </div>
-        </div>
-      );
-    }
 
     // Default controls UI
     const renderControls = () => {
@@ -391,9 +437,6 @@ export const Player = forwardRef<PlayerRef, PlayerProps>(
       );
     };
 
-    // Current frame from the frame context (for the actual composition rendering)
-    const currentFrame = useCurrentFrame();
-
     return (
       <div
         className={`brandlyframes-player ${className}`}
@@ -406,14 +449,16 @@ export const Player = forwardRef<PlayerRef, PlayerProps>(
           ...style,
         }}
       >
-        {/* Composition content area - the actual composition would be rendered here
-            via the frame context provider. For now we show the current frame. */}
-        <div 
-          data-testid="composition-frame"
-          style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#888' }}
-        >
-          Composition: {compositionId} | Frame: {currentFrame} / {durationInFrames} | Props: {JSON.stringify(inputProps)}
-        </div>
+        {/* The registered composition, mounted inside the player's own
+            frame context: the internal clock drives `currentFrame`. */}
+        <FrameContextProvider currentFrame={state.currentFrame} videoConfig={videoConfig}>
+          <div
+            data-testid="composition-frame"
+            style={{ width: '100%', height: '100%', overflow: 'hidden' }}
+          >
+            <Mounted {...mergedProps} />
+          </div>
+        </FrameContextProvider>
         {/* Render-parity overlay: exact render-quality frame when paused (BF-440) */}
         {renderParityMode && !state.isPlaying && renderResult && (
           <canvas
@@ -437,6 +482,89 @@ export const Player = forwardRef<PlayerRef, PlayerProps>(
   }
 );
 
+/**
+ * BrandlyFrames Player — embeddable web player for BrandlyFrames compositions.
+ *
+ * Resolves the composition from the BrandlyFrames registry (`<Composition>`
+ * declarations or `registerComposition`), mounts it inside the player's own
+ * frame context, and drives it with an internal requestAnimationFrame clock.
+ * Self-contained: no outer `FrameContextProvider` required.
+ *
+ * Note: `calculateMetadata` overrides are resolved by the renderer/studio
+ * path; the player plays the statically registered composition config.
+ *
+ * @example
+ * ```tsx
+ * import { Player } from '@brandlyframes/player';
+ * import { registerComposition } from 'brandlyframes';
+ * import MyVideo from './MyVideo';
+ *
+ * registerComposition({
+ *   id: 'my-comp',
+ *   component: MyVideo,
+ *   durationInFrames: 300,
+ *   fps: 30,
+ *   width: 1280,
+ *   height: 720,
+ * });
+ *
+ * <Player compositionId="my-comp" autoPlay loop controls />
+ * ```
+ */
+export const Player = forwardRef<PlayerRef, PlayerProps>((props, ref) => {
+  const { compositionId, inputProps = {}, onError, className, style } = props;
+
+  // Resolve before mount: unknown ids and schema violations become a visible
+  // error view (and `onError`) instead of a broken playback shell.
+  const resolution = useMemo<Resolution>(() => {
+    const composition = getCompositions().find((c) => c.id === compositionId);
+    if (!composition) {
+      return {
+        error:
+          `Player: no composition registered with id "${compositionId}". ` +
+          `Register it with <Composition id="${compositionId}" ... /> or ` +
+          `registerComposition({...}) before mounting the Player.`,
+      };
+    }
+    const merged: Record<string, unknown> = {
+      ...((composition.defaultProps ?? {}) as Record<string, unknown>),
+      ...inputProps,
+    };
+    try {
+      if (composition.schema) {
+        validateCompositionProps(composition.schema, merged, compositionId);
+      }
+    } catch (error) {
+      return {
+        error:
+          `Player: invalid inputProps for composition "${compositionId}": ` +
+          (error instanceof Error ? error.message : String(error)),
+      };
+    }
+    return { composition, mergedProps: merged };
+  }, [compositionId, inputProps]);
+
+  if ('error' in resolution) {
+    return (
+      <PlayerError
+        message={resolution.error}
+        onError={onError}
+        className={className}
+        style={style}
+      />
+    );
+  }
+
+  return (
+    <PlayerInner
+      key={compositionId}
+      {...props}
+      composition={resolution.composition}
+      mergedProps={resolution.mergedProps}
+      ref={ref}
+    />
+  );
+});
 Player.displayName = 'Player';
 
 /** Re-export registerRoot from core for convenience */

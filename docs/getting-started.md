@@ -130,7 +130,26 @@ brandlyframes poster   <url> <out> <start> <end>  # print-ready poster PDF
 
 Also available: `frames probe|extract|cache`, `doctor`, `benchmark`, `upgrade --check`. The `dev` / `export` / `build` commands exist but are not implemented yet.
 
-- **Playback UI:** `@brandlyframes/player` provides the player shell — controls, frame clock, ref API, event callbacks (`<Player compositionId="full" autoPlay loop controls />`). Mounting composition content inside the player is in progress; see its TSDoc and [`API.md`](API.md).
+- **Playback:** `@brandlyframes/player` mounts a registered composition inside its own clock-driven frame context — controls, imperative ref API (play/pause/seek/rate), event callbacks, render-parity diffing. Register the composition **before** mounting the player:
+
+```tsx
+import { Player } from '@brandlyframes/player';
+import { registerComposition } from 'brandlyframes';
+
+registerComposition({
+  id: 'full',
+  component: Full,
+  durationInFrames: 120,
+  fps: 30,
+  width: 1920,
+  height: 1080,
+});
+
+<Player compositionId="full" autoPlay loop controls />;
+```
+
+`inputProps` merge over the composition's `defaultProps` and are schema-validated; an unknown `compositionId` renders an error view and fires `onError`. See [`API.md`](API.md).
+
 - **Programmatic rendering:** `@brandlyframes/renderer` — `captureFrame`, `runRenderJob`, `stitchFrames` (headless Chrome capture + FFmpeg stitching).
 
 ## Agent-native: MCP + AI tools

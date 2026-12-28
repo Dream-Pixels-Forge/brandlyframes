@@ -1,7 +1,7 @@
 // Code examples for documentation - stored as plain strings to avoid JSX parsing issues
 // This file is .ts (not .tsx) so JSX syntax inside template literals won't be parsed
 
-export const basicUsageCode = `import { registerRoot } from 'brandlyframes';
+export const basicUsageCode = `import { registerComposition } from 'brandlyframes';
 import { Player } from '@brandlyframes/player';
 
 const MyComposition = () => {
@@ -12,7 +12,16 @@ const MyComposition = () => {
   );
 };
 
-registerRoot(MyComposition);
+// The Player resolves compositions from the registry — register before mount.
+// (Every example on this page assumes this registration.)
+registerComposition({
+  id: 'my-video',
+  component: MyComposition,
+  durationInFrames: 300,
+  fps: 30,
+  width: 1280,
+  height: 720,
+});
 
 export default function App() {
   return (
@@ -56,27 +65,30 @@ export default function App() {
   );
 }`;
 
-export const seekAccuracyCode = `import { useState } from 'react';
-import { Player } from '@brandlyframes/player';
+export const seekAccuracyCode = `import { useRef, useState } from 'react';
+import { Player, type PlayerRef } from '@brandlyframes/player';
 
 export default function App() {
+  const player = useRef<PlayerRef>(null);
   const [currentFrame, setCurrentFrame] = useState(0);
 
   return (
-    <Player
-      compositionId="my-video"
-      controls
-      playbackRate={1}
-      onFrameChange={(frame) => setCurrentFrame(frame)}
-      onSeeked={() => console.log('Seeked to', frame)}
-    />
+    <>
+      <Player
+        ref={player}
+        compositionId="my-video"
+        controls
+        playbackRate={1}
+        onFrameChange={(frame) => setCurrentFrame(frame)}
+      />
+      <button onClick={() => player.current?.seekTo(45)}>
+        Jump to frame 45 — now at {currentFrame}
+      </button>
+    </>
   );
-
-  // Jump to exact frame (e.g. frame 45 of a 300-frame composition)
-  // playerRef.current?.seekTo(45);
 }`;
 
-export const controlledPlaybackCode = `import { useRef } from 'react';
+export const controlledPlaybackCode = `import { useRef, useState } from 'react';
 import { Player } from '@brandlyframes/player';
 
 export default function App() {
@@ -265,9 +277,10 @@ export default function App() {
     />
   );
 
-  // The Player renders native <button> elements for play/pause/seek
-  // with proper ARIA labels, so it's keyboard navigable and screen-reader friendly.
-  // Focus trapping and ARIA live regions are applied to the time display.
+  // The controls render native <button> and <input type="range"> elements,
+  // so play/pause and seeking are keyboard-navigable and screen-reader
+  // announceable via native semantics. (ARIA live regions for the time
+  // display are not implemented yet.)
 }`;
 
 export const keyboardShortcutsCode = `import { Player } from '@brandlyframes/player';
@@ -280,11 +293,9 @@ export default function App() {
     />
   );
 
-  // Built-in keyboard shortcuts:
-  // Space        — Toggle play/pause
-  // Left/Right   — Seek backward/forward one frame
-  // Shift+Left/Right — Seek backward/forward 10 frames
-  // Home/End     — Jump to start/end
+  // NOTE: the seek slider and play/pause button are natively keyboard
+  // accessible (Tab to focus, arrow keys on the slider). Dedicated
+  // shortcuts (Space, Home/End, frame stepping) are not implemented yet.
 }`;
 
 export const responsiveCode = `import { Player } from '@brandlyframes/player';

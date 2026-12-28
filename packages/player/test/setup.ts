@@ -1,9 +1,11 @@
 import '@testing-library/jest-dom';
 import { vi } from 'vitest';
 
-// Mock requestAnimationFrame for testing
+// Mock requestAnimationFrame for testing. The callback receives the current
+// mock time, mirroring the DOMException-free rAF timestamp contract so the
+// player's clock math (currentTime - lastTime) works under fake timers.
 global.requestAnimationFrame = vi.fn((callback) => {
-  return setTimeout(callback, 16) as unknown as number;
+  return setTimeout(() => callback(performance.now()), 16) as unknown as number;
 });
 
 global.cancelAnimationFrame = vi.fn((id) => {

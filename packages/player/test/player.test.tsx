@@ -1,34 +1,44 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { Player, PlayerRef } from '../src/index';
+import { useCurrentFrame } from '@brandlyframes/core-context';
+import { clearCompositions, registerComposition } from '@brandlyframes/core-registry';
+import { z } from 'zod';
+import { advanceMockTime } from './setup';
 import React from 'react';
 import '@testing-library/jest-dom';
 
-// Mock registerRoot
-vi.mock('@brandlyframes/core-context', async () => {
-  const actual = await vi.importActual('@brandlyframes/core-context');
-  return {
-    ...actual,
-    registerRoot: vi.fn(),
-    useVideoConfig: () => ({
-      width: 1920,
-      height: 1080,
-      fps: 30,
-      durationInFrames: 300,
-    }),
-    useCurrentFrame: () => 0,
-  };
+/**
+ * The registered test composition: renders the frame it observes (proving the
+ * player's internal clock drives the mounted content) plus its props (proving
+ * defaultProps/inputProps merging reaches the composition).
+ */
+const TestComp = (props: Record<string, unknown>) => {
+  const frame = useCurrentFrame();
+  return <div>test-comp frame:{frame} props:{JSON.stringify(props)}</div>;
+};
+
+// Shared harness for every describe: fake timers + a registered test-comp.
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.clearAllMocks();
+  clearCompositions();
+  registerComposition({
+    id: 'test-comp',
+    component: TestComp,
+    durationInFrames: 300,
+    fps: 30,
+    width: 1920,
+    height: 1080,
+    defaultProps: { preset: 'dark' },
+  });
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('Player', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.clearAllMocks();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
 
   it('renders without crashing', () => {
     render(<Player compositionId="test-comp" />);
@@ -73,15 +83,72 @@ describe('Player', () => {
     expect(onPause).toHaveBeenCalled();
   });
 
-  it('passes inputProps to composition display', () => {
+  it('passes inputProps to the mounted composition', () => {
     render(<Player compositionId="test-comp" inputProps={{ foo: 'bar', count: 42 }} />);
     expect(screen.getByTestId('composition-frame')).toHaveTextContent('foo');
     expect(screen.getByTestId('composition-frame')).toHaveTextContent('bar');
   });
+});
 
-  it('displays composition ID and frame info', () => {
-    render(<Player compositionId="my-composition" />);
-    expect(screen.getByTestId('composition-frame')).toHaveTextContent('my-composition');
+describe('Player composition mounting', () => {
+  it('mounts the registered composition and drives it from the internal clock', () => {
+    render(<Player compositionId="test-comp" autoPlay controls={false} />);
+    expect(screen.getByTestId('composition-frame')).toHaveTextContent('test-comp frame:0');
+
+    // 1s of mock time at 30fps -> the frame advances on the rAF ticks.
+    // (Exact count depends on whether fake timers also fake performance.now;
+    // the contract under test is "the internal clock drives the content".)
+    act(() => {
+      advanceMockTime(1000);
+      vi.advanceTimersByTime(1100);
+    });
+    expect(screen.getByTestId('composition-frame')).toHaveTextContent(/frame:[1-9]/);
+  });
+
+  it('seeks drive the mounted composition frame-exactly', () => {
+    const player = { current: null as PlayerRef | null };
+    render(<Player ref={player} compositionId="test-comp" controls={false} />);
+    act(() => {
+      player.current.seekTo(150);
+    });
+    expect(screen.getByTestId('composition-frame')).toHaveTextContent('frame:150');
+  });
+
+  it('merges composition defaultProps with inputProps', () => {
+    render(
+      <Player compositionId="test-comp" controls={false} inputProps={{ count: 42 }} />,
+    );
+    const frame = screen.getByTestId('composition-frame');
+    expect(frame).toHaveTextContent('preset');
+    expect(frame).toHaveTextContent('42');
+  });
+
+  it('shows an error and calls onError for an unregistered composition id', () => {
+    const onError = vi.fn();
+    render(<Player compositionId="nope" onError={onError} />);
+    expect(screen.getByText(/no composition registered/i)).toBeInTheDocument();
+    expect(onError).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects inputProps that violate the composition schema', () => {
+    registerComposition({
+      id: 'strict-comp',
+      component: TestComp,
+      durationInFrames: 60,
+      fps: 30,
+      width: 640,
+      height: 360,
+      // Registers cleanly (count defaults), but bad inputProps fail
+      // schema validation at Player resolution time.
+      schema: z.object({ count: z.number().default(0) }),
+    });
+    render(
+      <Player
+        compositionId="strict-comp"
+        inputProps={{ count: 'nope' as unknown as number }}
+      />,
+    );
+    expect(screen.getByText(/invalid inputProps/i)).toBeInTheDocument();
   });
 });
 

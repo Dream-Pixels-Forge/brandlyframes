@@ -109,7 +109,7 @@ brandlyframes frames probe|extract|cache …          # frame-exact video inspec
 brandlyframes doctor | benchmark | upgrade          # environment health, perf, codemods
 ```
 
-The `dev` / `export` / `build` commands exist but are not implemented yet — the render pipeline above is production. Programmatic access lives in `@brandlyframes/renderer` (`captureFrame`, `runRenderJob`, `stitchFrames`). Playback UI lives in `@brandlyframes/player` (controls, clock, ref API, event callbacks); mounting the composition content inside the player is in progress.
+The `dev` / `export` / `build` commands exist but are not implemented yet — the render pipeline above is production. Programmatic access lives in `@brandlyframes/renderer` (`captureFrame`, `runRenderJob`, `stitchFrames`). Playback lives in `@brandlyframes/player`: it resolves your registered composition from the registry, mounts it inside its own clock-driven frame context, and adds controls, an imperative ref API (play/pause/seek/rate), event callbacks and render-parity diffing.
 
 ## AI tools over MCP — agent-native by design
 
