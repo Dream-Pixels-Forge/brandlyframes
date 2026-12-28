@@ -65,6 +65,13 @@ describe('create-brandlyframes CLI', () => {
       const pkg = JSON.parse(readFileSync(join(projectDir, 'package.json'), 'utf8'));
       expect(pkg.name).toBe('blank');
       expect(pkg.description).toContain('Minimal empty BrandlyFrames project');
+      // Scaffolded projects must be installable OUTSIDE the monorepo:
+      // semver ranges for brandlyframes, never workspace:* specs, and no
+      // unused deps (templates import only brandlyframes + react).
+      const depValues = Object.values(pkg.dependencies ?? {}) as string[];
+      expect(depValues.every((v) => !v.startsWith('workspace:'))).toBe(true);
+      expect(pkg.dependencies['brandlyframes']).toMatch(/^\^\d+\.\d+\.\d+$/);
+      expect(pkg.dependencies).not.toHaveProperty('player');
       // agent SKILL.md shipped with every project [BF-102]
       const skill = readFileSync(join(projectDir, 'SKILL.md'), 'utf8');
       expect(skill).toContain('name: brandlyframes');

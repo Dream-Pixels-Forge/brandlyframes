@@ -281,8 +281,8 @@ pnpm add brandlyframes @brandlyframes/player @brandlyframes/renderer @brandlyfra
 const coreHooks = [
   { name: 'useCurrentFrame', description: 'Current frame number (0-indexed)', example: 'const frame = useCurrentFrame();' },
   { name: 'useVideoConfig', description: 'Video config: fps, width, height, duration', example: 'const { fps, width, height, durationInFrames } = useVideoConfig();' },
-  { name: 'interpolate', description: 'Map frame → value with easing', example: 'const opacity = interpolate(frame, [0, 30], [0, 1], { easing: Easing.easeOutExpo });' },
-  { name: 'spring', description: 'Physics-based spring animation', example: 'const scale = spring(frame, { fps, durationInFrames: 60, from: 0, to: 1, stiffness: 100, damping: 10 });' },
+  { name: 'interpolate', description: 'Map frame → value with easing', example: 'const opacity = interpolate(frame, [0, 30], [0, 1], { easing: Easing.exp.out });' },
+  { name: 'spring', description: 'Physics-based spring animation', example: 'const scale = spring({ frame, fps, durationInFrames: 60, from: 0, to: 1, config: { stiffness: 100, damping: 10 } });' },
   { name: 'interpolateColors', description: 'Interpolate between colors', example: 'const color = interpolateColors(frame, [0, 60], ["#000", "#FF6A00"]);' },
   { name: 'holdFrame / releaseFrame', description: 'Async readiness (fonts, images, video)', example: 'const handle = holdFrame(); await loadFont(); releaseFrame(handle);' },
   { name: 'getInputProps', description: 'Get validated composition props', example: 'const props = getInputProps<Props>();' },
