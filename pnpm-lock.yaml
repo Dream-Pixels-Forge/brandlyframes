@@ -755,6 +755,9 @@ importers:
 
   packages/mcp:
     dependencies:
+      '@brandlyframes/ai':
+        specifier: workspace:*
+        version: link:../ai
       '@brandlyframes/cli':
         specifier: workspace:*
         version: link:../cli

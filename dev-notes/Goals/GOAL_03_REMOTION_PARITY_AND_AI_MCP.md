@@ -96,7 +96,7 @@ Also covered under a different name: `VERSION` → `BRANDLYFRAMES_VERSION`;
 - [x] GAP-009 MCP AI tools implemented (26/26 tests in package, in-process client).
 - [x] All four gates green repo-wide: build 48/48, type-check 71/71, test 95/95 tasks, lint clean.
 - [x] Changeset present (`.changeset/goal-03-parity-ai-mcp.md`, minor, lockstep group).
-- [ ] Independent audit verdict recorded (goal-met) — PENDING.
+- [x] Independent audit verdict: **MET, confidence 10/10** (reviewer agent, gates + all 9 GAP test files + cleanroom + changeset verified; finding: lockfile commit — resolved).
 
 ## Anti-drift rules
 - Clean-room: no Remotion source text copied into BrandlyFrames (behavior observed, code written fresh).
