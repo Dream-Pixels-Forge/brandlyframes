@@ -90,11 +90,13 @@ Also covered under a different name: `VERSION` → `BRANDLYFRAMES_VERSION`;
 6. Independent audit (goal-met): reviewer agent re-runs gates + checks each GAP acceptance test exists and passes.
 
 ## Definition of Done
-- [ ] Phase A gates green (DONE — committed).
-- [ ] GAP-001..009 implemented with passing tests.
-- [ ] All four gates green repo-wide.
-- [ ] Changesets present for changed packages.
-- [ ] Independent audit verdict recorded (MET / NOT-MET + remediation).
+- [x] Phase A gates green (DONE — committed `df4dbb7`).
+- [x] GAP-001..007 implemented with passing tests (commit on `feat/goal-03-parity-ai-mcp`).
+- [x] GAP-008 `@brandlyframes/ai` generation API implemented (20/20 tests, fakes only).
+- [x] GAP-009 MCP AI tools implemented (26/26 tests in package, in-process client).
+- [x] All four gates green repo-wide: build 48/48, type-check 71/71, test 95/95 tasks, lint clean.
+- [x] Changeset present (`.changeset/goal-03-parity-ai-mcp.md`, minor, lockstep group).
+- [ ] Independent audit verdict recorded (goal-met) — PENDING.
 
 ## Anti-drift rules
 - Clean-room: no Remotion source text copied into BrandlyFrames (behavior observed, code written fresh).
