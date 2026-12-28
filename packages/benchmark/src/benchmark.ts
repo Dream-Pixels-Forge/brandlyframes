@@ -33,14 +33,14 @@ async function benchmarkPath(
   let lastResult: RenderResult | null = null;
 
   for (let frame = 0; frame < options.frameCount; frame++) {
-    const start = performance.now();
+    const start = options.now();
     lastResult = await path.renderFrame({
       url: options.url,
       frame,
       width: options.width,
       height: options.height,
     });
-    frameDurations.push(performance.now() - start);
+    frameDurations.push(options.now() - start);
   }
 
   const totalDurationMs = frameDurations.reduce((sum, d) => sum + d, 0);
@@ -104,6 +104,8 @@ export async function comparePaths(
   const url = options.url ?? DEFAULT_URL;
   const tolerance = options.tolerance ?? DEFAULT_TOLERANCE;
   const speedupTarget = options.speedupTarget ?? DEFAULT_SPEEDUP_TARGET;
+  // Wrapped, never detached: `performance.now` requires its `this` binding.
+  const now = options.now ?? (() => performance.now());
 
   // Run sequentially so each path gets undivided CPU time (JS is single-threaded;
   // concurrent execution would interleave busy-waits and skew timing).
@@ -114,6 +116,7 @@ export async function comparePaths(
     url,
     tolerance,
     speedupTarget,
+    now,
   });
   const candResult = await benchmarkPath(candidate, {
     frameCount,
@@ -122,6 +125,7 @@ export async function comparePaths(
     url,
     tolerance,
     speedupTarget,
+    now,
   });
 
   const speedup =
@@ -172,6 +176,8 @@ export async function runBenchmark(
 ): Promise<BenchmarkReport> {
   const frameCount = options.frameCount ?? DEFAULT_FRAME_COUNT;
   const speedupTarget = options.speedupTarget ?? DEFAULT_SPEEDUP_TARGET;
+  // Wrapped, never detached: `performance.now` requires its `this` binding.
+  const now = options.now ?? (() => performance.now());
 
   // Benchmark each path individually, sequentially (undivided CPU time).
   const individual: PathBenchmarkResult[] = [];
@@ -184,6 +190,7 @@ export async function runBenchmark(
         url: options.url ?? DEFAULT_URL,
         tolerance: options.tolerance ?? DEFAULT_TOLERANCE,
         speedupTarget,
+        now,
       }),
     );
   }

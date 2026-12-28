@@ -115,15 +115,21 @@ describe('runSceneBenchmark', () => {
   });
 
   it('flags scenes below the speedup target instead of asserting 3x', async () => {
-    const baseline = fakePath('screenshot', 4, 0);
-    const candidate = fakePath('gpu', 4, 0);
+    // Equal costs on the injected clock → the measured speedup is exactly
+    // 1x, below the 3x target. The busy-wait version of this test measured
+    // <1.5x only by luck: equal-cost waits diverge under CI contention
+    // (timer granularity hits the two loops differently).
+    const clock = makeClock();
+    const baseline = fakePathOnClock('screenshot', 4, clock);
+    const candidate = fakePathOnClock('gpu', 4, clock);
 
     const report = await runSceneBenchmark(baseline, candidate, {
       framesPerScene: 2,
       speedupTarget: 3,
+      now: clock.now,
     });
 
-    expect(report.measuredSpeedup).toBeLessThan(1.5);
+    expect(report.measuredSpeedup).toBeCloseTo(1, 5);
     expect(report.meetsSpeedupTarget).toBe(false);
   });
 
