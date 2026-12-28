@@ -5,9 +5,12 @@
  * frame-accurate rendering).
  *
  * The trajectory is integrated per frame with a semi-implicit (symplectic)
- * Euler step of dt = 1/fps — the same discrete scheme react-spring and
- * Remotion use — so `spring({frame})` is the position after exactly
- * `frame` physics steps.
+ * Euler scheme of dt = 1/fps — the discrete scheme react-spring and Remotion
+ * use — so `spring({frame})` is the position after exactly `frame` physics
+ * steps. Each frame step is internally substepped when the raw scheme would
+ * be unstable (heavy damping or very stiff/light configs): substeps restore
+ * stability without changing trajectories that were already stable, which
+ * integrate with exactly one substep — bit-identically.
  *
  * With `durationInFrames`, a config with the same shape (same damping ratio
  * ζ, same mass) is derived by scaling stiffness by s² and damping by s,
@@ -54,10 +57,31 @@ const REST_THRESHOLD_RATIO = 0.001;
 /** Safety cap for the natural-duration measurement (≈ 55 min at 30fps). */
 const MEASUREMENT_FRAME_LIMIT = 100_000;
 
+/**
+ * Cap on substeps per frame step. Configs needing more are beyond the domain
+ * where the discrete simulation is meaningful (they keep the capped,
+ * best-effort trajectory instead of hanging the render).
+ */
+const MAX_SUBSTEPS = 10_000;
+
+/**
+ * Trajectories beyond this magnitude are numerically diverged (capped
+ * substeps could not stabilize the config). Legitimate animation values
+ * live orders of magnitude below this.
+ */
+const DIVERGENCE_LIMIT = 1e12;
+
 const formatInvalidValue = (value: unknown): string => {
   if (typeof value === 'number') return String(value);
   if (typeof value === 'string') return JSON.stringify(value);
   return `${typeof value} (${String(value)})`;
+};
+
+/** Shared fps guard — validateProps and measureSpring must reject the same inputs. */
+const validateFps = (fps: number): void => {
+  if (typeof fps !== 'number' || !Number.isFinite(fps) || fps <= 0) {
+    throw new Error(`spring(): fps must be a finite number greater than 0, but got ${formatInvalidValue(fps)}.`);
+  }
 };
 
 const validateProps = (props: SpringProps): void => {
@@ -65,9 +89,7 @@ const validateProps = (props: SpringProps): void => {
   if (!Number.isInteger(frame) || frame < 0) {
     throw new Error(`spring(): frame must be a non-negative integer, but got ${formatInvalidValue(frame)}.`);
   }
-  if (typeof fps !== 'number' || !Number.isFinite(fps) || fps <= 0) {
-    throw new Error(`spring(): fps must be a finite number greater than 0, but got ${formatInvalidValue(fps)}.`);
-  }
+  validateFps(fps);
   if (typeof from !== 'number' || !Number.isFinite(from)) {
     throw new Error(`spring(): from must be a finite number, but got ${formatInvalidValue(from)}.`);
   }
@@ -102,6 +124,20 @@ const clampToBounds = (position: number, velocity: number, lower: number, upper:
   return [position, velocity];
 };
 
+/**
+ * Substeps per frame step that keep the semi-implicit Euler scheme stable:
+ * the damping term needs dt' ≤ 2m/c (velocity factor |1 - c·dt'/m| ≤ 1) and
+ * the spring term needs ω·dt' ≤ 2 with ω = √(k/m). Both bounds are halved
+ * for margin. Stable configs — the overwhelming majority — get exactly 1.
+ */
+const substepsFor = (config: ResolvedConfig, dt: number): number => {
+  const { damping, mass, stiffness } = config;
+  const dampingLimit = damping > 0 ? mass / damping : Infinity;
+  const springLimit = Math.sqrt(mass / stiffness);
+  const safeDt = Math.min(dampingLimit, springLimit);
+  return Math.min(MAX_SUBSTEPS, Math.max(1, Math.ceil(dt / safeDt)));
+};
+
 /** One physics step of the damped oscillator, with optional overshoot clamping. */
 const advance = (
   position: number,
@@ -119,6 +155,27 @@ const advance = (
     return clampToBounds(nextPosition, nextVelocity, lower, upper);
   }
   return [nextPosition, nextVelocity];
+};
+
+/**
+ * Advances one full frame step (dt) in stability-restoring substeps.
+ * Single substep ⇔ the raw per-frame scheme, bit-identically.
+ */
+const advanceFrame = (
+  position: number,
+  velocity: number,
+  config: ResolvedConfig,
+  to: number,
+  lower: number,
+  upper: number,
+  dt: number,
+): [number, number] => {
+  const substeps = substepsFor(config, dt);
+  const h = dt / substeps;
+  for (let i = 0; i < substeps; i++) {
+    [position, velocity] = advance(position, velocity, config, to, lower, upper, h);
+  }
+  return [position, velocity];
 };
 
 /**
@@ -140,7 +197,14 @@ const integrate = (
   let position = from;
   let velocity = 0;
   for (let step = 0; step < frame; step++) {
-    [position, velocity] = advance(position, velocity, config, to, lower, upper, dt);
+    [position, velocity] = advanceFrame(position, velocity, config, to, lower, upper, dt);
+    if (!Number.isFinite(position) || Math.abs(position) > DIVERGENCE_LIMIT) {
+      throw new Error(
+        `spring(): trajectory diverged (|position| exceeded ${DIVERGENCE_LIMIT}) — ` +
+          `damping·dt/mass or stiffness·dt²/mass exceeds the stable integration ` +
+          `domain even at maximum substepping. Reduce damping or increase fps.`,
+      );
+    }
   }
   return position;
 };
@@ -163,7 +227,10 @@ const measureNaturalDuration = (
   let velocity = 0;
   for (let frame = 0; frame <= MEASUREMENT_FRAME_LIMIT; frame++) {
     if (Math.abs(position - to) <= threshold) return frame;
-    [position, velocity] = advance(position, velocity, config, to, lower, upper, dt);
+    [position, velocity] = advanceFrame(position, velocity, config, to, lower, upper, dt);
+    // Bail out immediately on numerical divergence instead of grinding the
+    // remaining frames of a trajectory that can never settle.
+    if (!Number.isFinite(position) || Math.abs(position - to) > DIVERGENCE_LIMIT) break;
   }
   throw new Error(
     `spring(): the spring never settles within ${MEASUREMENT_FRAME_LIMIT} frames, so durationInFrames cannot be derived. Increase damping or stiffness.`,
@@ -190,6 +257,7 @@ export const measureSpring = ({
   from?: number;
   to?: number;
 }): number => {
+  validateFps(fps);
   const { damping = 10, mass = 1, stiffness = 100, overshootClamping = false } = config;
   const resolvedConfig: ResolvedConfig = { damping, mass, stiffness, overshootClamping };
   return measureNaturalDuration(fps, resolvedConfig, from, to);
