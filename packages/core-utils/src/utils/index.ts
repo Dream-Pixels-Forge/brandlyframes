@@ -12,4 +12,5 @@ export { getInputProps, setInputProps } from './input-props.js';
 export {
   getBrandlyFramesEnvironment,
   type BrandlyFramesEnvironment,
-} from './environment.js';
+} from './environment.js';export { parseQueryParams, resolveChoice } from '../variant-resolver.js';
+export type { ChoiceResolution, ResolveChoiceOptions } from '../variant-resolver.js';

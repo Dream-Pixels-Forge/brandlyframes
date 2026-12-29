@@ -77,3 +77,5 @@ export default {
   lightningGrowth,
 };
 export * from './broll.js';
+export { getTerrainPointsFromData, spectrumToElevationRows, TerrainData } from './terrain-data.js';
+export type { DataTerrainOptions, TerrainPoint, TerrainDataProps } from './terrain-data.js';

@@ -18,3 +18,11 @@ export {
   type BeatShakeOptions,
   type BeatShakeTransform,
 } from './beat-shake.js';
+export {
+  computePlaneTransform,
+  depthMapToParallax,
+  type PlaneTransform,
+  type PlaneTransformOptions,
+  type DepthMapOptions,
+} from './plane.js';
+export { Plane, type PlaneProps } from './Plane.js';

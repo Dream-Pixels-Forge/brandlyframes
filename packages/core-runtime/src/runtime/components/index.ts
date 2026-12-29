@@ -10,3 +10,6 @@ export { AbsoluteFill, type AbsoluteFillProps } from './absolute-fill/index.js';
 export { HtmlInCanvas, type HtmlInCanvasProps } from './html-in-canvas/index.js';
 export { Solid, type SolidProps } from './solid/index.js';
 export { Still, type StillProps } from './still/index.js';
+
+/** BF-518: viewer-choice variant injection. */
+export { Personalized, type PersonalizedProps } from './personalized.js';

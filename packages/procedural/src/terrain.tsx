@@ -103,7 +103,7 @@ export function getTerrainPoints(
 /**
  * Convert terrain points to an SVG path `d` attribute.
  */
-function pointsToPath(points: { x: number; y: number }[]): string {
+export function pointsToPath(points: { x: number; y: number }[]): string {
   if (points.length === 0) return '';
   const parts = [`M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`];
   for (let i = 1; i < points.length; i++) {

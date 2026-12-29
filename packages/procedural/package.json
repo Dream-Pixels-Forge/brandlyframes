@@ -2,7 +2,7 @@
   "name": "@brandlyframes/procedural",
   "type": "module",
   "version": "1.4.0",
-  "description": "Procedural composition generators for BrandlyFrames: L-systems, cellular automata, noise-based terrain, fractals — all pure (frame) -> ReactNode functions.",
+  "description": "Procedural composition generators for BrandlyFrames: L-systems, cellular automata, noise-based terrain, fractals \u2014 all pure (frame) -> ReactNode functions.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -26,6 +26,8 @@
     "@types/node": "^20.0.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
     "typescript": "^5.9.3",
     "vitest": "^3.1.0"
   },

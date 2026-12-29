@@ -1,7 +1,7 @@
 {
   "name": "@brandlyframes/core-runtime",
   "version": "1.4.0",
-  "description": "BrandlyFrames core-runtime — registerRoot, frame holds, virtual clock, animation adapters, markers, media primitives",
+  "description": "BrandlyFrames core-runtime \u2014 registerRoot, frame holds, virtual clock, animation adapters, markers, media primitives",
   "type": "module",
   "main": "dist/runtime/index.js",
   "types": "dist/runtime/index.d.ts",
@@ -24,7 +24,8 @@
   "dependencies": {
     "@brandlyframes/core-context": "workspace:*",
     "@brandlyframes/core-registry": "workspace:*",
-    "@brandlyframes/core-timing": "workspace:*"
+    "@brandlyframes/core-timing": "workspace:*",
+    "@brandlyframes/core-utils": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19"
