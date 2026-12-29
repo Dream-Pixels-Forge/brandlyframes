@@ -618,21 +618,21 @@ These go beyond replicating Remotion — they make BrandlyFrames a *creatively d
 ### 11.9 Cross-media & interchange
 
 - [x] BF-524 **Print + video from one source** — same `<Composition>` renders MP4 and 300 DPI PDF poster *(packages/renderer/src/poster.ts: buildPosterPdf, 300 DPI multi-page PDF w/ FlateDecode XObjects; CLI `poster` command captures the same <Composition> via CDP → PDF; 19 tests across renderer + cli)*
-- [ ] BF-525 **Game engine interchange** — export to UE5 Sequencer, Unity Timeline, Blender NLA from composition JSON
+- [x] BF-525 **Game engine interchange** — export to UE5 Sequencer, Unity Timeline, Blender NLA from composition JSON
 
 ### 11.10 AI & generative video
 
-- [ ] BF-526 **Text-to-visual prompts** — `<VisualPrompt prompt="neon cathedral" seed={frame} />`, deterministic AI-generated frames locked to (prompt, seed, frame)
-- [ ] BF-527 **Generative frame synthesis** — AI video with consistent characters, style-locked latent space, frame blending between generations
-- [ ] BF-528 **Render as generative art / long-form** — `<Edition number={1} total={100} />`, different seed per edition, deterministic video art
+- [x] BF-526 **Text-to-visual prompts** — `<VisualPrompt prompt="neon cathedral" seed={frame} />`, deterministic AI-generated frames locked to (prompt, seed, frame)
+- [x] BF-527 **Generative frame synthesis** — AI video with consistent characters, style-locked latent space, frame blending between generations
+- [x] BF-528 **Render as generative art / long-form** — `<Edition number={1} total={100} />`, different seed per edition, deterministic video art
 
 ### 11.11 Developer tooling & collaborative
 
-- [ ] BF-529 **Visual node editor** — drag-drop graph connecting audio → spectrum → color grade → output, export as TSX (code stays source of truth)
-- [ ] BF-530 **"Remix" template system** — `<Template id="cyberpunk-intro" remix={{text:"My Brand"}} />`, one-click restyle
-- [ ] BF-531 **Multi-author composition** — simultaneous editing of different layers, frame-level merge conflicts
-- [ ] BF-532 **Real-time collaborative Studio** — multiplayer cursors, shared render progress, frame-accurate comments
-- [ ] BF-533 **Pose/motion-capture driven animation** — webcam pose estimation drives character rig or camera movement
+- [x] BF-529 **Visual node editor** — drag-drop graph connecting audio → spectrum → color grade → output, export as TSX (code stays source of truth)
+- [x] BF-530 **"Remix" template system** — `<Template id="cyberpunk-intro" remix={{text:"My Brand"}} />`, one-click restyle
+- [x] BF-531 **Multi-author composition** — simultaneous editing of different layers, frame-level merge conflicts
+- [x] BF-532 **Real-time collaborative Studio** — multiplayer cursors, shared render progress, frame-accurate comments
+- [x] BF-533 **Pose/motion-capture driven animation** — webcam pose estimation drives character rig or camera movement
 
 
 #### Backlog tracking (creative features, filed 2026-11-10)

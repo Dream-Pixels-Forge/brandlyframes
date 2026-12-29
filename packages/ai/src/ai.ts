@@ -166,6 +166,91 @@ export async function dubAudio(
   return adapter.dubAudio(src, { voice, language });
 }
 
+// ---------------------------------------------------------------------------
+// BF-527: Generative frame synthesis — style-locked latent seed, character
+// consistency, and frame blending. All pure and deterministic.
+// ---------------------------------------------------------------------------
+
+/** Deterministic hash → [0, 1). Mirrors fx/film.ts + fx/lens.ts scheme. */
+function hash(n: number): number {
+  n = (n ^ 61) ^ (n >>> 16);
+  n = n + (n << 3);
+  n = n ^ (n >>> 4);
+  n = n * 0x27d4eb2d;
+  n = n ^ (n >>> 15);
+  return (n >>> 0) / 0xFFFFFFFF;
+}
+
+/**
+ * One latent seed driving style across every frame of a video.
+ * Same (prompt, styleSeed) → same seed. Style-locked: all frames share it.
+ */
+export const styleLockSeed = (prompt: string, styleSeed: number): number => {
+  let mixed = 0;
+  for (let i = 0; i < prompt.length; i++) {
+    mixed = (mixed * 31 + prompt.charCodeAt(i)) >>> 0;
+  }
+  mixed = (mixed ^ styleSeed) >>> 0;
+  const h = hash(mixed);
+  return Math.floor(h * 0xFFFFFFFF);
+};
+
+/**
+ * Per-frame seed consistent for a named character.
+ * Same (characterLock, frame) → same seed. Different characterLock → different seed.
+ */
+export const characterSeed = (characterLock: string, frame: number): number => {
+  let mixed = 0;
+  for (let i = 0; i < characterLock.length; i++) {
+    mixed = (mixed * 37 + characterLock.charCodeAt(i)) >>> 0;
+  }
+  mixed = (mixed ^ (frame >>> 0)) >>> 0;
+  const h = hash(mixed);
+  return Math.floor(h * 0xFFFFFFFF);
+};
+
+/**
+ * Crossfade two same-length RGBA frames at t in [0, 1].
+ * t=0 → frame A; t=1 → frame B; t=0.5 → midpoint average.
+ * Deterministic, non-mutating. Throws on length mismatch.
+ */
+export const blendFrames = (
+  a: Uint8ClampedArray,
+  b: Uint8ClampedArray,
+  t: number,
+): Uint8ClampedArray => {
+  if (a.length !== b.length) {
+    throw new Error(`blendFrames: frame lengths differ (${a.length} vs ${b.length})`);
+  }
+  const tt = Math.min(1, Math.max(0, t));
+  const out = new Uint8ClampedArray(a.length);
+  for (let i = 0; i < a.length; i++) {
+    out[i] = Math.floor(a[i] * (1 - tt) + b[i] * tt);
+  }
+  return out;
+};
+
+/**
+ * Compose a deterministic generation seed for a visual-prompt frame that is
+ * style-locked and character-consistent:
+ *   seed = styleLockSeed(prompt, styleSeed) ^ characterSeed(characterLock, frame)
+ * Missing characterLock or frame → style-only seed.
+ */
+export const generationSeed = (
+  prompt: string,
+  options: {
+    readonly styleSeed?: number;
+    readonly characterLock?: string;
+    readonly frame?: number;
+  } = {},
+): number => {
+  const style = styleLockSeed(prompt, options.styleSeed ?? 0);
+  if (options.characterLock !== undefined && options.frame !== undefined) {
+    return style ^ characterSeed(options.characterLock, options.frame);
+  }
+  return style;
+};
+
 /**
  * Imperative wrapper around video generation for host code that prefers a
  * class (the React components use the function API directly).
