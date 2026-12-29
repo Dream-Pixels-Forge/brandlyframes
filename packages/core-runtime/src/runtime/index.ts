@@ -87,4 +87,19 @@ export {
   type SolidProps,
   Still,
   type StillProps,
+  Personalized,
+  type PersonalizedProps,
 } from './components/index.js';
+
+/** BF-519: live-audience vote scheduling core (pure; live sources injectable). */
+export {
+  pickBranch,
+  planVoteWindows,
+  votesInWindow,
+  ReplayVoteSource,
+  type PickBranchOptions,
+  type ReplayVoteSourceOptions,
+  type VoteEvent,
+  type VoteSource,
+  type VoteWindow,
+} from './vote-scheduler.js';

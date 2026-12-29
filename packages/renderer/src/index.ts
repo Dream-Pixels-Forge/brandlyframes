@@ -41,6 +41,7 @@ export {
   resolveFramePattern,
   frameFileName,
   CODEC_PROFILES,
+  HDR_COLOR_SPACES,
   ALPHA_PIXEL_FORMATS,
   DEFAULT_FRAME_PATTERN,
   DEFAULT_STITCH_FPS,

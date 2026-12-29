@@ -23,11 +23,12 @@ import {
  */
 describe('stitch [BF-021]', () => {
   describe('CODEC_PROFILES', () => {
-    it('exposes exactly the seven BF-021 codecs', () => {
+    it('exposes exactly the eight BF-021/BF-517 codecs', () => {
       expect(Object.keys(CODEC_PROFILES).sort()).toEqual([
         'gif',
         'h264',
         'h265',
+        'h265-10bit',
         'png-sequence',
         'prores',
         'vp8',

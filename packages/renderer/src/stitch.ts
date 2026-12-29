@@ -17,7 +17,15 @@ import type { FrameRange } from './capture.js';
 import { FFmpegNotFoundError, type SpawnFn } from './ffmpeg-decode.js';
 
 /** Output codecs supported by the stitcher [BF-021]. */
-export type StitchCodec = 'h264' | 'h265' | 'vp8' | 'vp9' | 'prores' | 'gif' | 'png-sequence';
+export type StitchCodec =
+  | 'h264'
+  | 'h265'
+  | 'h265-10bit'
+  | 'vp8'
+  | 'vp9'
+  | 'prores'
+  | 'gif'
+  | 'png-sequence';
 
 /** Per-codec profile: encoder, canonical container, default pixel format, extra flags. */
 export interface StitchCodecProfile {
@@ -57,6 +65,12 @@ export const CODEC_PROFILES: Readonly<Record<StitchCodec, StitchCodecProfile>> =
     pixelFormat: 'yuv444p10le',
     extraArgs: ['-profile:v', '4444'],
   },
+  'h265-10bit': {
+    encoder: 'libx265',
+    extension: 'mp4',
+    pixelFormat: 'yuv420p10le',
+    extraArgs: ['-movflags', '+faststart'],
+  },
   gif: { encoder: 'gif', extension: 'gif' },
   'png-sequence': { encoder: 'png', extension: 'png' },
 };
@@ -70,6 +84,30 @@ export const ALPHA_PIXEL_FORMATS: Readonly<Record<'vp9' | 'prores', string>> = {
   vp9: 'yuva420p',
   prores: 'yuva444p10le',
 };
+
+/**
+ * Named HDR / wide-gamut colour-metadata presets [BF-517]. Each expands to
+ * the three ffmpeg tagging flags; verified against FFmpeg 10-bit HEVC
+ * encodes. Spread one into {@link StitchOptions}:
+ *
+ * ```ts
+ * buildStitchArgs(dir, { output, fps: 60, codec: 'h265-10bit', ...HDR_COLOR_SPACES['bt2020-pq'] });
+ * ```
+ */
+export const HDR_COLOR_SPACES = {
+  'bt2020-pq': {
+    colorPrimaries: 'bt2020',
+    colorTransfer: 'smpte2084',
+    colorSpace: 'bt2020nc',
+  },
+  'bt2020-hlg': {
+    colorPrimaries: 'bt2020',
+    colorTransfer: 'arib-std-b67',
+    colorSpace: 'bt2020nc',
+  },
+} as const satisfies Readonly<
+  Record<string, { colorPrimaries: string; colorTransfer: string; colorSpace: string }>
+>;
 
 /** Narrows to the codecs that can carry an alpha channel [BF-023]. */
 const isAlphaCodec = (codec: StitchCodec): codec is keyof typeof ALPHA_PIXEL_FORMATS =>
@@ -127,6 +165,10 @@ export interface StitchOptions {
   pixelFormat?: string;
   /** Output color space metadata, e.g. `'bt709'` (`-colorspace`). */
   colorSpace?: string;
+  /** Colour primaries tag (`-color_primaries`), e.g. `'bt2020'` [BF-517]. */
+  colorPrimaries?: string;
+  /** Transfer characteristic tag (`-color_trc`), e.g. `'smpte2084'` [BF-517]. */
+  colorTransfer?: string;
   /**
    * Render on a transparent background (alpha channel) [BF-023]. Only the
    * codecs in {@link ALPHA_PIXEL_FORMATS} support it — `vp9` pins
@@ -183,7 +225,10 @@ export function buildStitchArgs(inputDirOrPattern: string, options: StitchOption
       throw new RangeError('buildStitchArgs: crf and bitrate are mutually exclusive');
     }
   }
-  const nonEmpty = (name: 'bitrate' | 'scale' | 'pixelFormat' | 'colorSpace', value: string): void => {
+  const nonEmpty = (
+    name: 'bitrate' | 'scale' | 'pixelFormat' | 'colorSpace' | 'colorPrimaries' | 'colorTransfer',
+    value: string,
+  ): void => {
     if (value.length === 0) {
       throw new RangeError(`buildStitchArgs: ${name} must be a non-empty string`);
     }
@@ -192,6 +237,8 @@ export function buildStitchArgs(inputDirOrPattern: string, options: StitchOption
   if (options.scale !== undefined) nonEmpty('scale', options.scale);
   if (options.pixelFormat !== undefined) nonEmpty('pixelFormat', options.pixelFormat);
   if (options.colorSpace !== undefined) nonEmpty('colorSpace', options.colorSpace);
+  if (options.colorPrimaries !== undefined) nonEmpty('colorPrimaries', options.colorPrimaries);
+  if (options.colorTransfer !== undefined) nonEmpty('colorTransfer', options.colorTransfer);
   if (
     options.transparentBackground !== undefined &&
     typeof options.transparentBackground !== 'boolean'
@@ -245,6 +292,8 @@ export function buildStitchArgs(inputDirOrPattern: string, options: StitchOption
   if (pixelFormat !== undefined) args.push('-pix_fmt', pixelFormat);
   if (options.scale !== undefined) args.push('-vf', `scale=${options.scale}`);
   if (options.colorSpace !== undefined) args.push('-colorspace', options.colorSpace);
+  if (options.colorPrimaries !== undefined) args.push('-color_primaries', options.colorPrimaries);
+  if (options.colorTransfer !== undefined) args.push('-color_trc', options.colorTransfer);
   if (range !== undefined) args.push('-frames:v', String(range.end - range.start));
   args.push(options.output);
   return args;

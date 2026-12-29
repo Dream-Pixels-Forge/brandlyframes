@@ -596,17 +596,17 @@ These go beyond replicating Remotion — they make BrandlyFrames a *creatively d
 
 - [x] BF-513 **Procedural composition generators** — L-systems, cellular automata, noise-based terrain, all pure `(frame) -> ReactNode` functions *(packages/procedural: LSystem, CellularAutomata, NoiseTerrain, 33 tests)*
 - [x] BF-514 **L-system & fractal growth** — `<LSystem axiom="F" rules={{...}} iterations={6} />`, Mandelbrot/Julia set zooms, plants/lightning/coral that grow frame by frame *(packages/procedural/src/growth.ts: lSystemGrowthPath, plant/coral/lightning presets; lsystem.tsx + fractal.tsx from BF-513)*
-- [ ] BF-515 **Data-driven generative environments** — `<Terrain data={elevationMap} />`, audio spectrum extruded into 3D flyover terrain
+- [x] BF-515 **Data-driven generative environments** — `<TerrainData data={elevationMap} />` + `getTerrainPointsFromData`/`spectrumToElevationRows` (spectrum-extruded flyover) — issue #93
 
 ### 11.6 Spatial & dimensional
 
-- [ ] BF-516 **2.5D multiplane camera** — `<Plane z={42} />` layers with parallax, depth maps from 2D artwork, Disney multiplane style
-- [ ] BF-517 **HDR / wide gamut / high frame rate** — 10-bit, Rec.2020, P3 color, 120fps/240fps, ProRes/DNxHD
+- [x] BF-516 **2.5D multiplane camera** — `<Plane z={42} />` + `computePlaneTransform` (depth-scaled parallax) + `depthMapToParallax` (depth maps from artwork) — issue #93
+- [x] BF-517 **HDR / wide gamut / high frame rate** — `h265-10bit` profile (yuv420p10le) + `HDR_COLOR_SPACES` Rec.2020 PQ/HLG presets (ffmpeg-verified triplets) + `colorPrimaries`/`colorTransfer` free-string options + HFR 120/240fps passthrough. P3 preset deferred: `smpte432` transfer token unverified on this ffmpeg — reachable via the free-string options. DNxHD: encoder present but profile tokens unverified — follow-up. ProRes 4444 10-bit already shipped (BF-021) — issue #93
 
 ### 11.7 Interactive & participatory
 
-- [ ] BF-518 **Viewer-choice rendered-on-demand** — `?choice=A` URL renders personalized cut, `<Personalized text={userName} />` injection into signs/headlines
-- [ ] BF-519 **Live audience voting drives the render** — emoji reactions drive next frame batch, democratic rendering
+- [x] BF-518 **Viewer-choice rendered-on-demand** — `resolveChoice`/`parseQueryParams` (pure) + `<Personalized choices={{A: …}} params="?choice=A" />` injection with fallback — issue #93
+- [x] BF-519 **Live audience voting drives the render** — deterministic core: `pickBranch` (weighted majority), `votesInWindow`, `planVoteWindows`, `ReplayVoteSource` + injectable `VoteSource` for live feeds (wall-clock dependent by nature, documented per issue DoD) — issue #93
 - [ ] BF-520 **QR code & scannable video** — animated QR codes changing per frame, linking to per-frame URLs
 - [ ] BF-521 **Reaction video auto-layout** — `<ReactionLayout main={video} reactor={webcam} />`, auto framing, lower thirds, audio ducking
 
