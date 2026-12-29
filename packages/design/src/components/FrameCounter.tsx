@@ -4,8 +4,8 @@
  * digits never jitter.
  */
 import type { CSSProperties, FC } from 'react';
-import { cssVar } from '../tokens';
-import { monoNumeric, typography } from '../typography';
+import { cssVar } from '../tokens.js';
+import { monoNumeric, typography } from '../typography.js';
 
 /** Props for {@link FrameCounter}. */
 export interface FrameCounterProps {

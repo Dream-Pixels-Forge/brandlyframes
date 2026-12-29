@@ -4,11 +4,11 @@
  * form, render from the form. (Live mode / node-only server lives behind
  * the `@brandlyframes/studio/live` subpath.)
  */
-export { TemplateGallery, type GalleryRegistry, type GalleryTemplate, type TemplateGalleryProps } from './template-gallery';
-export { NoCodePropsForm, type NoCodePropsFormProps } from './no-code-props-form';
+export { TemplateGallery, type GalleryRegistry, type GalleryTemplate, type TemplateGalleryProps } from './template-gallery.js';
+export { NoCodePropsForm, type NoCodePropsFormProps } from './no-code-props-form.js';
 export {
   readTemplatePayload,
   type GalleryTemplatePayload,
   type PropsSchema,
-} from './template-payload';
-export { coreTemplateGalleryRegistry } from './core-template-registry';
+} from './template-payload.js';
+export { coreTemplateGalleryRegistry } from './core-template-registry.js';

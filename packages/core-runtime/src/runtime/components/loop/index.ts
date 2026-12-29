@@ -1,1 +1,1 @@
-export { Loop, type LoopProps } from './Loop';
+export { Loop, type LoopProps } from './Loop.js';

@@ -1,1 +1,1 @@
-export { AbsoluteFill, type AbsoluteFillProps } from './AbsoluteFill';
+export { AbsoluteFill, type AbsoluteFillProps } from './AbsoluteFill.js';

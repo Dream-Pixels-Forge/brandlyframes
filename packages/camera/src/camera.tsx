@@ -1,6 +1,6 @@
 import type { FC, CSSProperties } from 'react';
-import { useCameraTransform } from './use-camera-transform';
-import type { CameraProps } from './types';
+import { useCameraTransform } from './use-camera-transform.js';
+import type { CameraProps } from './types.js';
 export type { CameraProps };
 
 /**

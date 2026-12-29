@@ -27,7 +27,7 @@ import {
   applyLut,
   type FramePixels,
   type Lut,
-} from './fx';
+} from './fx.js';
 export type { FramePixels };
 
 // Deterministic hash + value noise (self-contained, same scheme as film.ts).

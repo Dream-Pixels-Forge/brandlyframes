@@ -17,7 +17,7 @@ import {
   spectrumFrames,
   type BeatDetectionOptions,
   type SpectrumFrameOptions,
-} from './wav';
+} from './wav.js';
 
 /** A single detected beat: composition frame + relative strength [0.5,1]. */
 export interface Beat {

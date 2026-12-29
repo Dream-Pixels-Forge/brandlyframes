@@ -5,13 +5,13 @@
  * no DOM.
  */
 
-import type { RegisteredComposition } from './composition-registry';
-import { assertValidCompositionValues, validateCompositionProps } from './composition-registry';
+import type { RegisteredComposition } from './composition-registry.js';
+import { assertValidCompositionValues, validateCompositionProps } from './composition-registry.js';
 import type {
   CalculateMetadataContext,
   CompositionConfig,
   CompositionMetadataOverride,
-} from './composition-registry';
+} from './composition-registry.js';
 
 /** Fully resolved composition metadata — what the renderer/Player mount. */
 export type ResolvedCompositionMetadata<Props extends object = Record<string, unknown>> = {

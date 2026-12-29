@@ -34,5 +34,11 @@ jobs:
       - name: Build
         run: pnpm build --continue
 
+      - name: Check package exports
+        # Guards the consumer-facing surface: every exports/main/types/bin
+        # target exists AND imports under plain Node ESM (vitest resolves
+        # extensionless imports leniently and would not catch dist drift).
+        run: node scripts/check-exports.mjs
+
       - name: Test
         run: pnpm test --continue

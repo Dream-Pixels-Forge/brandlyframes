@@ -4,8 +4,8 @@
  * Mirrors Remotion's `interpolate()` semantics so animations port 1:1.
  */
 
-import type { EasingFunction } from './easing';
-import { Easing } from './easing';
+import type { EasingFunction } from './easing.js';
+import { Easing } from './easing.js';
 
 export type ExtrapolateType = 'extend' | 'clamp' | 'identity';
 

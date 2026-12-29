@@ -1,5 +1,5 @@
 import { useContext, type FC, type ReactNode } from 'react';
-import { FrameContext, VideoConfigContext, type VideoConfig } from './frame-context';
+import { FrameContext, VideoConfigContext, type VideoConfig } from './frame-context.js';
 import { validateFrame, validateVideoConfig } from '@brandlyframes/core-timing';
 
 export type FrameContextProviderProps = {

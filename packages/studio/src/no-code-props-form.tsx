@@ -9,7 +9,7 @@
 import { useState, type CSSProperties } from 'react';
 import { z } from 'zod';
 import { cssVar } from '@brandlyframes/design';
-import type { PropsSchema } from './template-payload';
+import type { PropsSchema } from './template-payload.js';
 
 export interface NoCodePropsFormProps {
   /** Zod schema the form validates against (typically the template's `propsSchema`). */

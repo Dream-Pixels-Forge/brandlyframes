@@ -11,7 +11,7 @@
  * `ai.ts` throw a clear capability error when a provider lacks one.
  */
 
-import type { CaptionSegment, DubbingOptions, TranslationOptions } from './ai';
+import type { CaptionSegment, DubbingOptions, TranslationOptions } from './ai.js';
 
 /** Options accepted by `AIProvider.generateImage`. */
 export interface AIImageOptions {

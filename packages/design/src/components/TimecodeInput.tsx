@@ -4,8 +4,8 @@
  * reported via `aria-invalid` — never color alone.
  */
 import type { ChangeEvent, CSSProperties, FC } from 'react';
-import { cssVar } from '../tokens';
-import { monoNumeric, typography } from '../typography';
+import { cssVar } from '../tokens.js';
+import { monoNumeric, typography } from '../typography.js';
 
 /** Props for {@link TimecodeInput}. */
 export interface TimecodeInputProps {

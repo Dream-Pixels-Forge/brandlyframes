@@ -1,5 +1,5 @@
 import type { FC, ReactNode } from 'react';
-import { AbsoluteFill } from '../absolute-fill/AbsoluteFill';
+import { AbsoluteFill } from '../absolute-fill/AbsoluteFill.js';
 import { FrameContextProvider } from '@brandlyframes/core-context';
 import { useCurrentFrame } from '@brandlyframes/core-context';
 import {

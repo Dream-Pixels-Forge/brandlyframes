@@ -1,4 +1,4 @@
-import type { DecodedGif } from './types';
+import type { DecodedGif } from './types.js';
 
 /**
  * `mapGifFrameIndex` — maps a composition frame to a GIF source frame index

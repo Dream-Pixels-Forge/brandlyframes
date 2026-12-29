@@ -1,15 +1,15 @@
 /** Environment hook. */
-export { useBrandlyFramesEnvironment } from './use-brandly-frames-environment';
+export { useBrandlyFramesEnvironment } from './use-brandly-frames-environment.js';
 export type { BrandlyFramesEnvironment } from '@brandlyframes/core-utils';
 
 /** Frame-scoped hooks. */
-export { useCurrentFrame } from './use-current-frame';
-export { useVideoConfig } from './use-video-config';
-export { usePixelDensity } from './use-pixel-density';
-export { useCurrentScale } from './use-current-scale';
-export { useIsInsideNonPremountFreeze } from './use-is-inside-non-premount-freeze';
-export { useBufferState, type BufferState, type BufferedRange, type MediaElementLike } from './use-buffer-state';
-export { computeBufferState } from './use-buffer-state';
+export { useCurrentFrame } from './use-current-frame.js';
+export { useVideoConfig } from './use-video-config.js';
+export { usePixelDensity } from './use-pixel-density.js';
+export { useCurrentScale } from './use-current-scale.js';
+export { useIsInsideNonPremountFreeze } from './use-is-inside-non-premount-freeze.js';
+export { useBufferState, type BufferState, type BufferedRange, type MediaElementLike } from './use-buffer-state.js';
+export { computeBufferState } from './use-buffer-state.js';
 
 /** Audio-reactive hooks (require AudioDataProvider + FrameContextProvider). */
 export {
@@ -18,7 +18,7 @@ export {
   useLoudness,
   useSpectrum,
   type AudioFrameData,
-} from './use-audio-data';
+} from './use-audio-data.js';
 
 /** Audio analysis engine (parse once, sample per frame). */
 export {
@@ -31,4 +31,4 @@ export {
   type AnalyzeAudioOptions,
   type AudioBufferLike,
   type Beat,
-} from './audio-analysis';
+} from './audio-analysis.js';

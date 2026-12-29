@@ -9,7 +9,7 @@
 import {
   getVirtualClockFrame,
   isVirtualClockActive,
-} from './virtual-clock';
+} from './virtual-clock.js';
 
 export type FrameHold = number;
 

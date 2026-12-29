@@ -1,4 +1,4 @@
-import { validatePositiveInteger } from './validate-frame-inputs';
+import { validatePositiveInteger } from './validate-frame-inputs.js';
 
 /**
  * Pure frame math for `<Series>` — no React, no DOM.

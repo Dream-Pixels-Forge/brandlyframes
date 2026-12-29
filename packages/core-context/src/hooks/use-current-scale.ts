@@ -1,4 +1,4 @@
-import { usePixelDensity } from './use-pixel-density';
+import { usePixelDensity } from './use-pixel-density.js';
 
 /**
  * The current device-pixel scale: `window.devicePixelRatio` in a browser,

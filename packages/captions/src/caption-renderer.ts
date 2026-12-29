@@ -3,7 +3,7 @@
  * Renders captions to Canvas 2D or SVG
  */
 
-import type { CaptionCue } from './index';
+import type { CaptionCue } from './index.js';
 export interface RendererOptions {
   width: number;
   height: number;
@@ -370,4 +370,4 @@ export async function createCaptionOverlay(
   return renderCaptionToCanvas(activeCue, options).canvas;
 }
 
-export * from './index';
+export * from './index.js';

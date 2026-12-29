@@ -13,7 +13,7 @@
  * `autoCaptions`.
  */
 
-import { getCached, setCached } from './ai-cache';
+import { getCached, setCached } from './ai-cache.js';
 import {
   getAIProvider,
   listAIProviders,
@@ -21,7 +21,7 @@ import {
   type AIImageOptions,
   type AIVideoOptions,
   type AICaptionOptions,
-} from './ai-provider';
+} from './ai-provider.js';
 
 /** Props shared by the AI React components and the component class. */
 export interface AIComponentProps {

@@ -19,7 +19,7 @@ import {
   applyFilmGrain,
   type EffectStep,
   type FramePixels,
-} from './fx';
+} from './fx.js';
 
 // ---------------------------------------------------------------------------
 // Shared deterministic hashing (kept local so this module stays self-contained)

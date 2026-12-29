@@ -12,7 +12,7 @@ import {
   estimatePropsBytes,
   type PropRefHandle,
   isPropRef,
-} from './prop-ref';
+} from './prop-ref.js';
 
 // ============================================================================
 // Limits (resource + time)

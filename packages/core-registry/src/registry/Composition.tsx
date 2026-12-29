@@ -5,8 +5,8 @@
  * `component` themselves, wrapped in the frame context.
  */
 
-import { registerComposition } from './composition-registry';
-import type { CompositionConfig } from './composition-registry';
+import { registerComposition } from './composition-registry.js';
+import type { CompositionConfig } from './composition-registry.js';
 
 /**
  * Declares one renderable composition. Renders nothing — registering is the
