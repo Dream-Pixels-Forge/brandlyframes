@@ -13,6 +13,10 @@ function cacheKey(prompt: string, seed: string | number, model: string): string 
   return `${prompt}::${String(seed)}::${model}`;
 }
 
+/** Build a deterministic cache key for a visual-prompt frame: prompt + seed + frame. */
+export const visualPromptCacheKey = (prompt: string, seed: number, frame: number): string =>
+  `visual::${prompt}::${String(seed)}::${String(frame)}`;
+
 /** Get a cached generation result, or `undefined` on a miss. */
 export function getCached(
   prompt: string,
@@ -30,4 +34,23 @@ export function setCached(
   result: string,
 ): void {
   cache.set(cacheKey(prompt, seed, model), result);
+}
+
+/** Get a cached visual-prompt result, or `undefined` on a miss. */
+export function getCachedVisualPrompt(
+  prompt: string,
+  seed: number,
+  frame: number,
+): string | undefined {
+  return cache.get(visualPromptCacheKey(prompt, seed, frame));
+}
+
+/** Store a visual-prompt generation result keyed by prompt, seed and frame. */
+export function setCachedVisualPrompt(
+  prompt: string,
+  seed: number,
+  frame: number,
+  result: string,
+): void {
+  cache.set(visualPromptCacheKey(prompt, seed, frame), result);
 }

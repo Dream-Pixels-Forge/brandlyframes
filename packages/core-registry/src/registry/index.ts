@@ -31,3 +31,15 @@ export {
   clearTemplates,
   type Template,
 } from './template-registry.js';
+export {
+  checkIn,
+  checkOut,
+  clearLayerRegistries,
+  getLayers,
+  mergeEdits,
+  release,
+  type CompositionLayers,
+  type Conflict,
+  type LayerEdit,
+  type LayerRef,
+} from './layer-registry.js';

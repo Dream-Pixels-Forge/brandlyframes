@@ -333,3 +333,21 @@ export {
   verifyNoEditRoundTrip,
   writeBackTimeline,
 } from './timeline/ast-writeback.js';
+
+// BF-532 real-time collaborative Studio: multiplayer cursors, shared render
+// progress, frame-accurate comments. Pure reducer over collab messages.
+export {
+  applyCollabMessage,
+  addComment,
+  setRenderProgress,
+  authorColor,
+  type CollabState,
+  type CollabMessage,
+  type Cursor,
+  type Comment,
+  type RenderProgress,
+  type CollabJoinPayload,
+  type CollabCursorPayload,
+  type CollabCommentPayload,
+  type CollabRenderProgressPayload,
+} from './live-collab.js';

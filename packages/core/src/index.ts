@@ -221,3 +221,28 @@ export {
   sec,
   tc,
 } from '@brandlyframes/core-utils';
+
+/**
+ * Generative art / long-form editions: {@link Edition} provides a
+ * deterministic per-edition seed (via {@link editionSeed}) to descendants,
+ * so the same composition renders a different but stable variation per
+ * edition number. {@link useEdition} reads the current edition (or `null`
+ * outside one). All pure: same (number, total, seed) → same seed, every
+ * frame, every render.
+ */
+export {
+  Edition,
+  useEdition,
+  type EditionProps,
+} from './edition-component.js';
+export { editionSeed, type EditionSeedOptions, type EditionContext } from './edition.js';
+
+/**
+ * Template system (BF-530): resolve registered templates by id, apply remix
+ * overrides, and render them declaratively.
+ */
+export {
+  Template,
+  type TemplateProps,
+  type RenderableTemplatePayload,
+} from './template.js';

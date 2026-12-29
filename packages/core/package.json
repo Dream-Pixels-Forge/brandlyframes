@@ -41,7 +41,8 @@
     "@brandlyframes/core-registry": "workspace:*",
     "@brandlyframes/core-runtime": "workspace:*",
     "@brandlyframes/core-timing": "workspace:*",
-    "@brandlyframes/core-utils": "workspace:*"
+    "@brandlyframes/core-utils": "workspace:*",
+    "@brandlyframes/zod-types": "workspace:*"
   },
   "keywords": [
     "brandlyframes",
