@@ -607,13 +607,13 @@ These go beyond replicating Remotion — they make BrandlyFrames a *creatively d
 
 - [x] BF-518 **Viewer-choice rendered-on-demand** — `resolveChoice`/`parseQueryParams` (pure) + `<Personalized choices={{A: …}} params="?choice=A" />` injection with fallback — issue #93
 - [x] BF-519 **Live audience voting drives the render** — deterministic core: `pickBranch` (weighted majority), `votesInWindow`, `planVoteWindows`, `ReplayVoteSource` + injectable `VoteSource` for live feeds (wall-clock dependent by nature, documented per issue DoD) — issue #93
-- [ ] BF-520 **QR code & scannable video** — animated QR codes changing per frame, linking to per-frame URLs
-- [ ] BF-521 **Reaction video auto-layout** — `<ReactionLayout main={video} reactor={webcam} />`, auto framing, lower thirds, audio ducking
+- [x] BF-520 **QR code & scannable video** — NEW `@brandlyframes/qr` package: pure-TS byte-mode encoder (versions 1–10, L/M/Q/H, Reed–Solomon GF(256) + BCH format/version info + spec penalty mask selection), verified module-for-module against the reference `qrcode` encoder (225-symbol byte-for-byte sweep + UTF-8 payloads, dev-time only); `<QRCode>` SVG + `<FrameQRCode urlTemplate="…/{frame}">` per-frame symbols; `qrForFrameUrl` — issue #94
+- [x] BF-521 **Reaction video auto-layout** — `<ReactionLayout main reactor lowerThird>` (corner PiP, 4:3 reactor panel, margin/lower-third band) + `computeReactionLayout` pure geometry + `duckingEnvelope` attack/release gain ramps (captions). Auto-framing (face tracking) remains a follow-up — needs the media-analysis layer — issue #94
 
 ### 11.8 Data & live
 
-- [ ] BF-522 **Live data composition** — `<Ticker data={cryptoPrices} />`, weather/stock/sports scores baked into visuals per frame
-- [ ] BF-523 **Olfactory/haptic sync cues** — `<Haptic cue="rumble" frame={120} intensity={0.7} />` metadata export for VR/4D cinema
+- [x] BF-522 **Live data composition** — `<Ticker entries frame width>` marquee + `resolveTickerSlot` deterministic frame→entry schedule (per-entry durations, holds last past end) + `tickerOffset` scroll math (captions). Fetching is injectable (DataFetcher contract documented); the SDK never fetches — issue #94
+- [x] BF-523 **Olfactory/haptic sync cues** — `HapticCue`/`buildCueSheet` (validated, frame-sorted, frozen) + `serializeCueSheet` (deterministic fixed-key JSON sidecar) + `<Haptic>` hidden declarative marker (data attributes, no visual change) (core-runtime) — issue #94
 
 ### 11.9 Cross-media & interchange
 
