@@ -11,3 +11,10 @@ export { Camera, type CameraProps } from './camera.js';
 export { computeCameraTransform } from './camera-transform.js';
 export { useCameraTransform } from './use-camera-transform.js';
 export type { CameraMode, Transform2D, CameraTransform, CameraMoveConfig, DollyMove, PanMove, ParallaxMove } from './types.js';
+export {
+  computeBeatShake,
+  useBeatShake,
+  type BeatLike,
+  type BeatShakeOptions,
+  type BeatShakeTransform,
+} from './beat-shake.js';
