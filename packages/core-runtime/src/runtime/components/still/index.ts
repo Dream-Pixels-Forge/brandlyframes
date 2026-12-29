@@ -1,1 +1,1 @@
-export { Still, type StillProps } from './Still';
+export { Still, type StillProps } from './Still.js';

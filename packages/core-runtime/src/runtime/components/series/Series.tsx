@@ -1,5 +1,5 @@
 import { Children, isValidElement, type FC, type ReactElement, type ReactNode } from 'react';
-import { Sequence, type SequenceLayout } from '../sequence/Sequence';
+import { Sequence, type SequenceLayout } from '../sequence/Sequence.js';
 import { computeSeriesStarts, formatInvalidValue, validatePositiveInteger } from '@brandlyframes/core-timing';
 
 export type SeriesSequenceProps = {

@@ -4,8 +4,8 @@
  * (no randomness, no ids) so server renders are byte-identical.
  */
 import type { CSSProperties, FC } from 'react';
-import { cssVar } from '../tokens';
-import { typography } from '../typography';
+import { cssVar } from '../tokens.js';
+import { typography } from '../typography.js';
 
 /** Props for {@link LogoLockup}. */
 export interface LogoLockupProps {

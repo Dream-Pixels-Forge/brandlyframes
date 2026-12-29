@@ -5,8 +5,8 @@
  * from wall-clock time.
  */
 import type { CSSProperties, FC } from 'react';
-import { cssVar } from '../tokens';
-import { typography } from '../typography';
+import { cssVar } from '../tokens.js';
+import { typography } from '../typography.js';
 
 /** Visual variant of {@link Progress}. */
 export type ProgressVariant = 'bar' | 'clapper';

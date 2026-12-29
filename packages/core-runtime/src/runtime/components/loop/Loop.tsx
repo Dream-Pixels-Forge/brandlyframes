@@ -1,8 +1,8 @@
 import type { FC, ReactNode } from 'react';
-import { AbsoluteFill } from '../absolute-fill/AbsoluteFill';
+import { AbsoluteFill } from '../absolute-fill/AbsoluteFill.js';
 import { FrameContextProvider } from '@brandlyframes/core-context';
 import { useCurrentFrame } from '@brandlyframes/core-context';
-import type { SequenceLayout } from '../sequence/Sequence';
+import type { SequenceLayout } from '../sequence/Sequence.js';
 import { isLoopActive, resolveLoopFrame, validateLayout, validatePositiveInteger } from '@brandlyframes/core-timing';
 
 export type LoopProps = {

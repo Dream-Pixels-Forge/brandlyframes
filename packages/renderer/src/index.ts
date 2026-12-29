@@ -16,7 +16,7 @@ export type {
   SpawnedStream,
   SpawnError,
   SpawnFn,
-} from './ffmpeg-decode';
+} from './ffmpeg-decode.js';
 export { detectVideoUsage } from './video-usage.js';
 export {
   captureFrame,

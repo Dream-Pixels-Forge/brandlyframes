@@ -13,7 +13,7 @@
 
 import type { FC, VideoHTMLAttributes } from 'react';
 import { useEffect, useRef } from 'react';
-import { autoHoldFrame } from '../auto-hold';
+import { autoHoldFrame } from '../auto-hold.js';
 import { useCurrentFrame, useVideoConfig } from '@brandlyframes/core-context';
 
 /**

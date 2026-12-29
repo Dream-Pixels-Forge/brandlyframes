@@ -6,7 +6,7 @@
  * starts, avoiding surprise spend.
  */
 
-import { estimateJobCost, type CostEstimate, type CloudRenderJob } from './index';
+import { estimateJobCost, type CostEstimate, type CloudRenderJob } from './index.js';
 
 /** Budget guard result. */
 export interface BudgetGuardResult {

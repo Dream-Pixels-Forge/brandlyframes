@@ -3,7 +3,7 @@
  * Implements various code splitting strategies
  */
 
-import type { BundleEntry, BundleChunk, BundlerOptions } from './index';
+import type { BundleEntry, BundleChunk, BundlerOptions } from './index.js';
 
 export interface SplitStrategy {
   name: string;
@@ -278,4 +278,4 @@ export function optimizeChunks(
   return optimized;
 }
 
-export * from './index';
+export * from './index.js';

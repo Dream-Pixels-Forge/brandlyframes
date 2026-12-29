@@ -1,4 +1,4 @@
-import { holdFrame, releaseFrame } from './holds';
+import { holdFrame, releaseFrame } from './holds.js';
 
 /**
  * Auto-wait an asset with a timeout, naming the asset (BF-423) —

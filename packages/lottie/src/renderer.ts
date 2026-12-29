@@ -6,7 +6,7 @@
  * trim paths, transforms, and opacity. Image/precomp layers are placeholders.
  */
 
-import type { AnimationModel, ShapeModel, TransformModel, ValueAccessor } from './types';
+import type { AnimationModel, ShapeModel, TransformModel, ValueAccessor } from './types.js';
 
 /** Resolve a CSS rgb string from a color accessor value. */
 function colorToRgba(value: unknown, opacity: number): string {

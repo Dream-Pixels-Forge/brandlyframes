@@ -13,13 +13,13 @@
  * already live in this package; this module is the *planning* layer.
  */
 
-import type { FractalConfig, FractalType } from './fractal';
-import type { TerrainConfig } from './terrain';
-import type { CellularConfig } from './cellular';
-import type { LSystemConfig, GrowthPreset } from './growth';
-import { defaultFractalConfig } from './fractal';
-import { defaultTerrainConfig } from './terrain';
-import { gameOfLifeRule } from './cellular';
+import type { FractalConfig, FractalType } from './fractal.js';
+import type { TerrainConfig } from './terrain.js';
+import type { CellularConfig } from './cellular.js';
+import type { LSystemConfig, GrowthPreset } from './growth.js';
+import { defaultFractalConfig } from './fractal.js';
+import { defaultTerrainConfig } from './terrain.js';
+import { gameOfLifeRule } from './cellular.js';
 
 // ---------------------------------------------------------------------------
 // Types

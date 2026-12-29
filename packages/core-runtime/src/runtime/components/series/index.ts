@@ -1,1 +1,1 @@
-export { Series, type SeriesProps, type SeriesSequenceProps } from './Series';
+export { Series, type SeriesProps, type SeriesSequenceProps } from './Series.js';

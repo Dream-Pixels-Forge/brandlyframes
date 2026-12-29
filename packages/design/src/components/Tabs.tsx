@@ -4,8 +4,8 @@
  * assistive tech via `role="tablist"` / `aria-selected`.
  */
 import type { CSSProperties, FC } from 'react';
-import { cssVar } from '../tokens';
-import { typography } from '../typography';
+import { cssVar } from '../tokens.js';
+import { typography } from '../typography.js';
 
 /** One tab in a {@link Tabs} strip. */
 export interface TabItem {

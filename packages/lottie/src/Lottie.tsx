@@ -14,14 +14,14 @@ import type {
   LottieAnimation,
   LottieControls,
   LottieProps,
-} from './types';
-import { createLottiePlayer } from './animation';
-import { parseAnimation } from './parser';
-import { renderLottieFrame } from './renderer';
+} from './types.js';
+import { createLottiePlayer } from './animation.js';
+import { parseAnimation } from './parser.js';
+import { renderLottieFrame } from './renderer.js';
 
-export { createLottiePlayer, markerToFrame } from './animation';
-export { parseAnimation } from './parser';
-export { renderLottieFrame } from './renderer';
+export { createLottiePlayer, markerToFrame } from './animation.js';
+export { parseAnimation } from './parser.js';
+export { renderLottieFrame } from './renderer.js';
 
 /** Load a lottie animation from a URL. */
 export async function loadAnimation(url: string): Promise<LottieAnimation> {

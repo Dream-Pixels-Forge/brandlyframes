@@ -17,21 +17,21 @@ export {
   type TransitionComponent,
   type TransitionDirection,
   type TransitionVariantConfig,
-} from './types';
+} from './types.js';
 
 // Easing functions (re-exported from types)
-export { linear, easeIn, easeOut, easeInOut } from './types';
+export { linear, easeIn, easeOut, easeInOut } from './types.js';
 
 // Transitions
-export { Crossfade, crossfadeVariant, type CrossfadeProps } from './crossfade';
-export { Slide, slideVariants, type SlideProps, type SlideDirection } from './slide';
-export { Wipe, wipeVariants, type WipeProps, type WipeDirection } from './wipe';
+export { Crossfade, crossfadeVariant, type CrossfadeProps } from './crossfade.js';
+export { Slide, slideVariants, type SlideProps, type SlideDirection } from './slide.js';
+export { Wipe, wipeVariants, type WipeProps, type WipeDirection } from './wipe.js';
 
 // Transition registry for dynamic lookup
-import { crossfadeVariant } from './crossfade';
-import { slideVariants } from './slide';
-import { wipeVariants } from './wipe';
-import type { TransitionVariantConfig } from './types';
+import { crossfadeVariant } from './crossfade.js';
+import { slideVariants } from './slide.js';
+import { wipeVariants } from './wipe.js';
+import type { TransitionVariantConfig } from './types.js';
 
 export const TRANSITION_VARIANTS: ReadonlyArray<TransitionVariantConfig> = [
   crossfadeVariant,

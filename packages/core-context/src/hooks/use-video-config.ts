@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { VideoConfigContext, type VideoConfig } from '../context/frame-context';
+import { VideoConfigContext, type VideoConfig } from '../context/frame-context.js';
 
 /**
  * The video config (fps, width, height, durationInFrames) of the composition

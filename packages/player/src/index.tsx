@@ -18,7 +18,7 @@ import {
   type RegisteredComposition,
 } from '@brandlyframes/core-registry';
 import { Button } from '@brandlyframes/design';
-import { compareRenderFrames, type RenderFrameDiff } from './compare-frames';
+import { compareRenderFrames, type RenderFrameDiff } from './compare-frames.js';
 
 /** Player ref API exposed to consumers */
 export interface PlayerRef {
@@ -574,5 +574,5 @@ export { registerRoot } from '@brandlyframes/core-runtime';
  * Pure pixel comparison between two rendered frames (BF-440).
  * Consumed by the Studio "diff preview vs render" button.
  */
-export { compareRenderFrames } from './compare-frames';
-export type { RenderFrameDiff } from './compare-frames';
+export { compareRenderFrames } from './compare-frames.js';
+export type { RenderFrameDiff } from './compare-frames.js';

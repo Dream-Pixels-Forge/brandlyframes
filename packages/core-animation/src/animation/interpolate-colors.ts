@@ -6,8 +6,8 @@
  * result is an `rgba(r, g, b, a)` string.
  */
 
-import { interpolate } from './interpolate';
-import { parseColor } from './parse-color';
+import { interpolate } from './interpolate.js';
+import { parseColor } from './parse-color.js';
 
 /**
  * Rounds a channel for output: RGB to integers, alpha to 3 decimals

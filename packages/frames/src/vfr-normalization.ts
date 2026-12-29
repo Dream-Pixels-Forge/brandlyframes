@@ -12,7 +12,7 @@
  * root [BF-051].
  */
 
-import { PTS_DENOMINATOR, validateRational, type Rational } from './index';
+import { PTS_DENOMINATOR, validateRational, type Rational } from './index.js';
 
 /**
  * Presentation-timestamp table for a VFR source.

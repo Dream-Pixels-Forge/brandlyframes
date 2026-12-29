@@ -8,8 +8,8 @@
  * Alpha and color-space normalization live in `./color-alpha` ([BF-057]).
  */
 
-import { detectAlphaFromCodec, parseColorSpace } from './color-alpha';
-import type { AlphaMode, ColorSpace } from './color-alpha';
+import { detectAlphaFromCodec, parseColorSpace } from './color-alpha.js';
+import type { AlphaMode, ColorSpace } from './color-alpha.js';
 
 /**
  * Rational frame rate, mirroring the `Rational` interface from

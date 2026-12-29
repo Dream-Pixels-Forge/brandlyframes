@@ -7,10 +7,10 @@
  * shared public types.
  */
 
-export type { GifFrameInput, EncodeGifOptions, GifFrame, DecodedGif } from './types';
-export { encodeGif } from './encode';
-export { parseGif, gifFrameToRgba } from './decode';
-export { mapGifFrameIndex } from './gif-frame-index';
-export { AnimatedImage, type AnimatedImageProps } from './AnimatedImage';
-export { lzwEncode, lzwDecode } from './lzw';
-export { buildPalette, paddedPalette, quantizeToPalette, rgbKey } from './palette';
+export type { GifFrameInput, EncodeGifOptions, GifFrame, DecodedGif } from './types.js';
+export { encodeGif } from './encode.js';
+export { parseGif, gifFrameToRgba } from './decode.js';
+export { mapGifFrameIndex } from './gif-frame-index.js';
+export { AnimatedImage, type AnimatedImageProps } from './AnimatedImage.js';
+export { lzwEncode, lzwDecode } from './lzw.js';
+export { buildPalette, paddedPalette, quantizeToPalette, rgbKey } from './palette.js';

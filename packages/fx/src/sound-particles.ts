@@ -20,7 +20,7 @@ import {
   type Particle,
   type ParticleKind,
   type ParticleSystemOptions,
-} from './particles';
+} from './particles.js';
 export type { Particle, ParticleKind, ParticleSystemOptions };
 
 // ---------------------------------------------------------------------------

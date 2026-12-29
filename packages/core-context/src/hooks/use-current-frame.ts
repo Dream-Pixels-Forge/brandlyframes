@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { FrameContext } from '../context/frame-context';
+import { FrameContext } from '../context/frame-context.js';
 
 /**
  * The current frame of the enclosing timeline scope: the composition frame

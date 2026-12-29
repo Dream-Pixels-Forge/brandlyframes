@@ -7,8 +7,8 @@
 import { useState, type CSSProperties } from 'react';
 import { z } from 'zod';
 import { cssVar } from '@brandlyframes/design';
-import { NoCodePropsForm } from './no-code-props-form';
-import { readTemplatePayload, type PropsSchema } from './template-payload';
+import { NoCodePropsForm } from './no-code-props-form.js';
+import { readTemplatePayload, type PropsSchema } from './template-payload.js';
 
 /** Structural twin of the core template registry's `Template` entry. */
 export interface GalleryTemplate {

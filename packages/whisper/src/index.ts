@@ -13,7 +13,7 @@ import type {
   TranscriptionCue,
   WhisperModelFactory,
   WhisperModelLike,
-} from './types';
+} from './types.js';
 
 export type {
   TranscribedSegment,
@@ -22,7 +22,7 @@ export type {
   TranscriptionCue,
   WhisperModelFactory,
   WhisperModelLike,
-} from './types';
+} from './types.js';
 
 /** Environment error, matching the webcodecs-side convention. */
 const MODEL_ERROR = 'Whisper model is not available in this environment';

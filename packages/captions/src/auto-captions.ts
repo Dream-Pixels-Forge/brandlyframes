@@ -7,11 +7,11 @@
  * text when present, falling back to equal-share timing.
  */
 
-import type { CaptionCue } from './index';
-import { parseWordTimings } from './word-timings';
-import { resolveCaptionStyle, type CaptionStyle, type CaptionStylePresetName } from './styles';
-import { resolveCaptionLayout, type CaptionAspectRatio } from './safe-area';
-import { detectTextDirection } from './i18n';
+import type { CaptionCue } from './index.js';
+import { parseWordTimings } from './word-timings.js';
+import { resolveCaptionStyle, type CaptionStyle, type CaptionStylePresetName } from './styles.js';
+import { resolveCaptionLayout, type CaptionAspectRatio } from './safe-area.js';
+import { detectTextDirection } from './i18n.js';
 
 export interface AutoCaptionsProps {
   cues: CaptionCue[];

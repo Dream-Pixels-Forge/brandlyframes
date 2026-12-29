@@ -3,7 +3,7 @@
  * compositions with `<Composition>`, validate them with
  * `resolveCompositionMetadata`. No rendering, no DOM.
  */
-export { Composition } from './Composition';
+export { Composition } from './Composition.js';
 export {
   assertValidCompositionValues,
   clearCompositions,
@@ -19,15 +19,15 @@ export {
   type CompositionSchema,
   type RegisteredCalculateMetadata,
   type RegisteredComposition,
-} from './composition-registry';
+} from './composition-registry.js';
 export {
   resolveCompositionMetadata,
   type ResolvedCompositionMetadata,
-} from './resolve-metadata';
+} from './resolve-metadata.js';
 export {
   registerTemplate,
   getTemplate,
   listTemplates,
   clearTemplates,
   type Template,
-} from './template-registry';
+} from './template-registry.js';

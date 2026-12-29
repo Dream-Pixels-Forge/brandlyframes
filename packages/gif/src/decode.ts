@@ -5,8 +5,8 @@
  * NETSCAPE loop counts and LZW image blocks into `DecodedGif`.
  */
 
-import { lzwDecode } from './lzw';
-import type { DecodedGif, GifFrame } from './types';
+import { lzwDecode } from './lzw.js';
+import type { DecodedGif, GifFrame } from './types.js';
 
 /** Read a little-endian u16 at `pos`. */
 function readU16(data: Uint8Array, pos: number): number {

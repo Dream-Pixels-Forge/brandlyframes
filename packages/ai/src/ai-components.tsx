@@ -8,7 +8,7 @@
  * image.
  */
 
-import { generateImage, generateVideo, type AIComponentProps } from './ai';
+import { generateImage, generateVideo, type AIComponentProps } from './ai.js';
 
 export interface AIVideoProps extends AIComponentProps {
   provider?: string;

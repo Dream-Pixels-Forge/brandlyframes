@@ -13,9 +13,9 @@
  */
 
 import { useContext } from 'react';
-import { AudioDataContext } from '../context/audio-data-context';
-import { useCurrentFrame } from './use-current-frame';
-import { useVideoConfig } from './use-video-config';
+import { AudioDataContext } from '../context/audio-data-context.js';
+import { useCurrentFrame } from './use-current-frame.js';
+import { useVideoConfig } from './use-video-config.js';
 import {
   getAudioAnalysis,
   getBeatAtFrame,
@@ -23,7 +23,7 @@ import {
   getSpectrumAtFrame,
   type AudioBufferLike,
   type Beat,
-} from './audio-analysis';
+} from './audio-analysis.js';
 
 /** Per-frame audio values for one `src` at the current frame. */
 export type AudioFrameData = {

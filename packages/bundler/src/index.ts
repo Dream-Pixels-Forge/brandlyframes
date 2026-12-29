@@ -293,6 +293,6 @@ export function optimizeChunkGraph(graph: ChunkGraph, options: { maxChunkSize: n
   return { nodes: optimizedNodes, edges };
 }
 
-export * from './asset-resolver';
-export * from './code-splitter';
-export * from './output-optimizer';
+export * from './asset-resolver.js';
+export * from './code-splitter.js';
+export * from './output-optimizer.js';

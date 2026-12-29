@@ -51,4 +51,14 @@ export default tseslint.config(
     files: ['packages/cloud/src/**'],
     rules: { 'no-restricted-syntax': 'off' },
   },
+  {
+    // Root tooling scripts (CI guards like check-exports.mjs) run on Node.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+      },
+    },
+  },
 );

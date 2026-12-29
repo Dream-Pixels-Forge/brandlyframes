@@ -1,12 +1,12 @@
 /**
  * Frame-scoping components of the BrandlyFrames timeline engine.
  */
-export { Sequence, type SequenceLayout, type SequenceProps } from './sequence';
-export { Series, type SeriesProps, type SeriesSequenceProps } from './series';
-export { Loop, type LoopProps } from './loop';
-export { Freeze, type FreezeProps } from './freeze';
-export type { FreezeFrameOverride } from './freeze';
-export { AbsoluteFill, type AbsoluteFillProps } from './absolute-fill';
-export { HtmlInCanvas, type HtmlInCanvasProps } from './html-in-canvas';
-export { Solid, type SolidProps } from './solid';
-export { Still, type StillProps } from './still';
+export { Sequence, type SequenceLayout, type SequenceProps } from './sequence/index.js';
+export { Series, type SeriesProps, type SeriesSequenceProps } from './series/index.js';
+export { Loop, type LoopProps } from './loop/index.js';
+export { Freeze, type FreezeProps } from './freeze/index.js';
+export type { FreezeFrameOverride } from './freeze/index.js';
+export { AbsoluteFill, type AbsoluteFillProps } from './absolute-fill/index.js';
+export { HtmlInCanvas, type HtmlInCanvasProps } from './html-in-canvas/index.js';
+export { Solid, type SolidProps } from './solid/index.js';
+export { Still, type StillProps } from './still/index.js';

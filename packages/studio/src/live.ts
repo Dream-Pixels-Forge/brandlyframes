@@ -11,12 +11,12 @@
  * Node-only (uses node:http): imported via `@brandlyframes/studio/live`, so
  * the browser-safe root entry stays DOM-only.
  */
-export { frameAt, wallClock, type LiveClock } from './live-clock';
+export { frameAt, wallClock, type LiveClock } from './live-clock.js';
 export {
   LiveServer,
   type LiveFrameMessage,
   type LiveTimers,
   type LiveServerOptions,
   type LiveTransport,
-} from './live-server';
-export { HttpLiveTransport, type HttpLiveTransportOptions } from './http-live-transport';
+} from './live-server.js';
+export { HttpLiveTransport, type HttpLiveTransportOptions } from './http-live-transport.js';

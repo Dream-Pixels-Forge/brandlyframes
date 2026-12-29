@@ -1,5 +1,6 @@
 {
   "name": "@brandlyframes/ai",
+  "type": "module",
   "version": "1.3.0",
   "description": "AI building blocks for BrandlyFrames: AI video/image components with provider adapters, auto-captions, translation and dubbing hooks.",
   "main": "dist/index.js",

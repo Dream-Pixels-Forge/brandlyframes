@@ -14,7 +14,7 @@
  * - `makeParticleSteps` — compose()-ready EffectStep[] wrapper
  */
 
-import type { EffectStep, FramePixels } from './fx';
+import type { EffectStep, FramePixels } from './fx.js';
 
 // Deterministic hash + value-noise (same as fx.ts / film.ts).
 const hash = (n: number): number => {

@@ -20,7 +20,7 @@ import {
   bezierEasing,
   sampleKeyframeTrack,
   upsertKeyframe,
-} from './keyframe-model';
+} from './keyframe-model.js';
 
 export interface KeyframePanelProps {
   readonly tracks: readonly KeyframeTrack[];

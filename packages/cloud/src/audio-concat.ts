@@ -17,7 +17,7 @@ import {
   FFmpegNotFoundError,
   type SpawnFn,
 } from '@brandlyframes/renderer';
-import type { DriftCheckResult } from './index';
+import type { DriftCheckResult } from './index.js';
 
 /** Default fps for frame→seconds mapping (matches the renderer mixer). */
 const DEFAULT_CONCAT_FPS = 30;

@@ -12,8 +12,8 @@
  * path. No wall clock, no `Math.random`, no GPU.
  */
 
-import type { LSystemConfig } from './lsystem';
-import { deriveLSystem, lSystemToPath } from './lsystem';
+import type { LSystemConfig } from './lsystem.js';
+import { deriveLSystem, lSystemToPath } from './lsystem.js';
 export type { LSystemConfig };
 
 /**

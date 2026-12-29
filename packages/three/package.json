@@ -1,14 +1,15 @@
 {
   "name": "@brandlyframes/three",
+  "type": "module",
   "version": "1.3.0",
   "description": "Three.js integration for 3D scenes in BrandlyFrames",
   "main": "dist/index.js",
-  "module": "dist/index.mjs",
+  "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
+      "import": "./dist/index.js",
       "require": "./dist/index.js"
     }
   },

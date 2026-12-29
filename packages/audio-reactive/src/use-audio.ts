@@ -13,7 +13,7 @@ import {
   type AnalyzeAudioOptions,
   type AudioAnalysis,
   type Beat,
-} from './audio-reactive';
+} from './audio-reactive.js';
 
 export interface UseAudioResult {
   /** The full analysis (null until the file is loaded). */

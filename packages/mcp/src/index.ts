@@ -1,1 +1,1 @@
-export * from './mcp-server';
+export * from './mcp-server.js';
