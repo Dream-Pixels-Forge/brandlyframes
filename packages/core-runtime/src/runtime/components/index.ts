@@ -13,3 +13,6 @@ export { Still, type StillProps } from './still/index.js';
 
 /** BF-518: viewer-choice variant injection. */
 export { Personalized, type PersonalizedProps } from './personalized.js';
+
+/** BF-523: declarative non-visual haptic cue marker. */
+export { Haptic, type HapticProps } from './haptic.js';

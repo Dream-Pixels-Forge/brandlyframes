@@ -89,7 +89,18 @@ export {
   type StillProps,
   Personalized,
   type PersonalizedProps,
+  Haptic,
+  type HapticProps,
 } from './components/index.js';
+
+/** BF-523: haptic/olfactory sidecar cue sheets (pure data + serialization). */
+export {
+  buildCueSheet,
+  serializeCueSheet,
+  validateCue,
+  type HapticCue,
+  type HapticCueSheet,
+} from './haptics.js';
 
 /** BF-519: live-audience vote scheduling core (pure; live sources injectable). */
 export {
