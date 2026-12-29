@@ -543,4 +543,4 @@ export * from './styles.js';
 export * from './translation.js';
 export * from './auto-captions.js';
 export * from './caption-renderer.js';
-export * from './karaoke.js';
+export * from './karaoke.js';export * from './kinetic-typography.js';

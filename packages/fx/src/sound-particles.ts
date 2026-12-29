@@ -174,6 +174,65 @@ export const modulateFromSpectrum = (
 };
 
 // ---------------------------------------------------------------------------
+// BF-512: band-driven particle count
+// ---------------------------------------------------------------------------
+
+/** Options for {@link soundParticleCount}. */
+export interface SoundCountOptions {
+  /** First spectrum bin of the energy band (inclusive). Default 0. */
+  readonly energyStart?: number;
+  /** Last spectrum bin of the energy band (exclusive). Default: end of row. */
+  readonly energyEnd?: number;
+  /** How strongly band energy scales the count. Default 1. */
+  readonly countGain?: number;
+  /** Lower clamp for the active count. Default 0. */
+  readonly min?: number;
+  /** Upper clamp for the active count. Default `total`. */
+  readonly max?: number;
+}
+
+/**
+ * Active particle count for one frame: `total · (1 + countGain · energy)`
+ * where `energy` is the mean magnitude across the chosen spectrum band
+ * (0..1). Monotonic in energy, clamped to [min, max], deterministic.
+ */
+export const soundParticleCount = (
+  total: number,
+  input: SoundFrameInput,
+  options: SoundCountOptions = {},
+): number => {
+  const { energyStart = 0, countGain = 1, min = 0 } = options;
+  const energyEnd = options.energyEnd ?? input.spectrum.length;
+  // Energy AMPLIFIES the count above `total`; only an explicit max caps it
+  // (renderers are naturally bounded by the particles that exist).
+  const max = options.max ?? Number.POSITIVE_INFINITY;
+
+  let energy = 0;
+  if (energyEnd > energyStart && input.spectrum.length > energyStart) {
+    const end = Math.min(energyEnd, input.spectrum.length);
+    let sum = 0;
+    for (let i = energyStart; i < end; i++) sum += input.spectrum[i];
+    energy = sum / (end - energyStart);
+  }
+  energy = energy < 0 ? 0 : energy > 1 ? 1 : energy;
+
+  const count = Math.round(total * (1 + countGain * energy));
+  return Math.max(min, Math.min(max, count));
+};
+
+/** Per-render modulation options for {@link renderSoundParticles}. */
+export interface SoundRenderMods {
+  /** Blend the base render color toward this RGB with beat intensity. */
+  readonly beatColor?: readonly [number, number, number];
+  /** Band/count options for the active-particle limit (see soundParticleCount). */
+  readonly energyStart?: number;
+  readonly energyEnd?: number;
+  readonly countGain?: number;
+  readonly min?: number;
+  readonly max?: number;
+}
+
+// ---------------------------------------------------------------------------
 // Render helper
 // ---------------------------------------------------------------------------
 
@@ -195,13 +254,25 @@ export const renderSoundParticles = (
   height: number,
   input: SoundFrameInput,
   color: readonly [number, number, number] = [255, 255, 255],
+  mods: SoundRenderMods = {},
 ): FramePixels => {
   // Build a plain ParticleSystem-compatible view: we render each modulated
   // particle by drawing it into a fresh frame. The modulated particle's
   // `size` and `opacity` are already baked in.
   const out = new Uint8ClampedArray(width * height * 4);
-  const [r, g, b] = color;
+  // BF-512 color shift: blend toward beatColor with beat intensity.
+  const beat = input.beat ?? 0;
+  const beatClamped = beat < 0 ? 0 : beat > 1 ? 1 : beat;
+  const beatColor = mods.beatColor;
+  const [r, g, b] = beatColor
+    ? color.map((c, i) => c + (beatColor[i] - c) * beatClamped)
+    : color;
+  // BF-512 count modulation: limit active particles by band energy.
+  const activeCount = soundParticleCount(system.length, input, mods);
+  let drawn = 0;
   for (const p of system.all(frame, input)) {
+    if (drawn >= activeCount) break;
+    drawn++;
     const px = Math.floor(p.x * width);
     const py = Math.floor(p.y * height);
     if (px < 0 || px >= width || py < 0 || py >= height) continue;

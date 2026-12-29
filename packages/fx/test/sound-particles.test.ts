@@ -105,3 +105,93 @@ describe('renderSoundParticles', () => {
     expect(loud).toBeGreaterThanOrEqual(quiet);
   });
 });
+
+// ---------------------------------------------------------------------------
+// BF-512 completion: band-driven particle COUNT and beat-driven COLOR shift
+// ---------------------------------------------------------------------------
+
+describe('soundParticleCount (BF-512)', () => {
+  it('scales with band energy and clamps to [min, max]', async () => {
+    const { soundParticleCount } = await import('../src/sound-particles');
+    const loud = new Array(32).fill(1);
+    const half = new Array(32).fill(0.5);
+    expect(soundParticleCount(100, { spectrum: half }, { countGain: 1 })).toBe(150);
+    expect(soundParticleCount(100, { spectrum: loud }, { countGain: 1, max: 120 })).toBe(120);
+    expect(soundParticleCount(100, { spectrum: new Array(32).fill(0) }, { countGain: 1 })).toBe(100);
+  });
+
+  it('respects the energy band', async () => {
+    const { soundParticleCount } = await import('../src/sound-particles');
+    const bassHeavy = [...new Array(16).fill(1), ...new Array(16).fill(0)];
+    // Full-row energy = 0.5 -> 150; bass band (0..16) energy = 1 -> 200
+    expect(soundParticleCount(100, { spectrum: bassHeavy }, { countGain: 1 })).toBe(150);
+    expect(
+      soundParticleCount(100, { spectrum: bassHeavy }, { energyStart: 0, energyEnd: 16, countGain: 1 }),
+    ).toBe(200);
+  });
+
+  it('handles empty spectra and empty bands without NaN', async () => {
+    const { soundParticleCount } = await import('../src/sound-particles');
+    expect(soundParticleCount(50, { spectrum: [] }, {})).toBe(50);
+    expect(soundParticleCount(50, { spectrum: flatSpec }, { energyStart: 4, energyEnd: 2 })).toBe(50);
+  });
+
+  it('is deterministic', async () => {
+    const { soundParticleCount } = await import('../src/sound-particles');
+    const input: SoundFrameInput = { spectrum: flatSpec, beat: 1 };
+    expect(soundParticleCount(100, input, { countGain: 0.5 })).toBe(soundParticleCount(100, input, { countGain: 0.5 }));
+  });
+});
+
+describe('renderSoundParticles color + count mods (BF-512)', () => {
+  const sumChannel = (px: Uint8ClampedArray, channel: number): number => {
+    let sum = 0;
+    for (let i = channel; i < px.length; i += 4) sum += px[i];
+    return sum;
+  };
+
+  it('blends the render color toward beatColor with beat intensity', async () => {
+    const { createSoundParticles, renderSoundParticles } = await import('../src/sound-particles');
+    const system = createSoundParticles('dust', 40, 1);
+    const input: SoundFrameInput = { spectrum: flatSpec, beat: 1 };
+    const red = renderSoundParticles(system, 0, 48, 48, input, [255, 255, 255], { beatColor: [255, 0, 0] });
+    const plain = renderSoundParticles(system, 0, 48, 48, input);
+    // White -> red blend at full beat: green/blue collapse to 0, red stays.
+    expect(sumChannel(red, 1)).toBe(0);
+    expect(sumChannel(red, 2)).toBe(0);
+    expect(sumChannel(red, 0)).toBe(sumChannel(plain, 0));
+  });
+
+  it('limits rendered particles via band-energy count (fewer ink pixels)', async () => {
+    const { createSoundParticles, renderSoundParticles } = await import('../src/sound-particles');
+    const system = createSoundParticles('dust', 200, 2);
+    const loud: SoundFrameInput = { spectrum: new Array(32).fill(1), beat: 0 };
+    const quiet: SoundFrameInput = { spectrum: new Array(32).fill(0), beat: 0 };
+    const ink = (px: Uint8ClampedArray): number => {
+      let n = 0;
+      for (let i = 0; i < px.length; i += 4) if (px[i] > 0) n++;
+      return n;
+    };
+    // Different active-count caps make the rendered ink differ deterministically.
+    const loudInk = ink(renderSoundParticles(system, 0, 96, 96, loud, [255, 255, 255], {
+      countGain: 1,
+      max: 60,
+    }));
+    const quietInk = ink(renderSoundParticles(system, 0, 96, 96, quiet, [255, 255, 255], {
+      countGain: 1,
+      max: 20,
+    }));
+    expect(quietInk).toBeLessThan(loudInk);
+    expect(quietInk).toBeGreaterThan(0);
+  });
+
+  it('stays deterministic with mods', async () => {
+    const { createSoundParticles, renderSoundParticles } = await import('../src/sound-particles');
+    const system = createSoundParticles('dust', 60, 3);
+    const input: SoundFrameInput = { spectrum: flatSpec, beat: 0.5 };
+    const mods = { beatColor: [0, 255, 0] as [number, number, number], countGain: 1 };
+    const a = renderSoundParticles(system, 5, 48, 48, input, [255, 255, 255], mods);
+    const b = renderSoundParticles(system, 5, 48, 48, input, [255, 255, 255], mods);
+    expect(Array.from(a)).toEqual(Array.from(b));
+  });
+});

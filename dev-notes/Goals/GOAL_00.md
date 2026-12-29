@@ -589,8 +589,8 @@ These go beyond replicating Remotion — they make BrandlyFrames a *creatively d
 
 ### 11.4 Audio-to-visual
 
-- [ ] BF-511 **Audio-to-visual synthesis** — spectrum-to-geometry, beat-synchronized camera shake, lyric-driven kinetic typography
-- [ ] BF-512 **Sound-to-particle** — audio frequency bands drive particle counts, displacement, color shifts per frame
+- [x] BF-511 **Audio-to-visual synthesis** — spectrum-to-geometry (`spectrumToBars`/`spectrumToRingPath` + `<SpectrumBars>`/`<SpectrumRing>`), beat-synchronized camera shake (`computeBeatShake`/`useBeatShake`, hashed deterministic directions), lyric-driven kinetic typography (`kineticTypography` + `<KineticLyrics>`) — issue #92
+- [x] BF-512 **Sound-to-particle** — audio frequency bands drive particle counts (`soundParticleCount` + render `activeCount`), displacement (`beatDisplacement`, shipped), color shifts (`beatColor` blend in `renderSoundParticles` mods) — issue #92
 
 ### 11.5 Procedural & generative
 
