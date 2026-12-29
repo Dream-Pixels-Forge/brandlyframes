@@ -1,5 +1,14 @@
 # @brandlyframes/procedural
 
+## 1.4.0
+
+### Patch Changes
+
+- Updated dependencies [634ac84]
+  - @brandlyframes/core-context@1.4.0
+  - @brandlyframes/noise@1.4.0
+  - @brandlyframes/shapes@1.4.0
+
 ## 1.3.0
 
 ### Minor Changes

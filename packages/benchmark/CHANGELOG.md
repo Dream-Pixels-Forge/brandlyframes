@@ -1,5 +1,13 @@
 # @brandlyframes/benchmark
 
+## 1.4.0
+
+### Patch Changes
+
+- @brandlyframes/profiler@1.4.0
+  - @brandlyframes/renderer@1.4.0
+  - @brandlyframes/renderer-webgpu@1.4.0
+
 ## 1.3.0
 
 ### Patch Changes

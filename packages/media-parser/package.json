@@ -1,7 +1,7 @@
 {
   "name": "@brandlyframes/media-parser",
   "type": "module",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "BrandlyFrames media parser — audio/video parsing capabilities",
   "main": "dist/index.js",
   "module": "dist/index.mjs",

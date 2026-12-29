@@ -1,5 +1,13 @@
 # @brandlyframes/camera
 
+## 1.4.0
+
+### Patch Changes
+
+- Updated dependencies [634ac84]
+  - @brandlyframes/core-context@1.4.0
+  - @brandlyframes/fx@1.4.0
+
 ## 1.3.0
 
 ### Patch Changes

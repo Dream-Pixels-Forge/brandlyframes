@@ -1,7 +1,7 @@
 {
   "name": "@brandlyframes/webcodecs",
   "type": "module",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "WebCodecs-backed media metadata helpers for BrandlyFrames",
   "main": "dist/index.js",
   "module": "dist/index.js",

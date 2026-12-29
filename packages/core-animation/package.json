@@ -1,6 +1,6 @@
 {
   "name": "@brandlyframes/core-animation",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "BrandlyFrames core-animation — pure animation math (easing, interpolate, interpolateColors, spring)",
   "type": "module",
   "main": "dist/animation/index.js",

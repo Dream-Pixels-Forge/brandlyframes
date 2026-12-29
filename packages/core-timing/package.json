@@ -1,6 +1,6 @@
 {
   "name": "@brandlyframes/core-timing",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "BrandlyFrames core-timing — pure frame math for timeline components (Sequence, Series, Loop, Freeze)",
   "type": "module",
   "main": "dist/timing/index.js",

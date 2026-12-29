@@ -1,6 +1,6 @@
 {
   "name": "@brandlyframes/core-registry",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "BrandlyFrames core-registry — composition registry (BF-002) + Zod props validation (BF-008)",
   "type": "module",
   "main": "dist/registry/index.js",

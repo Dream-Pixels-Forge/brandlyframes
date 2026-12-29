@@ -1,5 +1,11 @@
 # @brandlyframes/renderer-webgpu
 
+## 1.4.0
+
+### Patch Changes
+
+- @brandlyframes/renderer@1.4.0
+
 ## 1.3.0
 
 ### Patch Changes

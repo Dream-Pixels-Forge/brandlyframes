@@ -1,7 +1,7 @@
 {
   "name": "@brandlyframes/fonts",
   "type": "module",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Font loading, subsetting, and glyph layout for BrandlyFrames",
   "main": "dist/index.js",
   "module": "dist/index.js",

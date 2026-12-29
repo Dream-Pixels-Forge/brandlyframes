@@ -1,5 +1,16 @@
 # @brandlyframes/studio
 
+## 1.4.0
+
+### Patch Changes
+
+- Updated dependencies [634ac84]
+- Updated dependencies [dec52c8]
+- Updated dependencies [292ef67]
+  - @brandlyframes/core-animation@1.4.0
+  - @brandlyframes/core-registry@1.4.0
+  - @brandlyframes/design@1.4.0
+
 ## 1.3.0
 
 ### Patch Changes
