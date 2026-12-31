@@ -1,6 +1,7 @@
 packages:
   - packages/*
   - docs-site
+  - site
 
 allowBuilds:
   esbuild: true
