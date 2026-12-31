@@ -1,6 +1,6 @@
 export function CTA() {
   return (
-    <section className="section bg-gradient-to-b from-surface/50 to-transparent" aria-labelledby="cta-heading">
+    <section id="install" className="section bg-gradient-to-b from-surface/50 to-transparent" aria-labelledby="cta-heading">
       <div className="container-narrow text-center">
         <p className="eyebrow justify-center">Under five minutes</p>
         <h2 id="cta-heading" className="text-heading-xl mb-4">Ready to start creating?</h2>
@@ -12,7 +12,10 @@ export function CTA() {
             <kbd className="px-2 py-1 bg-bg-primary rounded text-text-primary">pnpm</kbd>
             <span>add brandlyframes @brandlyframes/player @brandlyframes/renderer</span>
           </div>
-          <a href="/docs/getting-started" className="btn-primary px-8 py-3">
+          <a
+            href="https://github.com/Dream-Pixels-Forge/brandlyframes/blob/main/docs/getting-started.md"
+            className="btn-primary px-8 py-3"
+          >
             Read the Guide
           </a>
         </div>

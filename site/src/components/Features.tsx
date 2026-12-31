@@ -33,7 +33,7 @@ export function Features() {
   ];
 
   return (
-    <section className="section bg-surface/50" aria-labelledby="features-heading">
+    <section id="features" className="section bg-surface/50" aria-labelledby="features-heading">
       <div className="container">
         <header className="text-center mb-16">
           <p className="eyebrow justify-center">Determinism first</p>

@@ -7,7 +7,7 @@ import { Footer } from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-bg-primary text-text-primary font-ui">
+    <div id="top" className="min-h-screen bg-bg-primary text-text-primary font-ui">
       <Navbar />
       <Hero />
       <Features />

@@ -13,7 +13,7 @@ export function Ecosystem() {
   ];
 
   return (
-    <section className="section" aria-labelledby="ecosystem-heading">
+    <section id="ecosystem" className="section" aria-labelledby="ecosystem-heading">
       <div className="container">
         <header className="text-center mb-16">
           <p className="eyebrow justify-center">One job per package</p>

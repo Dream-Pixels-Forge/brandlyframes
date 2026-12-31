@@ -26,17 +26,17 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up stagger-3">
-            <a href="/docs/getting-started" className="btn-primary px-8 py-3 text-body">
+            <a href="#install" className="btn-primary px-8 py-3 text-body">
               Get Started
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </a>
-            <a href="/api" className="btn-secondary px-8 py-3 text-body">
+            <a href="https://github.com/Dream-Pixels-Forge/brandlyframes/blob/main/docs/API.md" className="btn-secondary px-8 py-3 text-body">
               API Reference
             </a>
             <a 
-              href="https://github.com/brandlyframes/brandlyframes" 
+              href="https://github.com/Dream-Pixels-Forge/brandlyframes" 
               target="_blank" 
               rel="noopener noreferrer"
               className="btn-ghost px-8 py-3 text-body"
