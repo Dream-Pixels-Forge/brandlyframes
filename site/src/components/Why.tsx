@@ -34,7 +34,7 @@ const PANES = [
     label: 'Chat',
     body: (
       <div className="space-y-2">
-        <div className="rounded-xl p-3 text-[13px]" style={{ background: 'rgba(51,239,171,.08)', border: 'inset 0 0 0 1px rgba(51,239,171,.25)', color: 'var(--on)' }}>
+        <div className="rounded-xl p-3 text-[13px]" style={{ background: 'rgba(255,106,0,.08)', border: 'inset 0 0 0 1px rgba(255,106,0,.25)', color: 'var(--on)' }}>
           <span className="font-mono text-[11px] text-mint">agent</span> — Rendered 120 frames in 1.2s, 0 drift.
         </div>
         <div className="rounded-xl p-3 text-[13px]" style={{ background: 'var(--dk-5)', border: '1px solid var(--card-line)', color: 'var(--on2)' }}>

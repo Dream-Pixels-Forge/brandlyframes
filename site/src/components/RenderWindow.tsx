@@ -65,7 +65,7 @@ export function RenderWindow({ tool }: Props) {
                 className="grid place-items-center border"
                 style={{
                   background: i === 0 ? 'var(--dk-3)' : 'var(--dk-4)',
-                  borderColor: i === 0 ? 'rgba(51,239,171,.4)' : 'var(--card-line)',
+                  borderColor: i === 0 ? 'rgba(255,106,0,.4)' : 'var(--card-line)',
                   borderRadius: 10,
                 }}
               >
@@ -119,7 +119,7 @@ export function RenderWindow({ tool }: Props) {
               </div>
             ))}
           </dl>
-          <p className="mt-4 rounded-lg p-2.5 font-mono text-[11px] leading-relaxed" style={{ background: 'rgba(51,239,171,.08)', color: 'var(--mint)', border: 'inset 0 0 0 1px rgba(51,239,171,.3)' }}>
+          <p className="mt-4 rounded-lg p-2.5 font-mono text-[11px] leading-relaxed" style={{ background: 'rgba(255,106,0,.08)', color: 'var(--mint)', border: 'inset 0 0 0 1px rgba(255,106,0,.3)' }}>
             deterministic ✓
           </p>
         </div>

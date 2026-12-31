@@ -22,7 +22,7 @@ export function Hero() {
           top: '10.5%',
           height: 'min(85.5%, 980px)',
           background:
-            'radial-gradient(60% 40% at 70% 20%, rgba(51,239,171,.10), transparent 70%), radial-gradient(50% 35% at 20% 80%, rgba(255,106,0,.10), transparent 70%)',
+            'radial-gradient(60% 40% at 70% 20%, rgba(255,106,0,.10), transparent 70%), radial-gradient(50% 35% at 20% 80%, rgba(255,106,0,.10), transparent 70%)',
           maskImage: 'linear-gradient(#000 60%, transparent)',
           WebkitMaskImage: 'linear-gradient(#000 60%, transparent)',
         }}

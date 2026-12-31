@@ -9,7 +9,7 @@ export function Cta() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(55% 60% at 24% 30%, rgba(51,239,171,.14), transparent 70%), radial-gradient(50% 55% at 78% 72%, rgba(255,106,0,.12), transparent 70%)',
+            'radial-gradient(55% 60% at 24% 30%, rgba(255,106,0,.14), transparent 70%), radial-gradient(50% 55% at 78% 72%, rgba(255,106,0,.12), transparent 70%)',
         }}
       />
 

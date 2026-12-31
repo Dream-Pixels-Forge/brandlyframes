@@ -73,8 +73,8 @@ export function Ecosystem() {
                   className="grid shrink-0 place-items-center"
                   style={{
                     width: 38, height: 38, borderRadius: 10,
-                    background: 'rgba(51,239,171,.1)', color: 'var(--mint)',
-                    border: '1px solid rgba(51,239,171,.25)',
+                    background: 'rgba(255,106,0,.1)', color: 'var(--mint)',
+                    border: '1px solid rgba(255,106,0,.25)',
                   }}
                 >
                   <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">

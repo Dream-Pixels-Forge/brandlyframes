@@ -7,7 +7,7 @@ const Title = () => {
   const scale = spring({ frame, fps: 60, durationInFrames: 45, from: 0.6, to: 1 });
   return (
     <div style={{ display: 'grid', placeItems: 'center', height: '100%', background: '#0B0D0C',
-      color: '#33EFAB', fontSize: '64px', fontFamily: 'Hanken Grotesk, sans-serif',
+      color: '#FF6A00', fontSize: '64px', fontFamily: 'Bebas Neue, sans-serif',
       transform: \`scale(\${scale})\` }}>
       Compiled, not rendered.
     </div>
@@ -63,8 +63,8 @@ export function CodeDemo() {
                   marginLeft: 'auto',
                   fontFamily: 'var(--font-mono)',
                   fontSize: 11,
-                  background: '#162e24',
-                  border: 'inset 0 0 0 1px #6cf4b555',
+                  background: '#1a120a',
+                  border: 'inset 0 0 0 1px #FF6A0055',
                   color: 'var(--mint)',
                   padding: '2px 9px',
                   borderRadius: 999,

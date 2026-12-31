@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core (from reference .gf) */
-  --color-ink:        #17191B;
-  --color-ink2:       #3C4044;
-  --color-dim:        rgba(23,25,27,.62);
-  --color-line:       #E4E8E5;
-  --color-mint:       #33EFAB;
-  --color-deep:       #18A468;
-  --color-dk:         #0B0D0C;
-  --color-on:         #F2F4F3;
-  --color-on2:        rgba(232,234,233,.68);
-  --color-on3:        rgba(232,234,233,.48);
-  --color-hair:       rgba(255,255,255,.1);
+  /* Dream-Pixels-Forge Cinema Black — all accents are orange */
+  --color-ink:        #0A0A0A;
+  --color-ink2:       #1A1A1A;
+  --color-dim:        rgba(245,245,245,.62);
+  --color-line:       #222222;
+  --color-mint:       #FF6A00;
+  --color-deep:       #C24011;
+  --color-dk:         #0A0A0A;
+  --color-on:         #F5F5F5;
+  --color-on2:        rgba(245,245,245,.68);
+  --color-on3:        rgba(245,245,245,.48);
+  --color-hair:       rgba(255,255,255,.08);
 
   /* Brand accent = orange, carried over from current brandlyframes */
   --color-accent:     #FF6A00;
   --color-accent-ink: #B44A00;
 
-  /* Dark surface ladder (reference card/window stack) */
-  --color-dk-1:       #0B0D0C;
-  --color-dk-2:       #101112;
-  --color-dk-3:       #131716;
-  --color-dk-4:       #161819;
-  --color-dk-5:       #1A1C1D;
+  /* Dark surface ladder — Cinema Black neutral */
+  --color-dk-1:       #0A0A0A;
+  --color-dk-2:       #111111;
+  --color-dk-3:       #161616;
+  --color-dk-4:       #1A1A1A;
+  --color-dk-5:       #222222;
   --color-card-line:  rgba(255,255,255,.06);
   --color-card-line2: rgba(255,255,255,.10);
 
   /* Warm accent gradient (reserved, like reference spectrum, but orange) */
   --gradient-warm:    linear-gradient(110deg,#FF8533 4%,#FF6A00 40%,#E8551A 68%,#C24011 98%);
 
-  /* Fonts */
-  --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Hanken Grotesk', system-ui, sans-serif;
+  /* Dream-Pixels-Forge Cinema Black fonts */
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bebas Neue', 'Oswald', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Type scale (fluid, from reference clamps) */
@@ -99,7 +99,7 @@
   .font-mono { font-family: var(--font-mono); }
 
   ::selection {
-    background-color: rgba(51,239,171,.3);
+    background-color: rgba(255,106,0,.3);
     color: var(--color-text-primary);
   }
 
@@ -161,7 +161,7 @@
   .bf-win-bar .file { margin-left:8px; font-family:var(--font-mono); font-size:13px; color:var(--on2); }
   .bf-win-bar .chip {
     margin-left:auto; font-family:var(--font-mono); font-size:12px;
-    background:#162e24; border:inset 0 0 0 1px #6cf4b555; color:var(--mint);
+    background:#1a120a; border:inset 0 0 0 1px #FF6A0055; color:var(--mint);
     padding:3px 10px; border-radius:999px;
   }
 
@@ -177,7 +177,7 @@
   /* dark-section variant */
   .bf-dark .bf-tab { color:var(--on2); }
   .bf-dark .bf-tab:hover { background:rgba(255,255,255,.06); }
-  .bf-dark .bf-tab[aria-pressed="true"] { background:rgba(51,239,171,.14); color:var(--on); box-shadow:inset 0 0 0 1px rgba(51,239,171,.35); }
+  .bf-dark .bf-tab[aria-pressed="true"] { background:rgba(255,106,0,.14); color:var(--on); box-shadow:inset 0 0 0 1px rgba(255,106,0,.35); }
 
   /* Primary button — pill, mint gradient (reference .gf-btn) */
   .btn-primary {
@@ -185,7 +185,7 @@
     padding:15px 26px; border-radius:999px;
     font:600 15px/1.2 var(--font-body); letter-spacing:-.01em;
     color:#07150D;
-    background:linear-gradient(135deg,#8DF5BE 0%,#57E89A 42%,#18A468 100%);
+    background:var(--gradient-warm);
     box-shadow:0 0 0 1px rgba(141,245,190,.4), 0 12px 28px -14px rgba(0,0,0,.45);
     transition:transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
   }
@@ -218,7 +218,7 @@
   .bf-step { display:flex; gap:14px; align-items:flex-start; }
   .bf-step .n {
     flex:0 0 auto; width:24px; height:24px; border-radius:50%;
-    background:rgba(51,239,171,.14); color:var(--mint);
+    background:rgba(255,106,0,.14); color:var(--mint);
     font:600 12px/24px var(--font-mono); text-align:center;
   }
   .bf-step h4 { font:600 15px/1.3 var(--font-body); color:var(--on); margin:0 0 2px; }
@@ -328,7 +328,7 @@
 @keyframes bfRec { 0%,100% { opacity:1; } 50% { opacity:.35; } }
 @keyframes bfPixel { from { background:var(--dk-4); } to { background:var(--mint); } }
 @keyframes bfPlay { 0% { transform:scaleX(0);} 50% { transform:scaleX(1);} 100% { transform:scaleX(0);} }
-@keyframes bfFrame { 0%,100% { border-color:#FF6A00; } 50% { border-color:#33EFAB; } }
+@keyframes bfFrame { 0%,100% { border-color:#FF6A00; } 50% { border-color:#FF8533; } }
 
 .animate-fade-in { animation: fade-in .45s var(--ease-out) both; }
 .animate-slide-up { animation: slide-up .4s var(--ease-out) both; }

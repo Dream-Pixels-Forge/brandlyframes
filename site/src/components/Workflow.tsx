@@ -47,8 +47,8 @@ export function Workflow() {
                   key={s.t}
                   className="grid place-items-center rounded-[10px] py-5"
                   style={{
-                    background: i === 2 ? 'rgba(51,239,171,.1)' : 'var(--dk-4)',
-                    border: `1px solid ${i === 2 ? 'rgba(51,239,171,.4)' : 'var(--card-line)'}`,
+                    background: i === 2 ? 'rgba(255,106,0,.1)' : 'var(--dk-4)',
+                    border: `1px solid ${i === 2 ? 'rgba(255,106,0,.4)' : 'var(--card-line)'}`,
                   }}
                 >
                   <span className="font-mono text-[12px]" style={{ color: i === 2 ? 'var(--mint)' : 'var(--on2)' }}>{s.t}</span>
