@@ -1,18 +1,28 @@
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { Features } from './components/Features';
+import { Why } from './components/Why';
+import { Workflow } from './components/Workflow';
+import { CodeDemo } from './components/CodeDemo';
 import { Ecosystem } from './components/Ecosystem';
-import { CTA } from './components/CTA';
+import { Pricing } from './components/Pricing';
+import { Faq } from './components/Faq';
+import { Cta } from './components/CTA';
 import { Footer } from './components/Footer';
 
 export default function App() {
   return (
-    <div id="top" className="min-h-screen bg-bg-primary text-text-primary font-ui">
+    <div id="top" className="font-body min-h-screen bg-bg-primary text-text-primary">
       <Navbar />
-      <Hero />
-      <Features />
-      <Ecosystem />
-      <CTA />
+      <main>
+        <Hero />
+        <Why />
+        <Workflow />
+        <CodeDemo />
+        <Ecosystem />
+        <Pricing />
+        <Faq />
+        <Cta />
+      </main>
       <Footer />
     </div>
   );
