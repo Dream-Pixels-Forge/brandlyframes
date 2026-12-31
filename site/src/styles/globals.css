@@ -217,11 +217,11 @@
   }
 
   .badge-accent {
-    @apply badge bg-accent-dim text-accent;
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-medium bg-accent-dim text-accent;
   }
 
   .badge-muted {
-    @apply badge bg-surface-elevated text-text-muted;
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-medium bg-surface-elevated text-text-muted;
   }
 
   .section {
